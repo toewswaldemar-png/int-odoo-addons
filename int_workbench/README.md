@@ -46,12 +46,11 @@ Regler  <-COM/TCP->  Service Workbench (Go)  --JSON-2-->  Odoo  <-- Bus + ORM --
 | `int.workbench.project.import` | Dialog „Neue Ordner übernehmen“: fragt `GET /api/v1/projects/inventory`, schickt die neuen Ordner in Paketen zu 25 an `POST /api/v1/projects/import`, holt danach die Stände | transient |
 | `int.workbench.software` | Programm der Regler: Abbild (S-Record) oder Programmtext, **gelesen nach dem Inhalt** (nicht nach Name oder Endung): Art (Betriebssystem, Applikation, beides, Urlader, Parameterblock, Applikationstext), Reglertyp (11HA3x, Familie B) aus der Lage im Speicher, Betriebssystemversion, Applikation mit Resource und Dokumentnummer, SHA-256 (ein Inhalt gibt es einmal, weitere Namen stehen unter „Namen der Datei“), Zustand Entwurf, Freigegeben, Zurückgezogen mit Chatter | Techniker und Verwalter bringen Entwürfe herein, nur ein Verwalter gibt frei und zieht zurück; der Inhalt ändert sich nie |
 | `int.workbench.software.upload` | Dialog „Programme hereinholen“: liest jede Datei, legt Entwürfe an und nennt je Datei, was daraus wurde (neu, schon da, kein Programm) | transient |
-| `int.workbench.project.folder` | Projekt eines Fahrzeugs: Fahrzeug (die Ordner über dem Projekt) und Name | Techniker und Verwalter beim Hereinholen eines Stands |
 | `int.workbench.project.version` | **Stand** eines Projekts: Prüfsumme der Dateien (dieselbe Regel wie die Projektbibliothek des Dienstes: 223 von 223 Projektordnern des Bestands ergeben in Python und Go dieselbe Prüfsumme), Zustand Entwurf, Freigegeben, Zurückgezogen mit Chatter, **erwartete Applikation** (die sechs Ziffern der Dokumentnummer aus den Versionszeilen der Tabellen) mit den passenden Programmen, Herkunft, Regler, die ihn haben | Techniker und Verwalter bringen Entwürfe herein, nur ein Verwalter gibt frei und zieht zurück; was einen Stand ausmacht, ändert sich nie |
 | `int.workbench.project.file` | Datei eines Stands, nach dem Inhalt gelesen: Einstellungen (`DEF.BIN`), Tabelle, Skript (mit Befehl `confcan`, `confdia`, `confpdl`, `confpro`, `clr`), Programm (dann auch ein Satz der Software), sonstige; Versionszeile (Name, Version, Datum, Nummer, Autor); die Datei zum Herunterladen | mit dem Stand |
 | `int.workbench.project.upload` | Dialog „Einen Stand hereinholen“: Fahrzeug, Projekt und die Dateien des Ordners oder ein ZIP-Archiv; findet den Stand, wenn es ihn schon gibt, und nennt, was daraus wurde | transient |
 
-Nicht gebaut: ein Feld „nutzender Regler“ an den Ständen (die Schnittstelle des Dienstes sagt nicht, welcher Regler welchen Stand benutzt) und die Zuweisung von Ständen an Regler.
+Nicht gebaut: ein Feld „nutzender Regler“ an den Ständen (die Schnittstelle des Dienstes sagt nicht, welcher Regler welchen Stand benutzt). Die Zuweisung eines Standes an einen Regler gibt es dagegen (Feld `project_version_id` am Regler).
 
 ## Fähigkeiten steuern die Ansicht
 
@@ -67,7 +66,7 @@ Beide mit dem API-Schlüssel eines Benutzers der Gruppe `Workbench / Service`, n
 ## Einrichten
 
 1. **Dienst-Benutzer** anlegen, nur mit der Gruppe `Workbench / Service`, und unter *Kontosicherheit > Neuer API-Schlüssel* einen Schlüssel erzeugen (höchstens 365 Tage; ein Schlüssel ist nur einmal lesbar).
-2. **Typen** anlegen (Menü *Workbench > Configuration > Types*: Gerätetyp und Reglertyp mit Typnummer, Familie und für Gerätetypen die Vorgabe-Projektversion), dann das **Gerät** (Menü *Workbench > Devices*): Name, Gerätetyp, Seriennummer, Reglertyp, Regler-Seriennummer, Kennung im Dienst (Vorgabe `main`), Dienst-Benutzer. Für Benutzer, Protokoll und Projekte zusätzlich *Dienstadresse* (zum Beispiel `http://workbench:8080`) und *Dienst-Token*.
+2. **Gerät** anlegen (Menü *Workbench > Devices*): Name, *Type* (Klimagerät oder Bedienfeld), *Ident no.* und *Serial number* des Geräts, *Controller type* und *Controller serial number* (alles Auswahl- und Textfelder, eine gemeinsame Typenliste gibt es nicht), Kennung im Dienst (Vorgabe `main`), Dienst-Benutzer. Für Benutzer, Protokoll und Projekte zusätzlich *Dienstadresse* (zum Beispiel `http://workbench:8080`) und *Dienst-Token*.
 3. **Bediener** bekommen `Workbench / Operator` (klemmen, lösen, Fehlerspeicher löschen), **Techniker** `Workbench / Technician` (zusätzlich Uhr stellen, CAN-Bus steuern, Neustart, Konsolenbefehle), **Verwalter** `Workbench / Manager` (Regler anlegen, Konten und Protokoll lesen, Projekte übernehmen), alle anderen `Workbench / User` (lesen). Die Aufträge der Techniker gehen als allgemeine Aufträge zum Dienst: nur die festen Aktionen, die der Dienst kennt, und nur mit dem Recht des Dienstes dafür (die Freigaben des Dienstes gelten also weiter).
 4. **Dienst** mit Odoo verbinden (der Schlüssel kommt aus einer Datei oder der Umgebungsvariable, nie auf die Kommandozeile); die Adresse und Parameter stehen in der Beschreibung des Dienstes.
 
@@ -129,7 +128,7 @@ Wer den Regler ansieht, steht im Feld `viewer_at` (die Listen melden sich über 
 ## Offen
 
 - Das Verhalten am echten Regler und im Browser (Aussehen der Liste mit Schalter, Wertfeld und Searchpanel, Benachrichtigung) ist nicht gesehen.
-- Dritte Stufe des Taktes („sonst mittel“) und Zuweisung von Ständen an Regler (siehe oben).
+- Dritte Stufe des Taktes („sonst mittel“) und das Feld „nutzender Regler“ an den Ständen (siehe oben).
 - Verknüpfung mit dem Reparaturauftrag (Fehler und Klemmungen als Datensätze), falls Odoo das Produktivsystem der Werkstatt wird.
 - Aufräumen alter Aufträge (Klemmprotokoll wächst) und alter Einträge des Schreibprotokolls.
 - Neu einspielen: Das Modul ist aus `int_regler` umbenannt (Modelle `int.workbench.*`); auf einer Instanz mit `int_regler` muss es neu installiert werden, Daten werden nicht übernommen.
