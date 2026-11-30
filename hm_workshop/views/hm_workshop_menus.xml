@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A technician chooses the device, and what belongs to it is opened from its form: the process values, the favorites, the errors (buttons)
+         and the error history, the saved error files, the log and the project (pages). So the menu has the devices and the configuration. -->
+    <menuitem id="hm_workshop_menu_root" name="Workbench" sequence="35" groups="hm_workshop_group_user"/>
+
+
+    <menuitem id="hm_workshop_device_menu" name="Devices" parent="hm_workshop_menu_root"
+              action="hm_workshop_device_action" sequence="5"/>
+    <menuitem id="hm_workshop_menu_configuration" name="Configuration" parent="hm_workshop_menu_root"
+              sequence="90" groups="hm_workshop_group_manager"/>
+    <menuitem id="hm_workshop_parameter_config_menu" name="Process values" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_parameter_config_action" sequence="10"/>
+    <menuitem id="hm_workshop_combo_menu" name="Combinations" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_combo_action" sequence="18"/>
+    <menuitem id="hm_workshop_error_status_menu" name="Status records" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_error_status_action" sequence="30"/>
+    <menuitem id="hm_workshop_fs2_file_menu" name="Error files" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_fs2_file_action" sequence="40"/>
+    <menuitem id="hm_workshop_user_menu" name="Users" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_user_action" sequence="30"/>
+    <menuitem id="hm_workshop_log_menu" name="Log" parent="hm_workshop_menu_configuration"
+              action="hm_workshop_log_action" sequence="40"/>
+</odoo>

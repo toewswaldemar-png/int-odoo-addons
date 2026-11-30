@@ -1,0 +1,12 @@
+{
+    "name": "hm-workshop-check",
+    "private": true,
+    "type": "module",
+    "description": "Checks of the list controller of hm_workshop without a browser: the real Owl of Odoo in jsdom, the bus and the services played by fakes",
+    "scripts": {
+        "test": "node --import ./register.mjs parameters.check.mjs"
+    },
+    "devDependencies": {
+        "jsdom": "^29.1.1"
+    }
+}
