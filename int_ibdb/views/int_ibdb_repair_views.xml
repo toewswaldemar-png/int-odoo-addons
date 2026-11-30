@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_ibdb_repair_view_list" model="ir.ui.view">
+        <field name="name">int.ibdb.repair.list</field>
+        <field name="model">int.ibdb.repair</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="id desc">
+                <field name="date"/>
+                <field name="number"/>
+                <field name="name1"/>
+                <field name="error" optional="show"/>
+                <field name="technician" optional="hide"/>
+                <field name="keyword" optional="hide"/>
+                <field name="order_no" optional="hide"/>
+                <field name="net" optional="hide"/>
+                <field name="gross" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_ibdb_repair_view_form" model="ir.ui.view">
+        <field name="name">int.ibdb.repair.form</field>
+        <field name="model">int.ibdb.repair</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="number"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name1"/>
+                            <field name="city"/>
+                            <field name="customer_no"/>
+                            <field name="kind"/>
+                            <field name="date"/>
+                            <field name="document_id"/>
+                        </group>
+                        <group>
+                            <field name="order_no"/>
+                            <field name="customer_order"/>
+                            <field name="article_no"/>
+                            <field name="technician"/>
+                            <field name="keyword"/>
+                            <field name="received_on"/>
+                            <field name="removed_on"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="error"/>
+                        <field name="description"/>
+                        <field name="diagnosis"/>
+                        <field name="remark"/>
+                    </group>
+                    <notebook>
+                        <page string="Devices" name="devices">
+                            <field name="order_ids" nolabel="1">
+                                <list>
+                                    <field name="device_name"/>
+                                    <field name="serial_no"/>
+                                    <field name="device_no"/>
+                                    <field name="part_name"/>
+                                    <field name="status"/>
+                                    <field name="date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Positions" name="positions">
+                            <field name="line_ids" nolabel="1">
+                                <list>
+                                    <field name="article_no"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="unit"/>
+                                    <field name="price"/>
+                                    <field name="total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Amounts" name="amounts">
+                            <group>
+                                <field name="net"/>
+                                <field name="gross"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_ibdb_repair_view_search" model="ir.ui.view">
+        <field name="name">int.ibdb.repair.search</field>
+        <field name="model">int.ibdb.repair</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name1" string="Customer or fault"
+                       filter_domain="['|', '|', '|', ('name1', 'ilike', self), ('error', 'ilike', self), ('description', 'ilike', self), ('number', 'ilike', self)]"/>
+                <field name="number"/>
+                <field name="order_no"/>
+                <field name="technician"/>
+                <field name="order_ids" string="Serial number" filter_domain="[('order_ids.serial_no', 'ilike', self)]"/>
+                <field name="order_ids" string="Device" filter_domain="[('order_ids.device_name', 'ilike', self)]"/>
+                <field name="line_ids" string="Position" filter_domain="['|', ('line_ids.name', 'ilike', self), ('line_ids.article_no', 'ilike', self)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_ibdb_repair_action" model="ir.actions.act_window">
+        <field name="name">Repairs</field>
+        <field name="res_model">int.ibdb.repair</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="int_ibdb_repair_view_search"/>
+    </record>
+</odoo>

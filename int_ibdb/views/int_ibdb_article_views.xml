@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_ibdb_article_view_list" model="ir.ui.view">
+        <field name="name">int.ibdb.article.list</field>
+        <field name="model">int.ibdb.article</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="id desc">
+                <field name="number"/>
+                <field name="name1"/>
+                <field name="name2" optional="show"/>
+                <field name="ident1" optional="show"/>
+                <field name="order_no" optional="show"/>
+                <field name="stock" optional="show"/>
+                <field name="unit" optional="hide"/>
+                <field name="purchase_price" optional="hide"/>
+                <field name="sales_price" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_ibdb_article_view_form" model="ir.ui.view">
+        <field name="name">int.ibdb.article.form</field>
+        <field name="model">int.ibdb.article</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="number"/>
+                            <field name="article_no"/>
+                            <field name="name2"/>
+                            <field name="name3"/>
+                            <field name="short_name"/>
+                        </group>
+                        <group>
+                            <field name="ident1"/>
+                            <field name="ident2"/>
+                            <field name="order_no"/>
+                            <field name="drawing"/>
+                            <field name="bom_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Stock and prices">
+                            <field name="stock"/>
+                            <field name="unit"/>
+                            <field name="location"/>
+                            <field name="purchase_price"/>
+                            <field name="sales_price"/>
+                        </group>
+                        <group><field name="created_on"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Used in" name="used_in">
+                            <field name="line_ids" nolabel="1">
+                                <list>
+                                    <field name="bom_id"/>
+                                    <field name="quantity"/>
+                                    <field name="unit"/>
+                                    <field name="place"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes"><field name="note" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_ibdb_article_view_search" model="ir.ui.view">
+        <field name="name">int.ibdb.article.search</field>
+        <field name="model">int.ibdb.article</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name1" string="Description"
+                       filter_domain="['|', '|', '|', ('name1', 'ilike', self), ('name2', 'ilike', self), ('ident1', 'ilike', self), ('order_no', 'ilike', self)]"/>
+                <field name="number"/>
+                <field name="article_no"/>
+                <field name="ident1"/>
+                <field name="order_no"/>
+                <filter name="with_bom" string="Has a bill of materials" domain="[('bom_id', '!=', False)]"/>
+                <filter name="in_stock" string="In stock" domain="[('stock', '&gt;', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_ibdb_article_action" model="ir.actions.act_window">
+        <field name="name">Articles</field>
+        <field name="res_model">int.ibdb.article</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="int_ibdb_article_view_search"/>
+    </record>
+</odoo>

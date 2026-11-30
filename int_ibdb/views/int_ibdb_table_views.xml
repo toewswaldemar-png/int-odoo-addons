@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_ibdb_table_view_list" model="ir.ui.view">
+        <field name="name">int.ibdb.table.list</field>
+        <field name="model">int.ibdb.table</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="tbl">
+                <field name="tbl"/>
+                <field name="row_count"/>
+                <field name="indexed"/>
+                <field name="key_columns" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_ibdb_table_view_form" model="ir.ui.view">
+        <field name="name">int.ibdb.table.form</field>
+        <field name="model">int.ibdb.table</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_rows" type="object" string="Open the rows" invisible="not indexed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="tbl"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="source"/>
+                            <field name="row_count"/>
+                        </group>
+                        <group>
+                            <field name="indexed"/>
+                            <field name="key_columns"/>
+                        </group>
+                    </group>
+                    <group><field name="column_names"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_ibdb_table_view_search" model="ir.ui.view">
+        <field name="name">int.ibdb.table.search</field>
+        <field name="model">int.ibdb.table</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tbl"/>
+                <field name="column_names"/>
+                <filter name="indexed" string="In the search" domain="[('indexed', '=', True)]"/>
+                <filter name="with_rows" string="With rows" domain="[('row_count', '&gt;', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_ibdb_table_action" model="ir.actions.act_window">
+        <field name="name">Tables</field>
+        <field name="res_model">int.ibdb.table</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="int_ibdb_table_view_search"/>
+        <field name="context">{'search_default_with_rows': 1}</field>
+    </record>
+</odoo>
