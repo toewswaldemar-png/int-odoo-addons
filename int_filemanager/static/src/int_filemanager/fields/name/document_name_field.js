@@ -1,7 +1,7 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { CharField, charField } from "@web/views/fields/char/char_field";
-import { documentFileFromRecord, thumbnailUrl } from "../../document_file";
+import { documentFileFromRecord, dragOutData, thumbnailUrl } from "../../document_file";
 
 const THUMBNAIL_SIZE = 64;
 
@@ -16,6 +16,12 @@ export class DocumentNameField extends CharField {
     /** Whether a click on the picture shows the file (see `DocumentListRenderer`). */
     get isPreviewable() {
         return documentFileFromRecord(this.props.record).isViewable;
+    }
+
+    /** The picture is the handle to drag the file out of the browser (see `dragOutData`). */
+    onDragStart(ev) {
+        ev.dataTransfer.setData("DownloadURL", dragOutData(documentFileFromRecord(this.props.record)));
+        ev.dataTransfer.effectAllowed = "copy";
     }
 
     /** Only for an image or a PDF that has one: the route answers others with a placeholder. */

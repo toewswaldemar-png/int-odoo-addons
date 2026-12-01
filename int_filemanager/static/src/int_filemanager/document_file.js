@@ -134,6 +134,19 @@ export function thumbnailUrl(record, size) {
     return imageUrl(MODEL, file.id, field, { width: size, height: size, unique: file.checksum });
 }
 
+/**
+ * What a drag out of the browser carries: Chrome and Edge save the file where it is dropped (the desktop,
+ * the file explorer) when the drag has ``DownloadURL`` as "type:name:address". It is always the original
+ * file, never the PDF that stands for an office file. A colon in the name would end the name early.
+ * @param {DocumentFile} file
+ * @param {string} [base] what a relative address is relative to
+ * @returns {string}
+ */
+export function dragOutData(file, base = window.location.href) {
+    const name = (file.name || "file").replaceAll(":", "_");
+    return `${file.mimetype || "application/octet-stream"}:${name}:${new URL(file.downloadUrl, base).href}`;
+}
+
 export async function readDocumentFile(orm, id) {
     const [values] = await orm.read(
         MODEL,

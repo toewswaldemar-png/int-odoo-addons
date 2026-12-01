@@ -9,8 +9,9 @@ import { MOVE_MODEL, useMoveDocuments } from "./document_move";
 
 // What keeps its own click or its own pointer: the drag starts at the rest of the row. A field is no
 // such thing: the editable ones of a list (`multi_edit`) are no `o_readonly_modifier` either while
-// the row shows them; a row in edition is kept out by `preventDrag`.
-const IGNORE = "a, button, input, textarea, select, label, .o_list_record_selector";
+// the row shows them; a row in edition is kept out by `preventDrag`. The picture of a document has the
+// drag of the browser, which carries the file out of it (`dragOutData`).
+const IGNORE = "a, button, input, textarea, select, label, .o_list_record_selector, .o_int_filemanager_drag_out";
 
 /**
  * The drag of the core that does not move the dragged element (`followCursor`, as the block

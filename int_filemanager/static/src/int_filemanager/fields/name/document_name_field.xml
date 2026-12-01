@@ -9,18 +9,21 @@
             <span class="d-inline-flex align-items-center gap-2">
                 <img
                     t-if="thumbnailUrl"
-                    class="o_int_filemanager_thumbnail"
+                    class="o_int_filemanager_thumbnail o_int_filemanager_drag_out"
                     t-att-class="{ 'o_int_filemanager_previewable': isPreviewable }"
                     t-att-src="thumbnailUrl"
                     loading="lazy"
                     alt=""
-                    draggable="false"
+                    draggable="true"
+                    t-on-dragstart="onDragStart"
                 />
                 <span
                     t-else=""
-                    class="o_image o_int_filemanager_thumbnail"
+                    class="o_image o_int_filemanager_thumbnail o_int_filemanager_drag_out"
                     t-att-class="{ 'o_int_filemanager_previewable': isPreviewable }"
                     t-att-data-mimetype="mimetype"
+                    draggable="true"
+                    t-on-dragstart="onDragStart"
                 />
                 <span t-esc="formattedValue" />
             </span>
