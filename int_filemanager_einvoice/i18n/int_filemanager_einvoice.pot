@@ -18,6 +18,12 @@ msgstr ""
 #. module: int_filemanager_einvoice
 #. odoo-python
 #: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Account holder"
+msgstr ""
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
 msgid "Amount due"
 msgstr ""
 
@@ -46,6 +52,12 @@ msgid "Buyer reference"
 msgstr ""
 
 #. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Contact"
+msgstr ""
+
+#. module: int_filemanager_einvoice
 #: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_form
 msgid "Convert to PDF"
 msgstr ""
@@ -65,6 +77,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
 msgid "Date"
+msgstr ""
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Delivery address"
 msgstr ""
 
 #. module: int_filemanager_einvoice
@@ -216,6 +234,12 @@ msgstr ""
 #. module: int_filemanager_einvoice
 #. odoo-python
 #: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Object reference"
+msgstr ""
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
 msgid "Only an XML file can be read as an e-invoice."
 msgstr ""
 
@@ -242,6 +266,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
 msgid "pcs"
+msgstr ""
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Phone"
 msgstr ""
 
 #. module: int_filemanager_einvoice

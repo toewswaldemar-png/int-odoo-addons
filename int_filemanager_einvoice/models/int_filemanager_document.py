@@ -290,6 +290,11 @@ class IntFilemanagerDocument(models.Model):
             "iban": _("IBAN"),
             "bic": _("BIC"),
             "reference": _("Payment reference"),
+            "account_holder": _("Account holder"),
+            "contact": _("Contact"),
+            "phone": _("Phone"),
+            "delivery_address": _("Delivery address"),
+            "object_reference": _("Object reference"),
             "terms": _("Terms"),
             "notes": _("Notes"),
             "footer": _(

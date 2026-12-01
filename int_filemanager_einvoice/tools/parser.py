@@ -49,6 +49,9 @@ class Party:
     city: str = ""
     country: str = ""
     email: str = ""
+    contact_name: str = ""
+    contact_phone: str = ""
+    contact_email: str = ""
 
 
 @dataclass
@@ -61,7 +64,10 @@ class Line:
     unit: str = ""
     unit_price: Decimal = Decimal(0)
     discount: Decimal = Decimal(0)
+    discount_percent: Decimal | None = None
+    discount_reason: str = ""
     tax_rate: Decimal | None = None
+    tax_category: str = ""
     net: Decimal = Decimal(0)
 
 
@@ -70,6 +76,7 @@ class TaxPart:
     rate: Decimal | None
     base: Decimal
     tax: Decimal
+    category: str = ""
 
 
 @dataclass
@@ -88,6 +95,9 @@ class EInvoice:
     iban: str = ""
     bic: str = ""
     payment_reference: str = ""
+    account_holder: str = ""
+    delivery: Party = field(default_factory=Party)
+    object_reference: str = ""
     payment_terms: str = ""
     notes: list = field(default_factory=list)
     lines: list = field(default_factory=list)
@@ -246,11 +256,23 @@ def _parse_ubl(root, credit):
         "cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID",
     )
     invoice.payment_reference = _text(means, "cbc:PaymentID")
+    invoice.account_holder = _text(means, "cac:PayeeFinancialAccount/cbc:Name")
+    delivery = _first(root, "cac:Delivery")
+    invoice.delivery = _ubl_address(
+        _first(delivery, "cac:DeliveryLocation/cac:Address"),
+    )
+    invoice.delivery.name = _text(delivery, "cac:DeliveryParty/cac:PartyName/cbc:Name")
+    # 130: the identifier of the invoiced object (here: the vehicle).
+    invoice.object_reference = _text(
+        root,
+        "cac:AdditionalDocumentReference[cbc:DocumentTypeCode='130']/cbc:ID",
+    )
     invoice.payment_terms = _text(root, "cac:PaymentTerms/cbc:Note")
     for part in root.xpath("cac:TaxTotal/cac:TaxSubtotal", namespaces=NS):
         invoice.tax_parts.append(
             TaxPart(
                 rate=_optional_decimal(_text(part, "cac:TaxCategory/cbc:Percent")),
+                category=_text(part, "cac:TaxCategory/cbc:ID"),
                 base=_decimal(_text(part, "cbc:TaxableAmount")),
                 tax=_decimal(_text(part, "cbc:TaxAmount")),
             ),
@@ -277,6 +299,7 @@ def _parse_ubl(root, credit):
     quantity_tag = "cbc:CreditedQuantity" if credit else "cbc:InvoicedQuantity"
     for element in root.xpath(line_tag, namespaces=NS):
         quantity = _first(element, quantity_tag)
+        allowance = "cac:AllowanceCharge[cbc:ChargeIndicator='false']"
         discounts = element.xpath(
             "cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount",
             namespaces=NS,
@@ -294,8 +317,19 @@ def _parse_ubl(root, credit):
                 unit=quantity.get("unitCode", "") if quantity is not None else "",
                 unit_price=_decimal(_text(element, "cac:Price/cbc:PriceAmount")),
                 discount=_sum(_decimal(amount.text) for amount in discounts),
+                discount_percent=_optional_decimal(
+                    _text(element, f"{allowance}/cbc:MultiplierFactorNumeric"),
+                ),
+                discount_reason=_text(
+                    element,
+                    f"{allowance}/cbc:AllowanceChargeReason",
+                ),
                 tax_rate=_optional_decimal(
                     _text(element, "cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"),
+                ),
+                tax_category=_text(
+                    element,
+                    "cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
                 ),
                 net=_decimal(_text(element, "cbc:LineExtensionAmount")),
             ),
@@ -322,6 +356,18 @@ def _ubl_party(party):
         country=_text(party, "cac:PostalAddress/cac:Country/cbc:IdentificationCode"),
         email=_text(party, "cac:Contact/cbc:ElectronicMail")
         or _text(party, "cbc:EndpointID[@schemeID='EM']"),
+        contact_name=_text(party, "cac:Contact/cbc:Name"),
+        contact_phone=_text(party, "cac:Contact/cbc:Telephone"),
+        contact_email=_text(party, "cac:Contact/cbc:ElectronicMail"),
+    )
+
+
+def _ubl_address(address):
+    return Party(
+        street=_text(address, "cbc:StreetName"),
+        zip=_text(address, "cbc:PostalZone"),
+        city=_text(address, "cbc:CityName"),
+        country=_text(address, "cac:Country/cbc:IdentificationCode"),
     )
 
 
@@ -359,8 +405,18 @@ def _parse_cii(root):
     )
     invoice.currency = _text(settlement, "ram:InvoiceCurrencyCode")
     invoice.payment_reference = _text(settlement, "ram:PaymentReference")
+    ship_to = _first(delivery, "ram:ShipToTradeParty")
+    invoice.delivery = _cii_party(ship_to)
+    invoice.object_reference = _text(
+        agreement,
+        "ram:AdditionalReferencedDocument[ram:TypeCode='130']/ram:IssuerAssignedID",
+    )
     means = _first(settlement, "ram:SpecifiedTradeSettlementPaymentMeans")
     invoice.iban = _text(means, "ram:PayeePartyCreditorFinancialAccount/ram:IBANID")
+    invoice.account_holder = _text(
+        means,
+        "ram:PayeePartyCreditorFinancialAccount/ram:AccountName",
+    )
     invoice.bic = _text(
         means,
         "ram:PayeeSpecifiedCreditorFinancialInstitution/ram:BICID",
@@ -376,6 +432,7 @@ def _parse_cii(root):
         invoice.tax_parts.append(
             TaxPart(
                 rate=_optional_decimal(_text(part, "ram:RateApplicablePercent")),
+                category=_text(part, "ram:CategoryCode"),
                 base=_decimal(_text(part, "ram:BasisAmount")),
                 tax=_decimal(_text(part, "ram:CalculatedAmount")),
             ),
@@ -406,6 +463,10 @@ def _parse_cii(root):
     line_total = "ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeSettlementLineMonetarySummation/ram:LineTotalAmount"
     for element in items:
         quantity = _first(element, "ram:SpecifiedLineTradeDelivery/ram:BilledQuantity")
+        allowance = (
+            "ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge"
+            "[ram:ChargeIndicator/udt:Indicator='false']"
+        )
         invoice.lines.append(
             Line(
                 number=_text(element, "ram:AssociatedDocumentLineDocument/ram:LineID"),
@@ -418,7 +479,16 @@ def _parse_cii(root):
                 quantity=_decimal(quantity.text if quantity is not None else ""),
                 unit=quantity.get("unitCode", "") if quantity is not None else "",
                 unit_price=_decimal(_text(element, price)),
+                discount=_decimal(_text(element, f"{allowance}/ram:ActualAmount")),
+                discount_percent=_optional_decimal(
+                    _text(element, f"{allowance}/ram:CalculationPercent"),
+                ),
+                discount_reason=_text(element, f"{allowance}/ram:Reason"),
                 tax_rate=_optional_decimal(_text(element, rate)),
+                tax_category=_text(
+                    element,
+                    "ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode",
+                ),
                 net=_decimal(_text(element, line_total)),
             ),
         )
@@ -445,4 +515,13 @@ def _cii_party(party):
         city=_text(party, "ram:PostalTradeAddress/ram:CityName"),
         country=_text(party, "ram:PostalTradeAddress/ram:CountryID"),
         email=_text(party, "ram:URIUniversalCommunication/ram:URIID"),
+        contact_name=_text(party, "ram:DefinedTradeContact/ram:PersonName"),
+        contact_phone=_text(
+            party,
+            "ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:CompleteNumber",
+        ),
+        contact_email=_text(
+            party,
+            "ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:URIID",
+        ),
     )

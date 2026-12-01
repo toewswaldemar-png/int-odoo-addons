@@ -12,6 +12,10 @@ UBL = """<?xml version="1.0" encoding="utf-8"?>
   <cbc:Note>Fahrzeug AB-CD 123</cbc:Note>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
   <cbc:BuyerReference>KD-1001</cbc:BuyerReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID>FAHRZEUG#AB-CD 123#FIN0000000000001</cbc:ID>
+    <cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+  </cac:AdditionalDocumentReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cbc:EndpointID schemeID="EM">info@muster-werkstatt.example</cbc:EndpointID>
@@ -26,6 +30,11 @@ UBL = """<?xml version="1.0" encoding="utf-8"?>
         <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity><cbc:RegistrationName>Muster Werkstatt GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Erika Beispiel</cbc:Name>
+        <cbc:Telephone>01234/5678</cbc:Telephone>
+        <cbc:ElectronicMail>info@muster-werkstatt.example</cbc:ElectronicMail>
+      </cac:Contact>
     </cac:Party>
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
@@ -39,11 +48,23 @@ UBL = """<?xml version="1.0" encoding="utf-8"?>
       <cac:PartyLegalEntity><cbc:RegistrationName>Beispiel Handel GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingCustomerParty>
+  <cac:Delivery>
+    <cbc:ActualDeliveryDate>2026-05-02</cbc:ActualDeliveryDate>
+    <cac:DeliveryLocation>
+      <cac:Address>
+        <cbc:StreetName>Lieferweg 9</cbc:StreetName>
+        <cbc:CityName>Lieferstadt</cbc:CityName>
+        <cbc:PostalZone>99999</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>
+      </cac:Address>
+    </cac:DeliveryLocation>
+  </cac:Delivery>
   <cac:PaymentMeans>
     <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
     <cbc:PaymentID>KD-1001_RE-2026-0042</cbc:PaymentID>
     <cac:PayeeFinancialAccount>
       <cbc:ID>DE02120300000000202051</cbc:ID>
+      <cbc:Name>Muster Werkstatt GmbH</cbc:Name>
       <cac:FinancialInstitutionBranch><cbc:ID>BYLADEM1001</cbc:ID></cac:FinancialInstitutionBranch>
     </cac:PayeeFinancialAccount>
   </cac:PaymentMeans>
@@ -82,6 +103,8 @@ UBL = """<?xml version="1.0" encoding="utf-8"?>
     <cbc:LineExtensionAmount currencyID="EUR">100.00</cbc:LineExtensionAmount>
     <cac:AllowanceCharge>
       <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>Treuerabatt</cbc:AllowanceChargeReason>
+      <cbc:MultiplierFactorNumeric>33.3333333333</cbc:MultiplierFactorNumeric>
       <cbc:Amount currencyID="EUR">50.00</cbc:Amount>
       <cbc:BaseAmount currencyID="EUR">150.00</cbc:BaseAmount>
     </cac:AllowanceCharge>

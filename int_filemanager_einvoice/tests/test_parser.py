@@ -60,6 +60,35 @@ class TestParser(BaseCase):
         )
         self.assertEqual(second.description, "Ein Ersatzteil, 33 % Rabatt")
 
+    def test_the_contact_the_account_holder_the_delivery_and_the_object(self):
+        invoice = parser.parse(samples.UBL.encode())
+        self.assertEqual(
+            (
+                invoice.seller.contact_name,
+                invoice.seller.contact_phone,
+                invoice.seller.contact_email,
+            ),
+            ("Erika Beispiel", "01234/5678", "info@muster-werkstatt.example"),
+        )
+        self.assertEqual(invoice.account_holder, "Muster Werkstatt GmbH")
+        self.assertEqual(
+            (invoice.delivery.street, invoice.delivery.zip, invoice.delivery.city),
+            ("Lieferweg 9", "99999", "Lieferstadt"),
+        )
+        self.assertEqual(
+            invoice.object_reference,
+            "FAHRZEUG#AB-CD 123#FIN0000000000001",
+        )
+
+    def test_the_discount_and_the_tax_category_of_a_line(self):
+        first, second = parser.parse(samples.UBL.encode()).lines
+        self.assertEqual(
+            (first.discount_percent, first.discount_reason, first.tax_category),
+            (None, "", "S"),
+        )
+        self.assertEqual((second.discount, second.discount_reason), (50, "Treuerabatt"))
+        self.assertEqual(round(second.discount_percent, 2), Decimal("33.33"))
+
     def test_a_cii_credit_note_is_read(self):
         invoice = parser.parse(samples.CII.encode())
         self.assertEqual((invoice.syntax, invoice.kind), ("cii", "credit_note"))

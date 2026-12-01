@@ -48,6 +48,12 @@ LABELS = {
     "iban": "IBAN",
     "bic": "BIC",
     "reference": "Payment reference",
+    "account_holder": "Account holder",
+    "contact": "Contact",
+    "phone": "Phone",
+    "delivery_address": "Delivery address",
+    "object_reference": "Object reference",
+    "discount_percent": "Discount",
     "terms": "Terms",
     "notes": "Notes",
     "footer": "Reading aid made from the XML file. The XML file is the invoice.",
@@ -152,6 +158,13 @@ def render(
         ]
         if who.vat:
             lines.append(f"VAT ID {who.vat}")
+        contact = [who.contact_name, who.contact_phone]
+        if who.contact_email != who.email:
+            contact.append(who.contact_email)
+        if any(contact):
+            lines.append(
+                f"{text['contact']}: " + ", ".join(part for part in contact if part),
+            )
         body = "<br/>".join(escape(line) for line in lines if line)
         return [
             Paragraph(f"<b>{escape(text[label])}</b>", small),
@@ -178,12 +191,13 @@ def render(
         (text["due_date"], day(invoice.due_date)),
         (text["delivery_date"], day(invoice.delivery_date)),
         (text["buyer_reference"], invoice.buyer_reference),
+        (text["object_reference"], invoice.object_reference),
     ]
     meta = [(label, value) for label, value in meta if value]
     if meta:
         table = Table(
             [[para(label, small), para(value)] for label, value in meta],
-            colWidths=[40 * mm, 60 * mm],
+            colWidths=[40 * mm, 110 * mm],
             hAlign="LEFT",
         )
         table.setStyle(
@@ -215,7 +229,12 @@ def render(
         if line.seller_code and line.seller_code != line.name:
             name += f"<br/><font size='7.5' color='#555555'>{escape(line.seller_code)}</font>"
         if line.discount:
-            name += f"<br/><font size='7.5' color='#555555'>{escape(text['discount'])}: {escape(amount(line.discount))}</font>"
+            discount = f"{text['discount']}: {amount(line.discount)}"
+            if line.discount_percent is not None:
+                discount += f" ({quantity(line.discount_percent)} %)"
+            if line.discount_reason:
+                discount += f" - {line.discount_reason}"
+            name += f"<br/><font size='7.5' color='#555555'>{escape(discount)}</font>"
         rows.append(
             [
                 para(line.number),
@@ -223,7 +242,9 @@ def render(
                 para(f"{quantity(line.quantity)} {unit}".strip(), right),
                 para(amount(line.unit_price), right),
                 para(
-                    "" if line.tax_rate is None else f"{quantity(line.tax_rate)} %",
+                    ""
+                    if line.tax_rate is None
+                    else f"{quantity(line.tax_rate)} % {line.tax_category}".strip(),
                     right,
                 ),
                 para(amount(line.net), right),
@@ -298,6 +319,7 @@ def render(
     story.append(Spacer(1, 6 * mm))
 
     payment = [
+        (text["account_holder"], invoice.account_holder),
         (text["iban"], invoice.iban),
         (text["bic"], invoice.bic),
         (text["reference"], invoice.payment_reference),
@@ -320,6 +342,17 @@ def render(
             ),
         )
         story.append(table)
+        story.append(Spacer(1, 4 * mm))
+    delivery = invoice.delivery
+    address = [
+        delivery.name,
+        delivery.street,
+        " ".join(part for part in (delivery.zip, delivery.city) if part),
+        delivery.country,
+    ]
+    if any(address):
+        story.append(Paragraph(f"<b>{escape(text['delivery_address'])}</b>", normal))
+        story.append(para(", ".join(part for part in address if part), normal))
         story.append(Spacer(1, 4 * mm))
     if invoice.notes:
         story.append(Paragraph(f"<b>{escape(text['notes'])}</b>", normal))
