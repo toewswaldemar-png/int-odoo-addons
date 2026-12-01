@@ -153,7 +153,7 @@ class IntFilemanagerDocument(models.Model):
     )
 
     _name_per_folder = models.UniqueIndex(
-        '(folder_id, lower(name COLLATE "und-x-icu")) WHERE active',
+        "(folder_id, name_key) WHERE active",
         "A document with this name already exists in this folder.",
     )
     _checksum_is_sha256 = models.Constraint(

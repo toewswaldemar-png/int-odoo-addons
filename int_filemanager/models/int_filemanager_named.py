@@ -25,6 +25,16 @@ class IntFilemanagerNamed(models.AbstractModel):
     _description = "Filemanager: a record with a name that is unique where it lies"
 
     name = fields.Char(required=True)
+    # The name in lower case. The unique indexes of the models are made on it, so that two names that
+    # differ in case only are one name ("Ä" and "ä" too). A stored field with an index on it, as
+    # ``email_normalized`` of ``mail.thread.blacklist`` is: the database is not asked to fold the case,
+    # as Odoo makes its databases with ``LC_COLLATE 'C'`` and ``lower()`` of the database folds ASCII only.
+    name_key = fields.Char(compute="_compute_name_key", store=True, readonly=True, copy=False, exportable=False)
+
+    @api.depends("name")
+    def _compute_name_key(self):
+        for record in self:
+            record.name_key = record.name.lower() if record.name else False
 
     @api.model
     def _normalize_name(self, name):
@@ -71,9 +81,9 @@ class IntFilemanagerNamed(models.AbstractModel):
     def _create_numbered_name(self, name, domain, constraint, create):
         """Create a record under ``name`` or under the first free ``name (2)``.
 
-        The names of the place (``domain``) that are taken are looked up in one go; one that slips
-        through (another case, a parallel request) is caught by the unique index ``constraint`` of
-        the database. Odoo does not retry on that error.
+        The names of the place (``domain``) that are taken are looked up in one go (by ``name_key``,
+        so case aside); one that slips through (a parallel request) is caught by the unique index
+        ``constraint`` of the database. Odoo does not retry on that error.
 
         :param create: called with the name to try; creates the record
         """
@@ -82,10 +92,10 @@ class IntFilemanagerNamed(models.AbstractModel):
             return name if number == 1 else self._numbered_name(name, number)
 
         taken = {
-            record.name.lower()
+            record.name_key
             for record in self.search_fetch(
-                [*domain, ("name", "in", [numbered(number) for number in range(1, NUMBERED_LOOKUP + 1)])],
-                ["name"],
+                [*domain, ("name_key", "in", [numbered(number).lower() for number in range(1, NUMBERED_LOOKUP + 1)])],
+                ["name_key"],
             )
         }
         constraint = constraint.full_name(self)
@@ -112,5 +122,5 @@ class IntFilemanagerNamed(models.AbstractModel):
         :param column: the field of the model that holds the place (``parent_id``, ``folder_id``)
         """
         active = self.filtered("active")
-        clash = clashing_names(self.env, self._table, column, target.id, active.mapped("name"), active.ids)
+        clash = clashing_names(self, column, target, active.mapped("name"), active)
         return clash_summary(clash) if clash else ""

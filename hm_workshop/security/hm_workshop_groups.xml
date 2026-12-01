@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_hm_workshop" model="ir.module.category">
+        <field name="name">Workbench</field>
+    </record>
+
+    <record id="privilege_hm_workshop" model="res.groups.privilege">
+        <field name="name">Workbench</field>
+        <field name="category_id" ref="module_category_hm_workshop"/>
+    </record>
+
+    <record id="hm_workshop_group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_hm_workshop"/>
+        <field name="comment">Reads the controllers, their process values, errors, projects and the log of the clamp requests.</field>
+    </record>
+
+    <record id="hm_workshop_group_operator" model="res.groups">
+        <field name="name">Operator</field>
+        <field name="privilege_id" ref="privilege_hm_workshop"/>
+        <field name="implied_ids" eval="[(4, ref('hm_workshop_group_user'))]"/>
+        <field name="comment">Clamps and releases rows of a controller. Every request is kept with the name of the user.</field>
+    </record>
+
+    <record id="hm_workshop_group_technician" model="res.groups">
+        <field name="name">Technician</field>
+        <field name="privilege_id" ref="privilege_hm_workshop"/>
+        <field name="implied_ids" eval="[(4, ref('hm_workshop_group_operator'))]"/>
+        <field name="comment">Sets the clock, controls the CAN bus, restarts the controller and sends console commands. Every request is kept with the name of the user.</field>
+    </record>
+
+    <record id="hm_workshop_group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_hm_workshop"/>
+        <field name="implied_ids" eval="[(4, ref('hm_workshop_group_user'))]"/>
+        <field name="comment">Creates and edits the controllers (name, id in the service, service user, service address), reads the accounts and the log of the service and brings new project folders into its library.</field>
+    </record>
+
+    <!-- A technical group for the user whose API key a service uses. It reports and fetches requests through
+         hm.workshop.device.service_sync, signs on through hm.workshop.family.service_register and has no other right on the models. -->
+    <record id="hm_workshop_group_service" model="res.groups">
+        <field name="name">Service</field>
+        <field name="privilege_id" ref="privilege_hm_workshop"/>
+        <!-- the key of a service has to last: the default of Odoo is one day -->
+        <field name="api_key_duration">365</field>
+        <field name="comment">For the user of a service (API key). Can only call service_sync and service_register for the controllers assigned to it.</field>
+    </record>
+</odoo>

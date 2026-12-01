@@ -1,0 +1,55 @@
+import base64
+
+from odoo import fields, models
+from odoo.exceptions import UserError
+
+from odoo.addons.hm_workshop.models import project_check as check
+
+
+class HmWorkshopProjectUpload(models.TransientModel):
+    _name = "hm.workshop.project.upload"
+    _description = "Import a project version"
+
+    project = fields.Char(string="Project", required=True, help="What the versions of one project have in common, for example TRAXX3002/Pro_1.")
+    attachment_ids = fields.Many2many(
+        "ir.attachment", string="Files", help="The files of the project folder, or one ZIP archive of the folder. Files that the original makes itself (error data, reports) are left out."
+    )
+    state = fields.Selection([("upload", "Upload"), ("done", "Done")], default="upload")
+    version_id = fields.Many2one("hm.workshop.project.version", readonly=True)
+    result = fields.Text(readonly=True)
+
+    def action_upload(self):
+        """Make the version that the files are (or find the one that is already there)."""
+        self.ensure_one()
+        if not self.attachment_ids:
+            raise UserError(self.env._("Choose the files of the project, or a ZIP archive of the folder."))
+        files = []
+        archives = [attachment for attachment in self.attachment_ids if (attachment.name or "").lower().endswith(".zip")]
+        if len(archives) > 1 or (archives and len(self.attachment_ids) > 1):
+            raise UserError(self.env._("Bring in one ZIP archive alone, or the files of one project. A version at a time."))
+        try:
+            if archives:
+                files = check.read_archive(base64.b64decode(archives[0].datas or b""))
+            else:
+                files = [(attachment.name, base64.b64decode(attachment.datas or b"")) for attachment in self.attachment_ids]
+        except check.VersionError as error:
+            raise UserError(self.env["hm.workshop.project.version"]._error_text(error)) from error
+        Version = self.env["hm.workshop.project.version"]
+        version, created = Version._from_files(self.project, files, origin=self.env._("Upload by %s", self.env.user.name))
+        # the uploads are only what the user brought in: the content now lives in the version
+        self.attachment_ids.unlink()
+        if created:
+            result = self.env._("New project version %(name)s with %(count)d files.", name=version.display_name, count=version.file_count)
+        else:
+            result = self.env._("This version is already there as %s. The folder was added to its origins.", version.display_name)
+        self.write({"state": "done", "version_id": version.id, "result": result})
+        return {"type": "ir.actions.act_window", "res_model": self._name, "res_id": self.id, "view_mode": "form", "target": "new"}
+
+    def action_show(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "hm.workshop.project.version",
+            "res_id": self.version_id.id,
+            "view_mode": "form",
+        }

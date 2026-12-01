@@ -119,11 +119,11 @@ class IntFilemanagerFolder(models.Model):
         groups="int_filemanager.int_filemanager_group_admin",
     )
 
-    # Names are unique per folder regardless of case, like on Windows. COALESCE: otherwise two top
-    # folders (parent_id IS NULL) would never collide, and NULLS NOT DISTINCT needs PostgreSQL 15,
-    # while Odoo 19 supports 13 (``MIN_PG_VERSION``).
+    # Names are unique per folder regardless of case, like on Windows (``name_key`` is the name in
+    # lower case). COALESCE: otherwise two top folders (parent_id IS NULL) would never collide, and
+    # NULLS NOT DISTINCT needs PostgreSQL 15, while Odoo 19 supports 13 (``MIN_PG_VERSION``).
     _name_per_parent = models.UniqueIndex(
-        '(COALESCE(parent_id, 0), lower(name COLLATE "und-x-icu")) WHERE active',
+        "(COALESCE(parent_id, 0), name_key) WHERE active",
         "A folder with this name already exists here.",
     )
 
@@ -551,29 +551,27 @@ class IntFilemanagerFolder(models.Model):
                 )
         below, _documents = self._below(True)
         folders = below | self
-        taken = self.env.execute_query(
-            SQL(
-                """
-                SELECT min(name) FROM int_filemanager_folder
-                WHERE (active OR id IN %(folders)s)
-                  AND (coalesce(parent_id, 0) IN (
-                        SELECT coalesce(parent_id, 0) FROM int_filemanager_folder
-                        WHERE id IN %(roots)s)
-                       OR parent_id IN %(folders)s)
-                GROUP BY parent_id, lower(name COLLATE "und-x-icu")
-                HAVING count(*) > 1
-                UNION ALL
-                SELECT min(name) FROM int_filemanager_document
-                WHERE folder_id IN %(folders)s
-                GROUP BY folder_id, lower(name COLLATE "und-x-icu")
-                HAVING count(*) > 1
-                """,
-                folders=tuple(folders.ids) or (0,),
-                roots=tuple(self.ids),
+        # sudo: a name is taken for everybody, also by what the user may not read; active_test: the
+        # archived folders and documents that come back count
+        taken = []
+        for model, place, domain in (
+            (
+                "int.filemanager.folder",
+                "parent_id",
+                [
+                    "|", ("active", "=", True), ("id", "in", folders.ids),
+                    "|", ("parent_id", "in", [folder.parent_id.id or False for folder in self]),
+                    ("parent_id", "in", folders.ids),
+                ],
+            ),
+            ("int.filemanager.document", "folder_id", [("folder_id", "in", folders.ids)]),
+        ):
+            groups = self.env[model].sudo().with_context(active_test=False)._read_group(
+                domain, [place, "name_key"], ["name:min"], having=[("__count", ">", 1)]
             )
-        )
+            taken.extend(name for *_group, name in groups)
         if taken:
-            names = ", ".join(sorted({name for [name] in taken})[:CLASH_NAMES_SHOWN])
+            names = ", ".join(sorted(set(taken))[:CLASH_NAMES_SHOWN])
             raise UserError(
                 self.env._("Restoring is not possible, these names are taken: %(names)s", names=names)
             )

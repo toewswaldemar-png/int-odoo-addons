@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hm_workshop_device_view_list" model="ir.ui.view">
+        <field name="name">hm.workshop.device.list</field>
+        <field name="model">hm.workshop.device</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="device_kind" optional="show"/>
+                <field name="device_type"/>
+                <field name="serial"/>
+                <field name="controller_type"/>
+                <field name="controller_serial" optional="hide"/>
+                <field name="project_state" widget="badge" decoration-success="project_state == 'same'"
+                       decoration-warning="project_state == 'differs'" decoration-muted="project_state in ('none', 'unknown')"/>
+                <field name="connection_state" widget="badge" decoration-success="connection_state == 'connected'"
+                       decoration-warning="connection_state in ('disconnected', 'silent')"/>
+                <field name="line" optional="hide"/>
+                <field name="line_enabled" widget="boolean" string="Connect" optional="hide"/>
+                <field name="device_ref" optional="hide"/>
+                <field name="family" optional="hide"/>
+                <field name="service_user_id" optional="hide"/>
+                <field name="seen_at" optional="hide"/>
+                <field name="snapshot_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hm_workshop_device_view_form" model="ir.ui.view">
+        <field name="name">hm.workshop.device.form</field>
+        <field name="model">hm.workshop.device</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- the operator connects the controller he wants to work with; the service keeps the connection -->
+                    <button name="action_connect" type="object" string="Connect" icon="fa-link" class="btn-primary"
+                            groups="hm_workshop.hm_workshop_group_operator" invisible="not id or line_enabled"/>
+                    <button name="action_disconnect" type="object" string="Disconnect" icon="fa-unlink"
+                            groups="hm_workshop.hm_workshop_group_operator" invisible="not id or not line_enabled"/>
+                    <!-- what a technician asks of the controller: the buttons that the family cannot serve are hidden by its capabilities -->
+                    <button name="action_set_clock" type="object" string="Set the clock" icon="fa-clock-o"
+                            groups="hm_workshop.hm_workshop_group_technician" invisible="not cap_clock"/>
+                    <button name="action_control_can" type="object" string="CAN bus" icon="fa-sitemap"
+                            groups="hm_workshop.hm_workshop_group_technician" invisible="not cap_can_control"/>
+                    <button name="action_open_console" type="object" string="Console" icon="fa-terminal"
+                            groups="hm_workshop.hm_workshop_group_technician" invisible="not cap_console"/>
+                    <button name="action_save_error_files" type="object" string="Save errors" icon="fa-save"
+                            groups="hm_workshop.hm_workshop_group_technician" invisible="not cap_error_files"/>
+                    <button name="action_reset" type="object" string="Restart" icon="fa-power-off"
+                            groups="hm_workshop.hm_workshop_group_technician" invisible="not cap_console"
+                            confirm="Restart the controller? The line is lost for a while."/>
+                    <!-- what Odoo asks of the service: the buttons that the service cannot serve are hidden by its capabilities -->
+                    <button name="action_fetch_users" type="object" string="Fetch users"
+                            groups="hm_workshop.hm_workshop_group_manager" invisible="not service_url"/>
+                    <button name="action_fetch_log" type="object" string="Fetch log"
+                            groups="hm_workshop.hm_workshop_group_manager" invisible="not service_url"/>
+                    <button name="action_fetch_projects" type="object" string="Fetch projects"
+                            groups="hm_workshop.hm_workshop_group_manager" invisible="not service_url or not cap_project_files"/>
+                    <button name="action_import_projects" type="object" string="Import new folders"
+                            groups="hm_workshop.hm_workshop_group_manager" invisible="not service_url or not cap_project_files"/>
+                </header>
+                <sheet>
+                    <!-- the lists of this device: the lists of the menu (live, with their clamps) for the rows of this device only -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_parameters" type="object" class="oe_stat_button" icon="fa-sliders" invisible="not id">
+                            <field name="parameter_count" widget="statinfo" string="Process values"/>
+                        </button>
+                        <!-- the rows that the user has marked with a star: the list of the process values with the filter of the stars -->
+                        <button name="action_open_favorites" type="object" class="oe_stat_button" icon="fa-star" invisible="not id">
+                            <field name="favorite_count" widget="statinfo" string="Starred"/>
+                        </button>
+                        <button name="action_open_intermediate" type="object" class="oe_stat_button" icon="fa-list-ul" invisible="not id or not cap_intermediate">
+                            <field name="intermediate_count" widget="statinfo" string="Intermediate values"/>
+                        </button>
+                        <button name="action_open_errors" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" invisible="not id">
+                            <field name="error_count" widget="statinfo" string="Errors"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <!-- one block, two columns, no headings: what a technician needs at a glance. The settings of the service are on a page -->
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="device_kind" widget="radio" options="{'horizontal': true}"/>
+                            <field name="device_type" placeholder="3EGM064970R0001"/>
+                            <field name="serial" string="Serial no." placeholder="9/2012"/>
+                            <field name="project_version_id" string="Project" options="{'no_create': True}"/>
+                            <field name="project_state" string="State" widget="badge" decoration-success="project_state == 'same'"
+                                   decoration-warning="project_state == 'differs'" decoration-muted="project_state in ('none', 'unknown')"/>
+                        </group>
+                        <group>
+                            <field name="controller_type" string="Controller" placeholder="11HA35D"/>
+                            <field name="controller_serial" string="Serial no." placeholder="9885-17"/>
+                            <field name="connection_state" widget="badge" decoration-success="connection_state == 'connected'"
+                                   decoration-warning="connection_state in ('disconnected', 'silent')"/>
+                        </group>
+                    </group>
+                    <field name="active" invisible="1"/>
+                    <field name="cap_clamps" invisible="1"/>
+                    <field name="cap_clock" invisible="1"/>
+                    <field name="cap_console" invisible="1"/>
+                    <field name="cap_can_control" invisible="1"/>
+                    <field name="cap_error_files" invisible="1"/>
+                    <field name="cap_project_files" invisible="1"/>
+                    <field name="cap_intermediate" invisible="1"/>
+                    <field name="line" invisible="1"/>
+                    <field name="line_enabled" invisible="1"/>
+                    <!-- the settings of the service are in the dialog of the gear menu; a new device needs them to be created -->
+                    <group invisible="id">
+                        <field name="device_ref" string="Id"/>
+                        <field name="service_user_id" string="User"/>
+                        <field name="service_url" string="Address"/>
+                        <field name="service_token" string="Token" password="True" groups="hm_workshop.hm_workshop_group_manager"/>
+                    </group>
+                    <notebook>
+                        <page string="CAN modules" name="can_modules" invisible="not can_module_ids">
+                            <field name="can_module_ids" readonly="1">
+                                <list>
+                                    <field name="number"/>
+                                    <field name="type_name"/>
+                                    <field name="serial"/>
+                                    <field name="sw"/>
+                                    <field name="hw"/>
+                                    <field name="can_status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <!-- what the controller keeps and what was done to it: read here, nothing is changed in these lists -->
+                        <page string="Error memory" name="error_memory">
+                            <separator string="History"/>
+                            <field name="error_history_ids" nolabel="1" readonly="1">
+                                <list decoration-danger="event == 'coming' and code &lt; 9990" decoration-muted="event == 'going'">
+                                    <field name="entry"/>
+                                    <field name="controller_time"/>
+                                    <field name="event"/>
+                                    <field name="code"/>
+                                    <field name="text"/>
+                                    <field name="count"/>
+                                </list>
+                            </field>
+                            <separator string="Saved error files"/>
+                            <field name="fs2_file_ids" nolabel="1" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="time"/>
+                                    <field name="wagon"/>
+                                    <field name="train"/>
+                                    <field name="count"/>
+                                    <field name="kind"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Log" name="log">
+                            <field name="command_ids" nolabel="1" readonly="1">
+                                <list decoration-danger="state in ('failed', 'unconfirmed', 'unknown', 'expired')">
+                                    <field name="create_date" string="Requested"/>
+                                    <field name="user_id"/>
+                                    <field name="code"/>
+                                    <field name="action"/>
+                                    <field name="detail"/>
+                                    <field name="state"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <!-- the project library is worked on in its own lists (bring a version in, approve a program): the buttons open them -->
+                        <page string="Project" name="project" invisible="not cap_project_files">
+                            <group>
+                                <group>
+                                    <field name="project_version_count" string="Versions of the project"/>
+                                    <field name="project_software_count" string="Software that fits"/>
+                                </group>
+                            </group>
+                            <div class="d-flex gap-2">
+                                <button name="action_open_project" type="object" string="Project versions" icon="fa-folder-open"/>
+                                <button name="action_open_software" type="object" string="Software" icon="fa-microchip"/>
+                            </div>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note" placeholder="Note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- The settings of the service: a dialog that the gear menu of the device opens (see static/src/cog) -->
+    <record id="hm_workshop_device_view_form_service" model="ir.ui.view">
+        <field name="name">hm.workshop.device.form.service</field>
+        <field name="model">hm.workshop.device</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="clock_local_time" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="device_ref" string="Id"/>
+                        <field name="family"/>
+                        <field name="service_user_id" string="User"/>
+                        <field name="service_url" string="Address"/>
+                        <field name="service_token" string="Token" password="True" groups="hm_workshop.hm_workshop_group_manager"/>
+                    </group>
+                    <!-- the line: a technician sets it, the operator connects (button of the device) -->
+                    <group string="Line">
+                        <field name="line_kind" groups="hm_workshop.hm_workshop_group_technician"/>
+                        <field name="line_kind" readonly="1" groups="!hm_workshop.hm_workshop_group_technician"/>
+                        <field name="line_address" placeholder="192.100.0.50:100" invisible="line_kind != 'tcp'" groups="hm_workshop.hm_workshop_group_technician"/>
+                        <field name="line_address" placeholder="COM1" invisible="line_kind != 'com'" groups="hm_workshop.hm_workshop_group_technician"/>
+                        <field name="line_address" readonly="1" groups="!hm_workshop.hm_workshop_group_technician"/>
+                        <field name="baud" groups="hm_workshop.hm_workshop_group_technician"/>
+                        <field name="baud" readonly="1" groups="!hm_workshop.hm_workshop_group_technician"/>
+                        <field name="line_enabled" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="seen_at" string="Last seen"/>
+                        <field name="snapshot_at"/>
+                        <field name="viewer_at"/>
+                        <field name="clock_read_at" invisible="not clock_local_time"/>
+                        <field name="project_active_checksum" invisible="not project_active_checksum"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="hm_workshop_device_view_search" model="ir.ui.view">
+        <field name="name">hm.workshop.device.search</field>
+        <field name="model">hm.workshop.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Device" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('serial', 'ilike', self), ('controller_serial', 'ilike', self), ('device_ref', 'ilike', self)]"/>
+                <field name="device_kind"/>
+                <field name="device_type"/>
+                <field name="controller_type"/>
+                <field name="family"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_device_kind" string="Type" context="{'group_by': 'device_kind'}"/>
+                    <filter name="by_device_type" string="Ident no." context="{'group_by': 'device_type'}"/>
+                    <filter name="by_controller_type" string="Controller type" context="{'group_by': 'controller_type'}"/>
+                    <filter name="by_family" string="Original" context="{'group_by': 'family'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hm_workshop_device_action" model="ir.actions.act_window">
+        <field name="name">Devices</field>
+        <field name="res_model">hm.workshop.device</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -2,7 +2,7 @@ import unicodedata
 
 from psycopg2 import IntegrityError
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 from odoo.tools import mute_logger
 
@@ -62,6 +62,44 @@ class TestName(AccessCase, TransactionCase):
         other = self._document(self.deep, "other.txt")
         with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
             other.write({"name": DECOMPOSED})
+
+    def test_the_name_key_is_the_name_in_lower_case(self):
+        # The unique indexes are made on it, so no collation of the database is needed. ``lower()`` of
+        # Python is that of the whole of Unicode, where ``lower()`` of a database with the "C" locale folds ASCII only.
+        folder = self.Folder.create({"name": "Ärger", "parent_id": self.deep.id})
+        self.assertEqual(folder.name_key, "ärger")
+        folder.write({"name": "STRASSE"})
+        self.assertEqual(folder.name_key, "strasse")
+        # "ss" is not "ß": the case is folded, not the letters (as a file system does).
+        self.assertNotEqual(self.Folder.create({"name": "Straße", "parent_id": self.deep.id}).name_key, "strasse")
+        self.assertEqual(self._document(self.deep, "Ä.TXT").name_key, "ä.txt")
+
+    def test_names_that_differ_in_case_only_are_one_name_also_with_an_umlaut(self):
+        self._document(self.deep, "Ärger.txt")
+        other = self._document(self.deep, "other.txt")
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
+            other.write({"name": "äRGER.TXT"})
+        self.Folder.create({"name": "Öl", "parent_id": self.deep.id})
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
+            self.Folder.create({"name": "öL", "parent_id": self.deep.id})
+        # Another place, another name: the top level and the folder below do not clash.
+        self.assertTrue(self.Folder.create({"name": "Öl", "parent_id": self.shared.id}))
+
+    def test_a_tag_is_one_tag_whatever_its_case(self):
+        tags = self.env["int.filemanager.tag"]
+        tag = tags.create({"name": "Ärzte"})
+        self.assertEqual(tag.name_key, "ärzte")
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
+            tags.create({"name": "äRZTE"})
+
+    def test_a_move_names_the_names_that_clash_whatever_their_case(self):
+        self._document(self.deep, "Ärger.txt")
+        target = self.Folder.create({"name": "Target", "parent_id": self.shared.id})
+        mover = self._document(target, "x.txt")
+        mover.write({"name": "äRGER.TXT"})
+        with self.assertRaises(UserError) as error:
+            mover.write({"folder_id": self.deep.id})
+        self.assertIn("äRGER.TXT", str(error.exception))
 
     def test_the_upload_still_cuts_a_path_and_a_long_name_instead_of_refusing_it(self):
         document = self._document(self.deep, "C:\\fakepath\\" + "n" * 300 + ".txt")

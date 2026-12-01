@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The project management: the versions of the projects (the files of a project folder, named after a checksum) and their files.
+         A version can be assigned to a controller as soon as it is brought in; an old one is archived. -->
+
+    <!-- The dialog that brings a version in -->
+    <record id="hm_workshop_project_upload_view_form" model="ir.ui.view">
+        <field name="name">hm.workshop.project.upload.form</field>
+        <field name="model">hm.workshop.project.upload</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <group invisible="state != 'upload'">
+                    <field name="project" placeholder="TRAXX3002/Pro_1"/>
+                    <field name="attachment_ids" widget="many2many_binary" string="Files"/>
+                </group>
+                <group invisible="state != 'done'">
+                    <field name="result" nolabel="1" colspan="2"/>
+                    <field name="version_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_upload" type="object" string="Import" class="btn-primary" invisible="state != 'upload'" data-hotkey="q"/>
+                    <button name="action_show" type="object" string="Show the version" class="btn-primary" invisible="state != 'done'" data-hotkey="q"/>
+                    <button string="Close" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hm_workshop_project_upload_action" model="ir.actions.act_window">
+        <field name="name">Import a version</field>
+        <field name="res_model">hm.workshop.project.upload</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- The files of a version -->
+    <record id="hm_workshop_project_file_view_list" model="ir.ui.view">
+        <field name="name">hm.workshop.project.file.list</field>
+        <field name="model">hm.workshop.project.file</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="command" optional="show"/>
+                <field name="line_name" optional="show"/>
+                <field name="line_version" optional="show"/>
+                <field name="line_date" optional="hide"/>
+                <field name="line_number" optional="show"/>
+                <field name="line_document" optional="hide"/>
+                <field name="line_author" optional="hide"/>
+                <field name="size" optional="show"/>
+                <field name="software_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hm_workshop_project_file_view_form" model="ir.ui.view">
+        <field name="name">hm.workshop.project.file.form</field>
+        <field name="model">hm.workshop.project.file</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="command" invisible="not command"/>
+                            <field name="data" filename="name"/>
+                            <field name="size"/>
+                            <field name="sha256"/>
+                            <field name="software_id" invisible="not software_id"/>
+                        </group>
+                        <group string="Version line" invisible="not line_name">
+                            <field name="line_name"/>
+                            <field name="line_version"/>
+                            <field name="line_date"/>
+                            <field name="line_document"/>
+                            <field name="line_number"/>
+                            <field name="line_author"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- The versions -->
+    <record id="hm_workshop_project_version_view_list" model="ir.ui.view">
+        <field name="name">hm.workshop.project.version.list</field>
+        <field name="model">hm.workshop.project.version</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="%(hm_workshop_project_upload_action)d" type="action" string="Import" display="always"
+                            groups="hm_workshop.hm_workshop_group_technician,hm_workshop.hm_workshop_group_manager"/>
+                </header>
+                <field name="project"/>
+                <field name="short_id"/>
+                <field name="file_count" optional="show"/>
+                <field name="expected_document" optional="show"/>
+                <field name="expected_names" optional="hide"/>
+                <field name="size" optional="hide"/>
+                <field name="create_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hm_workshop_project_version_view_form" model="ir.ui.view">
+        <field name="name">hm.workshop.project.version.form</field>
+        <field name="model">hm.workshop.project.version</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <group>
+                        <field name="project"/>
+                        <field name="checksum"/>
+                        <field name="size"/>
+                        <field name="expected_document"/>
+                        <field name="software_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <notebook>
+                        <page string="Files" name="files">
+                            <field name="file_ids" readonly="1"/>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hm_workshop_project_version_view_search" model="ir.ui.view">
+        <field name="name">hm.workshop.project.version.search</field>
+        <field name="model">hm.workshop.project.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project"/>
+                <field name="checksum" string="Id"/>
+                <field name="expected_document"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="assigned" string="Assigned to a controller" domain="[('device_ids', '!=', False)]"/>
+                <group>
+                    <filter name="group_by_project" string="Name" context="{'group_by': 'project'}"/>
+                    <filter name="group_by_document" string="Application (document number)" context="{'group_by': 'expected_document'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hm_workshop_project_version_action" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">hm.workshop.project.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_by_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No version yet</p>
+            <p>Bring in the files of a project folder (or a ZIP archive of it). The version is named after a checksum of its files and can be assigned to a controller at once.</p>
+        </field>
+    </record>
+</odoo>

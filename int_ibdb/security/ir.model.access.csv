@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_int_ibdb_search_user,int.ibdb.search.user,model_int_ibdb_search,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_table_user,int.ibdb.table.user,model_int_ibdb_table,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_article_user,int.ibdb.article.user,model_int_ibdb_article,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_bom_user,int.ibdb.bom.user,model_int_ibdb_bom,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_bom_line_user,int.ibdb.bom.line.user,model_int_ibdb_bom_line,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_partner_user,int.ibdb.partner.user,model_int_ibdb_partner,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_document_user,int.ibdb.document.user,model_int_ibdb_document,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_document_line_user,int.ibdb.document.line.user,model_int_ibdb_document_line,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_repair_user,int.ibdb.repair.user,model_int_ibdb_repair,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_repair_line_user,int.ibdb.repair.line.user,model_int_ibdb_repair_line,group_int_ibdb_user,1,0,0,0
+access_int_ibdb_repair_order_user,int.ibdb.repair.order.user,model_int_ibdb_repair_order,group_int_ibdb_user,1,0,0,0

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The process values and the clamps of the controllers: ordinary records, filtered and grouped like any list. The list reloads
+         when the service reports a change and says to the service that somebody looks (static/src/views/parameter_list.js). -->
+    <record id="hm_workshop_parameter_view_list" model="ir.ui.view">
+        <field name="name">hm.workshop.parameter.list</field>
+        <field name="model">hm.workshop.parameter</field>
+        <field name="arch" type="xml">
+            <!-- edit="1": a list is read-only for everybody if nobody may write the model, and then the star and the handle would be grey.
+                 The fields are written by the service only; the star, the order and, for the operator, the clamp (switch and value) are
+                 written by write(), which lets through only these and only for those who may. The list is edited in place: the switch
+                 clamps a row to the value it has or releases it, the value is typed into the cell, and a value changed in one of several
+                 ticked rows can be taken over for all of them (multi_edit, as Odoo asks). -->
+            <!-- the row says how it stands: a row that could not be read is red, a value that is out of date grey; a clamped row is tinted and
+                 has a stripe at its left, which the renderer of the list sets (parameter_list.js), not a colour of the text -->
+            <list js_class="hm_workshop.parameter_list" create="0" edit="1" delete="0" editable="bottom" multi_edit="1"
+                  default_order="sequence, device_id, code"
+                  decoration-danger="status != 'ok'" decoration-muted="stale">
+                <header>
+                    <button name="action_release" type="object" string="Release" groups="hm_workshop.hm_workshop_group_operator"/>
+                    <!-- always at the top, next to the title, for the clamps of all rows shown -->
+                    <button name="action_release_all" type="object" string="Release all" icon="fa-unlock" display="always"
+                            title="Release the clamps of all rows shown" groups="hm_workshop.hm_workshop_group_operator"/>
+                </header>
+                <field name="sequence" widget="handle" groups="hm_workshop.hm_workshop_group_operator,hm_workshop.hm_workshop_group_manager"/>
+                <field name="is_favorite" widget="boolean_favorite" nolabel="1" string="Favorite"/>
+                <!-- every column has its width, so that they stand close together; only the tags, the last column, take what is left -->
+                <field name="device_id" optional="hide" width="140px"/>
+                <field name="code" width="80px"/>
+                <field name="name" width="260px"/>
+                <!-- a row with 0 and 1 can be shown in words, green or red (Display, set by an operator) -->
+                <field name="text_shown" class="fw-bold" width="110px" decoration-success="display_tone == 'good'"
+                       decoration-danger="display_tone == 'bad'"/>
+                <field name="auto_text" optional="hide" width="110px"/>
+                <field name="unit" optional="hide" width="70px"/>
+                <field name="value" optional="hide" width="90px" options="{'hide_trailing_zeros': true}"/>
+                <!-- the operator: the switch, then the value it clamps to (trailing zeros left out: 1, not 1,000). Only rows the controller
+                     can clamp, and only if its family can clamp at all: on the others the cell stays empty (as the switches of the accounts
+                     do), not a switch that is dimmed -->
+                <field name="clamp_toggle" widget="boolean_toggle" groups="hm_workshop.hm_workshop_group_operator" width="90px"
+                       invisible="not can_clamp or not device_cap_clamps"/>
+                <field name="clamp_input" groups="hm_workshop.hm_workshop_group_operator" decoration-muted="not clamp_toggle" width="110px"
+                       options="{'hide_trailing_zeros': true}" invisible="is_combo or not can_clamp or not device_cap_clamps" optional="show"/>
+                <!-- a combination (a row that sets several rows at once) has the level to choose instead of the value; the cell is empty on the other rows -->
+                <field name="combo_level_id" groups="hm_workshop.hm_workshop_group_operator" width="150px" invisible="not is_combo"
+                       widget="hm_workshop.autosave_selection" domain="[('template_id', '=', template_id)]" placeholder="Level"/>
+                <!-- everybody else sees it as it is: a ticked box on a clamped row, nothing on the others -->
+                <field name="clamped" string="Clamping" widget="boolean" groups="!hm_workshop.hm_workshop_group_operator" width="90px"
+                       invisible="not clamped"/>
+                <field name="clamp_value" string="Clamp value" invisible="not clamped" groups="!hm_workshop.hm_workshop_group_operator"
+                       width="110px" options="{'hide_trailing_zeros': true}" optional="show"/>
+                <!-- how the read went is a diagnosis for the administrator, not for the one who operates: hidden, the column picker brings it back -->
+                <field name="status" widget="badge" decoration-success="status == 'ok'" decoration-danger="status != 'ok'" optional="hide"
+                       width="100px"/>
+                <!-- the operator tags rows in the list (and several ticked rows at once); everybody else sees the tags -->
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                       groups="hm_workshop.hm_workshop_group_operator"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" readonly="1"
+                       groups="!hm_workshop.hm_workshop_group_operator"/>
+                <field name="display_kind" optional="hide" width="140px" groups="hm_workshop.hm_workshop_group_operator"/>
+                <field name="display_tone" column_invisible="1"/>
+                <!-- the renderer marks a clamped row (parameter_list.js) and the strip counts them: it needs the field in the list for everybody. The
+                     others have it as a visible column (above), so the hidden one is for the operator only: a field is in the list once -->
+                <field name="clamped" column_invisible="1" groups="hm_workshop.hm_workshop_group_operator"/>
+                <field name="can_clamp" column_invisible="1"/>
+                <field name="is_combo" column_invisible="1"/>
+                <field name="template_id" column_invisible="1"/>
+                <field name="analog" column_invisible="1"/>
+                <field name="device_cap_clamps" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hm_workshop_parameter_view_search" model="ir.ui.view">
+        <field name="name">hm.workshop.parameter.search</field>
+        <field name="model">hm.workshop.parameter</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Code or description" filter_domain="['|', '|', ('name', 'ilike', self), ('source_name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="device_id"/>
+                <field name="tag_ids"/>
+                <field name="unit"/>
+                <filter name="favorites" string="Favorites" domain="[('is_favorite', '=', True)]"/>
+                <filter name="clamped" string="Clamped" domain="[('clamped', '=', True)]"/>
+                <filter name="can_clamp" string="Can be clamped" domain="[('can_clamp', '=', True)]"/>
+                <filter name="analog" string="Analog" domain="[('analog', '=', True)]"/>
+                <filter name="problems" string="Problems" domain="[('status', '!=', 'ok')]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_device" string="Device" context="{'group_by': 'device_id'}"/>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="by_tag" string="Tags" context="{'group_by': 'tag_ids'}"/>
+                    <filter name="by_display" string="Display" context="{'group_by': 'display_kind'}"/>
+                    <filter name="by_unit" string="Unit" context="{'group_by': 'unit'}"/>
+                </group>
+                <searchpanel>
+                    <field name="device_id" string="Device" icon="fa-microchip"/>
+                    <field name="tag_ids" string="Tags" select="multi" icon="fa-tag" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- The settings: which rows are shown and what they are called. The list of the process values shows the result. Every row is here,
+         archived or not (active_test), the switch archives or brings it back. -->
+    <record id="hm_workshop_parameter_view_config" model="ir.ui.view">
+        <field name="name">hm.workshop.parameter.config</field>
+        <field name="model">hm.workshop.parameter</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" edit="1" create="0" delete="0" default_order="device_id, sequence, code" decoration-muted="not active">
+                <field name="device_id" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+                <field name="code" readonly="1"/>
+                <field name="source_name" readonly="1"/>
+                <field name="label"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hm_workshop_parameter_config_action" model="ir.actions.act_window">
+        <field name="name">Process values</field>
+        <field name="res_model">hm.workshop.parameter</field>
+        <field name="view_mode">list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('hm_workshop_parameter_view_config')})]"/>
+        <field name="search_view_id" ref="hm_workshop_parameter_view_search"/>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="hm_workshop_parameter_action" model="ir.actions.act_window">
+        <field name="name">Process values</field>
+        <field name="res_model">hm.workshop.parameter</field>
+        <field name="view_mode">list</field>
+        <!-- the list of the process values, and no other: the model has a second list (the settings), and without this the one that sorts
+             first by name would open -->
+        <field name="view_id" ref="hm_workshop_parameter_view_list"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

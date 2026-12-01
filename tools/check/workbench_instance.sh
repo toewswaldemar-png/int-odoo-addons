@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A long-lived Odoo on Tower with the CURRENT working tree of int_workbench, for testing by hand in a
+# A long-lived Odoo on Tower with the CURRENT working tree of hm_workshop, for testing by hand in a
 # browser (DB workbench_ui on fmtest_pg, container workbench_ui, port 8089, login admin / admin).
 # Run again to update it to the latest working tree (the database is kept; the module is
 # upgraded). `workbench_instance.sh reset` drops the database and starts from scratch.
@@ -13,7 +13,7 @@ IMAGE=odoo:19.0-hm-test
 DB=workbench_ui
 NAME=workbench_ui
 PORT=8089
-MODULE=int_workbench
+MODULE=hm_workshop
 
 cd "$(git rev-parse --show-toplevel)"
 if [[ "${1:-}" == reset ]]; then

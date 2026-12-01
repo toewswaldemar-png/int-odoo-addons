@@ -1,0 +1,948 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* int_ibdb
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 10:50+0000\n"
+"PO-Revision-Date: 2026-11-21 10:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__8d_customer
+msgid "8D report (customer)"
+msgstr "8D-Bericht (Kunde)"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__8d_internal
+msgid "8D report (internal)"
+msgstr "8D-Bericht (intern)"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__8d_supplier
+msgid "8D report (supplier)"
+msgstr "8D-Bericht (Lieferant)"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__partner_id
+msgid "Address"
+msgstr "Adresse"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_partner
+msgid "Address of the legacy ERP"
+msgstr "Adresse des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_partner_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_partners
+msgid "Addresses"
+msgstr "Adressen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_search__search_text
+msgid ""
+"All the words must be in the text of the row, in any order. Case and accents"
+" do not matter."
+msgstr ""
+"Alle Wörter müssen im Text der Zeile vorkommen, in beliebiger Reihenfolge. "
+"Groß- und Kleinschreibung und Akzente spielen keine Rolle."
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_form
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_form
+msgid "Amounts"
+msgstr "Beträge"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__article_id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__article_id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__article_id
+msgid "Article"
+msgstr "Artikel"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__article_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__article_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__article_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__article_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__article_no
+msgid "Article number"
+msgstr "Artikelnummer"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_article
+msgid "Article of the legacy ERP"
+msgstr "Artikel des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_article_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_articles
+msgid "Articles"
+msgstr "Artikel"
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_repair_order__serial_no
+msgid ""
+"As the old ERP calls it; it mostly holds the key of the device type, for "
+"example TKL_BR185-1_."
+msgstr ""
+"So nennt es das alte ERP; meist steht dort der Schlüssel des Gerätetyps, zum"
+" Beispiel TKL_BR185-1_."
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__bom_id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__bom_id
+msgid "Bill of materials"
+msgstr "Stückliste"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_bom
+msgid "Bill of materials of the legacy ERP"
+msgstr "Stückliste des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_bom_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_boms
+msgid "Bills of materials"
+msgstr "Stücklisten"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__blanket_purchase
+msgid "Blanket purchase order"
+msgstr "Rahmenbestellung"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__blanket_repair
+msgid "Blanket repair order"
+msgstr "Rahmen Reparatur"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__city
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__city
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__city
+msgid "City"
+msgstr "Ort"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__column_names
+msgid "Columns"
+msgstr "Spalten"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__country
+msgid "Country"
+msgstr "Land"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__created_on
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__created_on
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__created_on
+msgid "Created On"
+msgstr "Angelegt am"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__name1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__customer
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__customer_no
+msgid "Customer article number"
+msgstr "Kundenartikelnummer"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__customer_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__customer_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__customer_no
+msgid "Customer number"
+msgstr "Kundennummer"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_search
+msgid "Customer or fault"
+msgstr "Kunde oder Fehler"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__customer_order
+msgid "Customer order number"
+msgstr "Bestellnummer des Kunden"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_partner_view_search
+msgid "Customers"
+msgstr "Kunden"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__date
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__date
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__date
+msgid "Date"
+msgstr "Datum"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__delivery_date
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__delivery_date
+msgid "Delivery Date"
+msgstr "Liefertermin"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__delivery_note
+msgid "Delivery note"
+msgstr "Lieferschein"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Delivery notes"
+msgstr "Lieferscheine"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__name1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__name1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__name1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__name
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_search
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_bom_view_search
+msgid "Description"
+msgstr "Bezeichnung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__name2
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__name2
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__name2
+msgid "Description 2"
+msgstr "Bezeichnung 2"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__name3
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__name3
+msgid "Description 3"
+msgstr "Bezeichnung 3"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__device_name
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_search
+msgid "Device"
+msgstr "Gerät"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__device_no
+msgid "Device number"
+msgstr "Gerätenummer"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_repair_order
+msgid "Device of a repair of the legacy ERP"
+msgstr "Gerät einer Reparatur des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__order_ids
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_form
+msgid "Devices"
+msgstr "Geräte"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__diagnosis
+msgid "Diagnosis"
+msgstr "Befund"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__discount
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__discount
+msgid "Discount"
+msgstr "Rabatt"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__display_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__document_id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__document_id
+msgid "Document"
+msgstr "Beleg"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_document
+msgid "Document of the legacy ERP"
+msgstr "Beleg des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_document_action
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__document_ids
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_documents
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_partner_view_form
+msgid "Documents"
+msgstr "Belege"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__drawing
+msgid "Drawing"
+msgstr "Zeichnung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__due_date
+msgid "Due Date"
+msgstr "Fällig am"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__email
+msgid "Email"
+msgstr "E-Mail"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__employee
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__employee
+msgid "Employee"
+msgstr "Bearbeiter"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__error
+msgid "Fault"
+msgstr "Fehler"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__fax
+msgid "Fax"
+msgstr "Fax"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__footer_text
+msgid "Footer Text"
+msgstr "Fußtext"
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_article__ident1
+msgid ""
+"For a controller or a device the article number of the manufacturer, for "
+"example 3EGM009885R0001."
+msgstr ""
+"Bei einem Regler oder Gerät die Artikelnummer des Herstellers, zum Beispiel "
+"3EGM009885R0001."
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__bailment
+msgid "Free issue material"
+msgstr "Beistellung"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__goods_issue
+msgid "Goods issue"
+msgstr "Warenausgang"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__gross
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__gross
+msgid "Gross"
+msgstr "Brutto"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_search
+msgid "Has a bill of materials"
+msgstr "Hat eine Stückliste"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__header_text
+msgid "Header Text"
+msgstr "Kopftext"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__id
+msgid "ID"
+msgstr "ID"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__ident
+msgid "Identification"
+msgstr "Kennung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__ident1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__ident1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__ident1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__ident1
+msgid "Identification 1"
+msgstr "Kennung 1"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__ident2
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__ident2
+msgid "Identification 2"
+msgstr "Kennung 2"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_search
+msgid "In stock"
+msgstr "Auf Lager"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__indexed
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_table_view_search
+msgid "In the search"
+msgstr "In der Suche"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__inquiry
+msgid "Inquiry"
+msgstr "Anfrage"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__invoice
+msgid "Invoice"
+msgstr "Rechnung"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Invoices"
+msgstr "Rechnungen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__pk
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__key_columns
+msgid "Key"
+msgstr "Schlüssel"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__keyword
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__keyword
+msgid "Keyword"
+msgstr "Schlagwort"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__kind_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__kind
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Kind"
+msgstr "Art"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__kind
+msgid "Kind (number)"
+msgstr "Art (Nummer)"
+
+#. module: int_ibdb
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_root
+msgid "Legacy ERP"
+msgstr "Altes ERP"
+
+#. module: int_ibdb
+#: model:res.groups,name:int_ibdb.group_int_ibdb_user
+msgid "Legacy ERP Archive"
+msgstr "Archiv des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__location
+msgid "Location"
+msgstr "Lagerort"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__mobile
+msgid "Mobile"
+msgstr "Mobil"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__name1
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__name1
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_partner_view_search
+msgid "Name"
+msgstr "Name"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__name2
+msgid "Name 2"
+msgstr "Name 2"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__name3
+msgid "Name 3"
+msgstr "Name 3"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__source
+msgid "Name in the original"
+msgstr "Name im Original"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Name or title"
+msgstr "Name oder Titel"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__net
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__net
+msgid "Net"
+msgstr "Netto"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__note
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__note
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__note
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__note
+msgid "Note"
+msgstr "Notiz"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_form
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_bom_view_form
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_partner_view_form
+msgid "Notes"
+msgstr "Notizen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__number
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__number
+msgid "Number"
+msgstr "Nummer"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__line_count
+msgid "Number of positions"
+msgstr "Anzahl der Positionen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__open_amount
+msgid "Open"
+msgstr "Offen"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_table_view_form
+msgid "Open the rows"
+msgstr "Zeilen öffnen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__order_no
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__order
+msgid "Order"
+msgstr "Auftrag"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__order_confirmation
+msgid "Order confirmation"
+msgstr "Auftragsbestätigung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__order_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__order_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__order_no
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__order_no
+msgid "Order number"
+msgstr "Bestellnummer"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Orders"
+msgstr "Aufträge"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__part_name
+msgid "Part"
+msgstr "Teil"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__part_order_no
+msgid "Part order number"
+msgstr "Bestellnummer des Teils"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__reminder
+msgid "Payment reminder"
+msgstr "Zahlungserinnerung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__phone
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__phone2
+msgid "Phone 2"
+msgstr "Telefon 2"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__place
+msgid "Place of use"
+msgstr "Einbauort"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__position
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_bom_view_search
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_search
+msgid "Position"
+msgstr "Position"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_bom_line
+msgid "Position of a bill of materials of the legacy ERP"
+msgstr "Position einer Stückliste des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_document_line
+msgid "Position of a document of the legacy ERP"
+msgstr "Position eines Belegs des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_repair_line
+msgid "Position of a repair of the legacy ERP"
+msgstr "Position einer Reparatur des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom__line_ids
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__line_ids
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__line_ids
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_bom_view_form
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_form
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_form
+msgid "Positions"
+msgstr "Positionen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__purchase_price
+msgid "Purchase Price"
+msgstr "Einkaufspreis"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__purchase_order
+msgid "Purchase order"
+msgstr "Bestellung"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Purchase orders"
+msgstr "Bestellungen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__quantity
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__quantity
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__quantity
+msgid "Quantity"
+msgstr "Menge"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__quotation
+msgid "Quotation"
+msgstr "Angebot"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Quotations"
+msgstr "Angebote"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__received_on
+msgid "Received On"
+msgstr "Eingang am"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__remark
+msgid "Remark"
+msgstr "Bemerkung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__removed_on
+msgid "Removed On"
+msgstr "Ausbau am"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__description
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__repair_id
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__repair_id
+msgid "Repair"
+msgstr "Reparatur"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_repair
+msgid "Repair of the legacy ERP"
+msgstr "Reparatur des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__repair_purchase
+msgid "Repair purchase order"
+msgstr "Reparaturbestellung"
+
+#. module: int_ibdb
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__repair_quotation
+msgid "Repair quotation"
+msgstr "Kostenvoranschlag"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_repair_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_repairs
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_search
+msgid "Repairs"
+msgstr "Reparaturen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__row_html
+msgid "Row in the original"
+msgstr "Zeile im Original"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__row_count
+msgid "Rows"
+msgstr "Zeilen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__sales_price
+msgid "Sales Price"
+msgstr "Verkaufspreis"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_search_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_search
+msgid "Search"
+msgstr "Suche"
+
+#. module: int_ibdb
+#: model_terms:ir.actions.act_window,help:int_ibdb.int_ibdb_search_action
+msgid "Search all the data of the old ERP"
+msgstr "Alle Daten des alten ERP durchsuchen"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_search
+msgid "Searchable row of the legacy ERP"
+msgstr "Durchsuchbare Zeile des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__serial_no
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_repair_view_search
+msgid "Serial number"
+msgstr "Seriennummer"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__short_name
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__short_name
+msgid "Short Name"
+msgstr "Kurzbezeichnung"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__sort
+msgid "Sort"
+msgstr "Reihenfolge"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_order__status
+msgid "Status"
+msgstr "Status"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__stock
+#: model:ir.model.fields.selection,name:int_ibdb.selection__int_ibdb_document__kind_name__stock
+msgid "Stock"
+msgstr "Bestand"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_form
+msgid "Stock and prices"
+msgstr "Bestand und Preise"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__street
+msgid "Street"
+msgstr "Straße"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__supplier_no
+msgid "Supplier number"
+msgstr "Lieferantennummer"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_partner_view_search
+msgid "Suppliers"
+msgstr "Lieferanten"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__tbl
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_table__tbl
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_search_view_search
+msgid "Table"
+msgstr "Tabelle"
+
+#. module: int_ibdb
+#: model:ir.model,name:int_ibdb.model_int_ibdb_table
+msgid "Table of the legacy ERP"
+msgstr "Tabelle des alten ERP"
+
+#. module: int_ibdb
+#: model:ir.actions.act_window,name:int_ibdb.int_ibdb_table_action
+#: model:ir.ui.menu,name:int_ibdb.int_ibdb_menu_tables
+msgid "Tables"
+msgstr "Tabellen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair__technician
+msgid "Technician"
+msgstr "Techniker"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__long_text
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__long_text
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__search_text
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_search_view_search
+msgid "Text"
+msgstr "Text"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__body_norm
+msgid "Text (for the search)"
+msgstr "Text (für die Suche)"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_document_view_form
+msgid "Texts"
+msgstr "Texte"
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_bom__ident1
+msgid "The article number of the device or part, for example 3EGM092066R0001."
+msgstr ""
+"Die Artikelnummer des Geräts oder Teils, zum Beispiel 3EGM092066R0001."
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_table__key_columns
+msgid "The columns that identify a row, as the original had them."
+msgstr "Die Spalten, die eine Zeile kennzeichnen, wie das Original sie hatte."
+
+#. module: int_ibdb
+#. odoo-python
+#: code:addons/int_ibdb/__init__.py:0
+msgid ""
+"The foreign tables of the copy of the old ERP are missing. Run "
+"tools/ibdb/odoo_setup.sh for this database first (it connects the schema "
+"ibdb of this database to the database ibdb)."
+msgstr ""
+"Die Fremdtabellen der Kopie des alten ERP fehlen. Führe zuerst "
+"tools/ibdb/odoo_setup.sh für diese Datenbank aus (es verbindet das Schema "
+"ibdb dieser Datenbank mit der Datenbank ibdb)."
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_document__kind
+msgid ""
+"The number of the kind of document in the old ERP; its name is in the title "
+"of the document."
+msgstr ""
+"Die Nummer der Belegart im alten ERP; ihr Name steht in der Bezeichnung des "
+"Belegs."
+
+#. module: int_ibdb
+#. odoo-python
+#: code:addons/int_ibdb/models/int_ibdb_table.py:0
+msgid "The row is not in the copy any more."
+msgstr "Die Zeile ist nicht mehr in der Kopie."
+
+#. module: int_ibdb
+#. odoo-python
+#: code:addons/int_ibdb/models/int_ibdb_table.py:0
+msgid ""
+"The rows of %s are not in the search. Open one by its number from another "
+"table instead."
+msgstr ""
+"Die Zeilen von %s sind nicht in der Suche. Öffne eine Zeile stattdessen über"
+" ihre Nummer aus einer anderen Tabelle."
+
+#. module: int_ibdb
+#: model:ir.model.fields,help:int_ibdb.field_int_ibdb_table__indexed
+msgid "The rows of the table are found by the text search."
+msgstr "Die Zeilen der Tabelle werden von der Textsuche gefunden."
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__title
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_search__title
+msgid "Title"
+msgstr "Titel"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__total
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__total
+msgid "Total"
+msgstr "Summe"
+
+#. module: int_ibdb
+#: model_terms:ir.actions.act_window,help:int_ibdb.int_ibdb_search_action
+msgid ""
+"Type words into the search box. Every word has to be in the text of the row;"
+" case and accents do not matter."
+msgstr ""
+"Gib Wörter in das Suchfeld ein. Jedes Wort muss im Text der Zeile vorkommen;"
+" Groß- und Kleinschreibung und Akzente spielen keine Rolle."
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__unit
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_bom_line__unit
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__unit
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__unit
+msgid "Unit"
+msgstr "Einheit"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document_line__price
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_repair_line__price
+msgid "Unit price"
+msgstr "Einzelpreis"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_article__line_ids
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_article_view_form
+msgid "Used in"
+msgstr "Verwendet in"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_document__vat
+msgid "VAT"
+msgstr "MwSt."
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__vat_id
+msgid "VAT ID"
+msgstr "USt-IdNr."
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__website
+msgid "Website"
+msgstr "Webseite"
+
+#. module: int_ibdb
+#: model_terms:ir.ui.view,arch_db:int_ibdb.int_ibdb_table_view_search
+msgid "With rows"
+msgstr "Mit Zeilen"
+
+#. module: int_ibdb
+#: model:ir.model.fields,field_description:int_ibdb.field_int_ibdb_partner__zip
+msgid "Zip"
+msgstr "PLZ"

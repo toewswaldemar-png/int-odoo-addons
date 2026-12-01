@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="int_ibdb_menu_root" name="Legacy ERP" sequence="90" groups="group_int_ibdb_user"/>
+    <menuitem id="int_ibdb_menu_search" parent="int_ibdb_menu_root" action="int_ibdb_search_action" sequence="10"/>
+    <menuitem id="int_ibdb_menu_articles" parent="int_ibdb_menu_root" action="int_ibdb_article_action" sequence="20"/>
+    <menuitem id="int_ibdb_menu_boms" parent="int_ibdb_menu_root" action="int_ibdb_bom_action" sequence="30"/>
+    <menuitem id="int_ibdb_menu_partners" parent="int_ibdb_menu_root" action="int_ibdb_partner_action" sequence="40"/>
+    <menuitem id="int_ibdb_menu_documents" parent="int_ibdb_menu_root" action="int_ibdb_document_action" sequence="50"/>
+    <menuitem id="int_ibdb_menu_repairs" parent="int_ibdb_menu_root" action="int_ibdb_repair_action" sequence="60"/>
+    <menuitem id="int_ibdb_menu_tables" parent="int_ibdb_menu_root" action="int_ibdb_table_action" sequence="90"/>
+</odoo>
