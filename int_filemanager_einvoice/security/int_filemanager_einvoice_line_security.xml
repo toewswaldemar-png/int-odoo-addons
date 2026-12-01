@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- A line is as readable as its document: the rules of the document apply. -->
+    <record id="int_filemanager_einvoice_line_rule_reader" model="ir.rule">
+        <field name="name">Filemanager e-invoice line: as the document</field>
+        <field name="model_id" ref="model_int_filemanager_einvoice_line" />
+        <field name="domain_force">[('document_id', 'any', [])]</field>
+        <field name="groups" eval="[(4, ref('int_filemanager.int_filemanager_group_reader'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+</odoo>

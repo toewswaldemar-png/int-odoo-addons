@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="int_filemanager_document_view_form" model="ir.ui.view">
+        <field name="name">int.filemanager.document.view.form.einvoice</field>
+        <field name="model">int.filemanager.document</field>
+        <field name="inherit_id" ref="int_filemanager.int_filemanager_document_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_einvoice_to_pdf"
+                    type="object"
+                    string="Convert to PDF"
+                    class="btn-secondary"
+                    invisible="not einvoice_syntax"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_einvoice_open_visual"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-file-pdf-o"
+                    invisible="not einvoice_visual_id"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">PDF</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='beleg']" position="after">
+                <div
+                    class="alert alert-danger"
+                    role="alert"
+                    invisible="not einvoice_error"
+                >
+                    <field name="einvoice_error" />
+                </div>
+                <field name="einvoice_visual_id" invisible="1" />
+                <notebook invisible="not einvoice_syntax">
+                    <page string="Lines" name="einvoice_lines">
+                        <field name="einvoice_line_ids" readonly="1">
+                            <list create="0" edit="0" delete="0">
+                                <field name="number" />
+                                <field name="name" />
+                                <field name="seller_code" optional="show" />
+                                <field name="quantity" />
+                                <field name="unit" optional="show" />
+                                <field name="currency_id" column_invisible="1" />
+                                <field name="unit_price" />
+                                <field name="discount" optional="show" />
+                                <field name="tax_rate" optional="show" />
+                                <field name="net" sum="Total" />
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Payment" name="einvoice_payment">
+                        <group>
+                            <group>
+                                <field name="einvoice_payment_iban" />
+                                <field name="einvoice_payment_bic" />
+                                <field name="einvoice_payment_reference" />
+                                <field name="einvoice_payment_terms" />
+                            </group>
+                            <group>
+                                <field name="einvoice_buyer_name" />
+                                <field name="einvoice_buyer_reference" />
+                                <field name="einvoice_syntax" />
+                                <field name="einvoice_customization" />
+                            </group>
+                        </group>
+                        <field name="einvoice_notes" />
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The two actions that are rarely needed are in the menu of the cog, not in the header. -->
+    <record id="action_server_einvoice_read" model="ir.actions.server">
+        <field name="name">Read e-invoice</field>
+        <field name="model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_einvoice_read()</field>
+    </record>
+
+    <record id="action_server_einvoice_make_pdf" model="ir.actions.server">
+        <field name="name">Make PDF view</field>
+        <field name="model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_einvoice_make_pdf()</field>
+    </record>
+
+    <record id="int_filemanager_document_view_search" model="ir.ui.view">
+        <field name="name">int.filemanager.document.view.search.einvoice</field>
+        <field name="model">int.filemanager.document</field>
+        <field name="inherit_id" ref="int_filemanager.int_filemanager_document_view_search" />
+        <field name="arch" type="xml">
+            <filter name="filter_beleg_duplicates" position="after">
+                <filter name="filter_einvoice" string="E-invoices" domain="[('einvoice_syntax', '!=', False)]" />
+                <filter name="filter_einvoice_error" string="E-invoice problems" domain="[('einvoice_error', '!=', False)]" />
+            </filter>
+        </field>
+    </record>
+</odoo>

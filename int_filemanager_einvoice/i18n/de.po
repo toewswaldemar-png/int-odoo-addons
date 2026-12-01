@@ -1,0 +1,347 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* int_filemanager_einvoice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 08:00+0000\n"
+"PO-Revision-Date: 2026-12-01 08:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Amount due"
+msgstr "Zu zahlen"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__seller_code
+msgid "Article number"
+msgstr "Artikelnummer"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_payment_bic
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "BIC"
+msgstr "BIC"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_buyer_name
+msgid "Buyer"
+msgstr "Käufer"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_buyer_reference
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Buyer reference"
+msgstr "Käuferreferenz"
+
+#. module: int_filemanager_einvoice
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_form
+msgid "Convert to PDF"
+msgstr "In PDF umwandeln"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Credit note"
+msgstr "Gutschrift"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__currency_id
+msgid "Currency"
+msgstr "Währung"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Date"
+msgstr "Datum"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Delivery date"
+msgstr "Lieferdatum"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__name
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Description"
+msgstr "Beschreibung"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__description
+msgid "Details"
+msgstr "Einzelheiten"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__discount
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Discount"
+msgstr "Rabatt"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__document_id
+msgid "Document"
+msgstr "Dokument"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Due"
+msgstr "Fällig"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_error
+msgid "E-invoice problem"
+msgstr "Problem mit der E-Rechnung"
+
+#. module: int_filemanager_einvoice
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_search
+msgid "E-invoice problems"
+msgstr "Probleme mit E-Rechnungen"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_customization
+msgid "E-invoice profile"
+msgstr "Profil der E-Rechnung"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "E-invoice read: %s lines."
+msgstr "E-Rechnung eingelesen: %s Positionen."
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_syntax
+msgid "E-invoice syntax"
+msgstr "Syntax der E-Rechnung"
+
+#. module: int_filemanager_einvoice
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_search
+msgid "E-invoices"
+msgstr "E-Rechnungen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "From"
+msgstr "Von"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Gross total"
+msgstr "Summe brutto"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_payment_iban
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Invoice"
+msgstr "Rechnung"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_line_ids
+msgid "Invoice lines"
+msgstr "Rechnungspositionen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Invoice number"
+msgstr "Rechnungsnummer"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model,name:int_filemanager_einvoice.model_int_filemanager_einvoice_line
+msgid "Line of an e-invoice"
+msgstr "Position einer E-Rechnung"
+
+#. module: int_filemanager_einvoice
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_form
+msgid "Lines"
+msgstr "Positionen"
+
+#. module: int_filemanager_einvoice
+#: model:ir.actions.server,name:int_filemanager_einvoice.action_server_einvoice_make_pdf
+msgid "Make PDF view"
+msgstr "PDF-Ansicht erzeugen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Net"
+msgstr "Netto"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__net
+msgid "Net amount"
+msgstr "Nettobetrag"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Net total"
+msgstr "Summe netto"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Notes"
+msgstr "Hinweise"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_notes
+msgid "Notes of the invoice"
+msgstr "Hinweise der Rechnung"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Only an XML file can be read as an e-invoice."
+msgstr "Nur eine XML-Datei kann als E-Rechnung eingelesen werden."
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_form
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Payment"
+msgstr "Zahlung"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_payment_reference
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Payment reference"
+msgstr "Zahlungsreferenz"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_document__einvoice_payment_terms
+msgid "Payment terms"
+msgstr "Zahlungsbedingungen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "pcs"
+msgstr "Stk"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Pos."
+msgstr "Pos."
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__number
+msgid "Position"
+msgstr "Position"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Prepaid"
+msgstr "Angezahlt"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__quantity
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Quantity"
+msgstr "Menge"
+
+#. module: int_filemanager_einvoice
+#: model:ir.actions.server,name:int_filemanager_einvoice.action_server_einvoice_read
+msgid "Read e-invoice"
+msgstr "E-Rechnung einlesen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Reading aid made from the XML file. The XML file is the invoice."
+msgstr "Lesehilfe aus der XML-Datei. Die XML-Datei ist die Rechnung."
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__sequence
+msgid "Sequence"
+msgstr "Reihenfolge"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Terms"
+msgstr "Bedingungen"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "The file %s cannot be drawn: %s"
+msgstr "Die Datei %s kann nicht gezeichnet werden: %s"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "The file %s is no e-invoice in UBL or CII."
+msgstr "Die Datei %s ist keine E-Rechnung in UBL oder CII."
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "The PDF view was drawn from the XML file."
+msgstr "Die PDF-Ansicht wurde aus der XML-Datei erzeugt."
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "To"
+msgstr "An"
+
+#. module: int_filemanager_einvoice
+#: model_terms:ir.ui.view,arch_db:int_filemanager_einvoice.int_filemanager_document_view_form
+msgid "Total"
+msgstr "Summe"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__unit
+msgid "Unit code"
+msgstr "Einheit"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__unit_price
+msgid "Unit Price"
+msgstr "Einzelpreis"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "Unit price"
+msgstr "Einzelpreis"
+
+#. module: int_filemanager_einvoice
+#. odoo-python
+#: code:addons/int_filemanager_einvoice/models/int_filemanager_document.py:0
+msgid "VAT"
+msgstr "USt"
+
+#. module: int_filemanager_einvoice
+#: model:ir.model.fields,field_description:int_filemanager_einvoice.field_int_filemanager_einvoice_line__tax_rate
+msgid "VAT %"
+msgstr "USt %"

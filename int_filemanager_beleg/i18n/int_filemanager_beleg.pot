@@ -1,0 +1,173 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* int_filemanager_beleg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 08:00+0000\n"
+"PO-Revision-Date: 2026-12-01 08:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.actions.act_window,help:int_filemanager_beleg.int_filemanager_beleg_action
+msgid "A document becomes a voucher when it gets a voucher type in its properties. An e-invoice that is uploaded gets one by itself."
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_form
+msgid "Amounts"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_form
+msgid "Another document has the same voucher number from the same partner."
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,help:int_filemanager_beleg.field_int_filemanager_document__beleg_is_duplicate
+msgid "Another document that you may read has the same voucher number from the same partner."
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_state__checked
+msgid "Checked"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_due_date
+msgid "Due date"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_amount_total
+msgid "Gross amount"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_type__credit_note_in
+msgid "Incoming credit note"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_type__invoice_in
+msgid "Incoming invoice"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.actions.server,name:int_filemanager_beleg.action_server_beleg_create
+msgid "Make voucher"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_form
+msgid "Mark as checked"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_amount_net
+msgid "Net amount"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_state__new
+msgid "New"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.actions.act_window,help:int_filemanager_beleg.int_filemanager_beleg_action
+msgid "No vouchers yet"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_type__other
+msgid "Other voucher"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_type__credit_note_out
+msgid "Outgoing credit note"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields.selection,name:int_filemanager_beleg.selection__int_filemanager_document__beleg_type__invoice_out
+msgid "Outgoing invoice"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_partner_name
+msgid "Partner name"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_partner_vat
+msgid "Partner VAT ID"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_amount_tax
+msgid "Tax"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_form
+msgid "Voucher"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_date
+msgid "Voucher date"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_is_duplicate
+msgid "Voucher duplicate"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_search
+msgid "Voucher duplicates"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_number
+msgid "Voucher number"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_state
+msgid "Voucher state"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model:ir.model.fields,field_description:int_filemanager_beleg.field_int_filemanager_document__beleg_type
+msgid "Voucher type"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_search
+#: model:ir.actions.act_window,name:int_filemanager_beleg.int_filemanager_beleg_action
+#: model:ir.ui.menu,name:int_filemanager_beleg.int_filemanager_beleg_menu
+msgid "Vouchers"
+msgstr ""
+
+#. module: int_filemanager_beleg
+#: model_terms:ir.ui.view,arch_db:int_filemanager_beleg.int_filemanager_document_view_search
+msgid "Vouchers to check"
+msgstr ""

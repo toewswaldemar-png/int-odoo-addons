@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="int_filemanager_document_view_form" model="ir.ui.view">
+        <field name="name">int.filemanager.document.view.form.beleg</field>
+        <field name="model">int.filemanager.document</field>
+        <field name="inherit_id" ref="int_filemanager.int_filemanager_document_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_beleg_check"
+                    type="object"
+                    string="Mark as checked"
+                    class="btn-secondary"
+                    invisible="not beleg_type or beleg_state == 'checked'"
+                />
+                <field name="beleg_state" widget="statusbar" invisible="not beleg_type" />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="before">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not beleg_is_duplicate"
+                >
+                    Another document has the same voucher number from the same partner.
+                </div>
+            </xpath>
+            <!-- The type is there for a voucher only; "Make voucher" in the cog menu makes a file one. -->
+            <xpath expr="//group[@name='what']" position="inside">
+                <field name="beleg_type" invisible="not beleg_type" />
+            </xpath>
+            <xpath expr="//group[@name='main']" position="after">
+                <group name="beleg" invisible="not beleg_type">
+                    <field name="beleg_is_duplicate" invisible="1" />
+                    <field name="beleg_currency_id" invisible="1" />
+                    <group string="Voucher" name="beleg_data">
+                        <field name="beleg_number" />
+                        <field name="beleg_date" />
+                        <field name="beleg_due_date" />
+                        <field name="beleg_partner_name" />
+                        <field name="beleg_partner_vat" />
+                        <field name="beleg_partner_id" options="{'no_create': True}" />
+                    </group>
+                    <group string="Amounts" name="beleg_amounts">
+                        <field name="beleg_amount_net" />
+                        <field name="beleg_amount_tax" />
+                        <field name="beleg_amount_total" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="int_filemanager_document_view_list" model="ir.ui.view">
+        <field name="name">int.filemanager.document.view.list.beleg</field>
+        <field name="model">int.filemanager.document</field>
+        <field name="inherit_id" ref="int_filemanager.int_filemanager_document_view_list" />
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="beleg_type" optional="hide" />
+                <field name="beleg_number" optional="hide" />
+                <field name="beleg_date" optional="hide" />
+                <field name="beleg_partner_name" optional="hide" />
+                <field name="beleg_currency_id" column_invisible="1" />
+                <field name="beleg_amount_total" optional="hide" />
+                <field name="beleg_state" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="int_filemanager_document_view_search" model="ir.ui.view">
+        <field name="name">int.filemanager.document.view.search.beleg</field>
+        <field name="model">int.filemanager.document</field>
+        <field name="inherit_id" ref="int_filemanager.int_filemanager_document_view_search" />
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="beleg_number" />
+                <field name="beleg_partner_name" />
+            </field>
+            <filter name="filter_duplicates" position="after">
+                <separator />
+                <filter name="filter_beleg" string="Vouchers" domain="[('beleg_type', '!=', False)]" />
+                <filter name="filter_beleg_new" string="Vouchers to check" domain="[('beleg_state', '=', 'new')]" />
+                <filter
+                    name="filter_beleg_duplicates"
+                    string="Voucher duplicates"
+                    domain="[('beleg_is_duplicate', '=', True)]"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <!-- A file becomes a voucher by this action (form and list); an e-invoice is one by itself. -->
+    <record id="action_server_beleg_create" model="ir.actions.server">
+        <field name="name">Make voucher</field>
+        <field name="model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_model_id" ref="int_filemanager.model_int_filemanager_document" />
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_beleg_create()</field>
+    </record>
+
+    <record id="int_filemanager_beleg_action" model="ir.actions.act_window">
+        <field name="name">Vouchers</field>
+        <field name="res_model">int.filemanager.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('beleg_type', '!=', False)]</field>
+        <field name="context">{'search_default_filter_beleg_new': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No vouchers yet</p>
+            <p>A document becomes a voucher when it gets a voucher type in its properties. An e-invoice that is uploaded gets one by itself.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="int_filemanager_beleg_menu"
+        name="Vouchers"
+        parent="int_filemanager.menu_int_filemanager_root"
+        action="int_filemanager_beleg_action"
+        sequence="5"
+    />
+</odoo>

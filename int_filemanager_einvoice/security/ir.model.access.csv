@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_int_filemanager_einvoice_line_reader,int.filemanager.einvoice.line.reader,model_int_filemanager_einvoice_line,int_filemanager.int_filemanager_group_reader,1,0,0,0
