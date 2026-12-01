@@ -113,6 +113,26 @@ class TestFolderAndDocument(TransactionCase):
         empty.unlink()
         self.assertFalse(empty.exists())
 
+    def test_a_tree_of_empty_folders_is_deleted_at_once(self):
+        # What the list does when all the rows are ticked: parents and children in one call.
+        empty = self.Folder.create({"name": "Tree"})
+        child = self.Folder.create({"name": "Child", "parent_id": empty.id})
+        grandchild = self.Folder.create({"name": "Grandchild", "parent_id": child.id})
+        (empty | child | grandchild).unlink()
+        self.assertFalse((empty | child | grandchild).exists())
+
+    def test_a_tree_with_a_document_in_it_is_not_deleted_at_all(self):
+        tree = self.Folder.create({"name": "Tree"})
+        child = self.Folder.create({"name": "Child", "parent_id": tree.id})
+        self._document(folder=child)
+        with self.assertRaises(UserError):
+            (tree | child).unlink()
+        self.assertEqual((tree | child).exists(), tree | child)
+
+    def test_a_new_folder_without_a_name_has_an_empty_path(self):
+        # The form of a new folder asks for the name before there is one.
+        self.assertEqual(self.Folder.new({}).display_name, "")
+
     # --- documents ------------------------------------------------------------
 
     def test_the_content_lies_in_a_blob_and_not_in_an_attachment(self):

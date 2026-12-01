@@ -31,16 +31,6 @@
                     <button
                         type="button"
                         class="btn btn-secondary"
-                        t-att-class="{ 'active': panel.part === 'details' }"
-                        data-tooltip="Details"
-                        aria-label="Details"
-                        t-on-click="() => this.togglePanel('details')"
-                    >
-                        <i class="fa fa-info-circle" role="img" />
-                    </button>
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
                         t-att-class="{ 'active': panel.part === 'chatter' }"
                         data-tooltip="Chatter"
                         aria-label="Chatter"
@@ -53,9 +43,7 @@
         </xpath>
         <xpath expr="//Layout/t[@t-component='props.Renderer']" position="replace">
             <div class="o_int_filemanager_document d-flex flex-column flex-lg-row h-100">
-                <div class="o_int_filemanager_document_file flex-grow-1">
-                    <DocumentPreview file="file" onEdit="onEdit" />
-                </div>
+                <div class="o_int_filemanager_document_form flex-grow-1 overflow-auto">$0</div>
                 <ResizablePanel
                     t-if="panel.part"
                     t-key="panel.part"
@@ -66,8 +54,7 @@
                     onResize.bind="onPanelResize"
                 >
                     <div class="h-100 overflow-auto">
-                        <t t-if="panel.part === 'details'">$0</t>
-                        <Chatter t-else="" t-key="model.root.resId" t-props="chatterProps" />
+                        <Chatter t-key="model.root.resId" t-props="chatterProps" />
                     </div>
                 </ResizablePanel>
             </div>

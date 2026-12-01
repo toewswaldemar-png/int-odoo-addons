@@ -92,8 +92,9 @@ export class DocumentFile extends FileModelMixin(Object) {
         return this.isImage && this.mimetype !== "image/gif" && Boolean(this.folder_id);
     }
 
+    /** @override A text file that has a PDF to show (an e-invoice) is shown as that PDF, not twice. */
     get isText() {
-        return super.isText && !(this.size > TEXT_MAX_SIZE);
+        return super.isText && !this.isPdf && !(this.size > TEXT_MAX_SIZE);
     }
 
     get isVideo() {

@@ -720,6 +720,8 @@ msgstr "Dateien mit Vorschau"
 #. module: int_filemanager
 #: model:ir.model.fields,field_description:int_filemanager.field_int_filemanager_document__folder_id
 #: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_search
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_list
 msgid "Folder"
 msgstr "Ordner"
 
@@ -879,12 +881,6 @@ msgstr "Wie der übergeordnete Ordner"
 #: model_terms:ir.ui.view,arch_db:int_filemanager.res_config_settings_view_form
 msgid "Limits"
 msgstr "Limits"
-
-#. module: int_filemanager
-#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
-#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_list
-msgid "Location"
-msgstr "Ablageort"
 
 #. module: int_filemanager
 #. odoo-javascript
@@ -1661,4 +1657,21 @@ msgstr "Unterordner von %(folder)s"
 #: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_folder_view_form
 msgid "Subfolders"
 msgstr "Unterordner"
+
+#. module: int_filemanager
+#. odoo-javascript
+#: code:addons/int_filemanager/static/src/int_filemanager/fields/avatar/document_avatar_field.js:0
+msgid "Document preview"
+msgstr "Vorschau des Dokuments"
+
+#. module: int_filemanager
+#. odoo-javascript
+#: code:addons/int_filemanager/static/src/int_filemanager/fields/avatar/document_avatar_field.xml:0
+msgid "Show the file"
+msgstr "Datei anzeigen"
+
+#. module: int_filemanager
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
+msgid "File name"
+msgstr "Dateiname"
 

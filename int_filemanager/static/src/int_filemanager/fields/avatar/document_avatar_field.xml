@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="int_filemanager.DocumentAvatarField">
+        <div
+            class="o_int_filemanager_avatar"
+            t-att-class="{ 'o_int_filemanager_previewable': isViewable }"
+            t-att-role="isViewable and 'button'"
+            t-on-click="onClick"
+        >
+            <img
+                t-if="thumbnailUrl"
+                class="o_int_filemanager_avatar_picture"
+                t-att-src="thumbnailUrl"
+                alt=""
+                draggable="false"
+            />
+            <span
+                t-else=""
+                class="o_image o_int_filemanager_avatar_picture"
+                t-att-data-mimetype="mimetype"
+            />
+            <span t-if="isViewable" class="o_int_filemanager_avatar_hint" title="Show the file">
+                <i class="fa fa-search-plus" role="img" aria-hidden="true" />
+            </span>
+        </div>
+    </t>
+</templates>

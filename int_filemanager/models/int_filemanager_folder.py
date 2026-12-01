@@ -249,7 +249,7 @@ class IntFilemanagerFolder(models.Model):
             # No right on folders at all (a document seen through a record): none above is named.
             readable = {}
         for folder, chain in chains.items():
-            parts = [folder.name]
+            parts = [folder.name or ""]
             for folder_id in reversed(chain[:-1]):
                 if folder_id not in readable:
                     parts.append(PATH_HIDDEN)
@@ -370,13 +370,14 @@ class IntFilemanagerFolder(models.Model):
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_not_empty(self):
-        # active_test=False: an archived folder or document still keeps its place.
+        # active_test=False: an archived folder or document still keeps its place. A subfolder that is
+        # deleted with its parent does not: a tree can be chosen as a whole.
         Document = self.env["int.filemanager.document"].with_context(active_test=False)
         with_documents = {
             folder.id for [folder] in Document._read_group([("folder_id", "in", self.ids)], ["folder_id"])
         }
         for folder in self.with_context(active_test=False):
-            if folder.child_ids or folder.id in with_documents:
+            if folder.child_ids - self or folder.id in with_documents:
                 raise UserError(
                     self.env._(
                         "The folder %(name)s is not empty. Move or delete what is in it first.",

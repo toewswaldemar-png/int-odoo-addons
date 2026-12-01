@@ -695,6 +695,8 @@ msgstr ""
 #. module: int_filemanager
 #: model:ir.model.fields,field_description:int_filemanager.field_int_filemanager_document__folder_id
 #: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_search
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_list
 msgid "Folder"
 msgstr ""
 
@@ -857,12 +859,6 @@ msgstr ""
 #. module: int_filemanager
 #: model_terms:ir.ui.view,arch_db:int_filemanager.res_config_settings_view_form
 msgid "Limits"
-msgstr ""
-
-#. module: int_filemanager
-#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
-#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_list
-msgid "Location"
 msgstr ""
 
 #. module: int_filemanager
@@ -1576,3 +1572,21 @@ msgstr ""
 #: code:addons/int_filemanager/static/src/int_filemanager/views/drag/document_drag_ghost.js:0
 msgid "documents"
 msgstr ""
+
+#. module: int_filemanager
+#. odoo-javascript
+#: code:addons/int_filemanager/static/src/int_filemanager/fields/avatar/document_avatar_field.js:0
+msgid "Document preview"
+msgstr ""
+
+#. module: int_filemanager
+#. odoo-javascript
+#: code:addons/int_filemanager/static/src/int_filemanager/fields/avatar/document_avatar_field.xml:0
+msgid "Show the file"
+msgstr ""
+
+#. module: int_filemanager
+#: model_terms:ir.ui.view,arch_db:int_filemanager.int_filemanager_document_view_form
+msgid "File name"
+msgstr ""
+
