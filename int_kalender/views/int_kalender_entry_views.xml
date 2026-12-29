@@ -32,6 +32,7 @@
                             <field name="type_id" invisible="category != 'event'" placeholder="Choose or type a new one"/>
                             <field name="name" placeholder="Event or name as printed"/>
                             <field name="detail"/>
+                            <field name="partner_id" invisible="not partner_id"/>
                         </group>
                         <group>
                             <field name="column"/>

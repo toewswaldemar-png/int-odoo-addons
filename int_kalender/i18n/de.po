@@ -372,6 +372,7 @@ msgstr "Panorama"
 #. module: int_kalender
 #: model:ir.ui.menu,name:int_kalender.int_kalender_menu_root
 #: model:res.groups.privilege,name:int_kalender.int_kalender_privilege
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_res_partner_view_form
 msgid "Parish Calendar"
 msgstr "Gemeindekalender"
 
@@ -677,3 +678,39 @@ msgstr "Gemeindetermin"
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__section
 msgid "Section"
 msgstr "Bereich"
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_res_partner__birthdate
+msgid "Birthdate"
+msgstr "Geburtsdatum"
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_res_partner__calendar_birthday
+msgid "Birthday in Calendar"
+msgstr "Geburtstag im Kalender"
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_res_partner__calendar_name
+msgid "Name in Calendar"
+msgstr "Name im Kalender"
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_res_partner__calendar_name
+msgid "The name as the calendar prints it. Left empty, it is the first name and the first letter of the last name."
+msgstr "Der Name, wie ihn der Kalender druckt. Bleibt das Feld leer, sind es Vorname und erster Buchstabe des Nachnamens."
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__partner_id
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
+msgid "Take Over Birthdays"
+msgstr "Geburtstage übernehmen"
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/models/int_kalender_year.py:0
+msgid "Birthdays: %(created)s new, %(changed)s changed, %(removed)s removed."
+msgstr "Geburtstage: %(created)s neu, %(changed)s geändert, %(removed)s entfernt."

@@ -19,6 +19,7 @@
         <field name="arch" type="xml">
             <form duplicate="0">
                 <header>
+                    <button name="action_sync_birthdays" type="object" string="Take Over Birthdays" invisible="not id"/>
                     <button name="action_export_pdf" type="object" string="Download PDF" class="oe_highlight" invisible="not id"/>
                     <button name="action_export_json" type="object" string="Export JSON" invisible="not id"/>
                     <button name="action_export_zip" type="object" string="Astro ZIP with Images" invisible="not id"/>

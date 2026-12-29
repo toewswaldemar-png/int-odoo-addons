@@ -176,3 +176,25 @@ class TestIntKalender(TransactionCase):
         with self.assertRaises(AccessError):
             self.edition.with_user(editor).unlink()
         self.edition.with_user(editor).write({"title": "Changed"})
+
+    def test_birthdays_follow_the_contacts(self):
+        self.env["res.partner"].search([("birthdate", "!=", False)]).birthdate = False
+        edition = self.env["int.kalender.year"].create({"year": 2031, "title": "Test", "organization": "Test"})
+        january = edition.month_ids.filtered(lambda month: month.month == 1)
+        Entry = self.env["int.kalender.entry"]
+        typed = Entry.create({"month_id": january.id, "date": "2031-01-05", "name": "Anna B.", "category": "birthday"})
+        anna = self.env["res.partner"].create({"name": "Anna Berg", "birthdate": "1950-01-05"})
+        leap = self.env["res.partner"].create({"name": "Paul Otto Klein", "birthdate": "2000-02-29"})
+
+        def birthdays():
+            return Entry.search([("year_id", "=", edition.id), ("category", "=", "birthday")])
+
+        edition.action_sync_birthdays()
+        edition.action_sync_birthdays()
+        self.assertEqual(birthdays().mapped("name"), ["Anna B.", "Paul Otto K."])
+        self.assertEqual(typed.partner_id, anna)
+        self.assertEqual(str(birthdays()[1].date), "2031-02-28")
+        anna.write({"birthdate": "1950-03-07", "calendar_name": "Oma Anna"})
+        leap.calendar_birthday = False
+        edition.action_sync_birthdays()
+        self.assertEqual([(str(entry.date), entry.name) for entry in birthdays()], [("2031-03-07", "Oma Anna")])

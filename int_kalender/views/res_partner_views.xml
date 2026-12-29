@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_kalender_res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.int.kalender</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Parish Calendar" name="int_kalender" invisible="is_company" groups="int_kalender.int_kalender_group_editor">
+                        <group>
+                            <group>
+                                <field name="birthdate"/>
+                                <field name="calendar_birthday"/>
+                                <field name="calendar_name"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <!-- the members of a household are typed in the small form on its Contacts tab -->
+                <xpath expr="//field[@name='child_ids']/form//field[@name='function']" position="after">
+                    <field name="birthdate"/>
+                    <field name="calendar_birthday"/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

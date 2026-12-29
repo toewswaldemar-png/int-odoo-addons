@@ -1,11 +1,11 @@
 {
     "name": "Parish Calendar",
     "summary": "Edit the yearly parish calendar: monthly pages, events, birthdays and holidays.",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "category": "Productivity",
     "author": "Waldemar Toews",
     "license": "LGPL-3",
-    "depends": ["web"],
+    "depends": ["web", "contacts"],
     "data": [
         "security/int_kalender_security.xml",
         "security/ir.model.access.csv",
@@ -14,6 +14,7 @@
         "views/int_kalender_entry_views.xml",
         "views/int_kalender_month_views.xml",
         "views/int_kalender_year_views.xml",
+        "views/res_partner_views.xml",
         "views/int_kalender_menus.xml",
     ],
     "assets": {
