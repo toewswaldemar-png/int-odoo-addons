@@ -54,54 +54,28 @@
                 <field name="type_id"/>
                 <field name="month_id"/>
                 <field name="date"/>
+                <filter name="congregation" string="Congregation Event" domain="[('section', '=', 'congregation')]"/>
+                <filter name="brotherhood" string="Brotherhood Event" domain="[('section', '=', 'brotherhood')]"/>
+                <filter name="holiday" string="Holidays" domain="[('section', '=', 'holiday')]"/>
+                <filter name="birthday" string="Birthdays" domain="[('section', '=', 'birthday')]"/>
+                <separator/>
                 <filter name="published" string="In Export" domain="[('publish', '=', True)]"/>
                 <filter name="unpublished" string="Hidden" domain="[('publish', '=', False)]"/>
                 <group>
                     <filter name="group_month" string="Month" context="{'group_by': 'month_id'}"/>
                     <filter name="group_type" string="Event Type" context="{'group_by': 'type_id'}"/>
                 </group>
-            </search>
-        </field>
-    </record>
-
-    <!-- a search view of its own: the birthdays share the one above and have nothing to filter by these -->
-    <record id="int_kalender_entry_view_search_events" model="ir.ui.view">
-        <field name="name">int.kalender.entry.search.events</field>
-        <field name="model">int.kalender.entry</field>
-        <field name="inherit_id" ref="int_kalender_entry_view_search"/>
-        <field name="mode">primary</field>
-        <field name="priority">20</field>
-        <field name="arch" type="xml">
-            <data>
-            <filter name="published" position="before">
-                <filter name="congregation" string="Congregation Event" domain="[('category', '=', 'event'), '|', ('type_id', '=', False), ('type_id.kind', '=', 'congregation')]"/>
-                <filter name="brotherhood" string="Brotherhood Event" domain="[('type_id.kind', '=', 'brotherhood')]"/>
-                <filter name="holiday" string="Holidays" domain="[('category', '=', 'holiday')]"/>
-                <separator/>
-            </filter>
-            <xpath expr="//group" position="after">
                 <searchpanel>
                     <field name="year_id" icon="fa-calendar" enable_counters="1"/>
                     <field name="section" icon="fa-filter" enable_counters="1"/>
                 </searchpanel>
-            </xpath>
-            </data>
+            </search>
         </field>
     </record>
 
     <record id="int_kalender_entry_action_events" model="ir.actions.act_window">
-        <field name="name">Events and Holidays</field>
+        <field name="name">Entries</field>
         <field name="res_model">int.kalender.entry</field>
         <field name="view_mode">list,form</field>
-        <field name="domain">[('category', '!=', 'birthday')]</field>
-        <field name="search_view_id" ref="int_kalender_entry_view_search_events"/>
-    </record>
-
-    <record id="int_kalender_entry_action_birthdays" model="ir.actions.act_window">
-        <field name="name">Birthdays</field>
-        <field name="res_model">int.kalender.entry</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('category', '=', 'birthday')]</field>
-        <field name="context">{'default_category': 'birthday', 'default_column': 'left'}</field>
     </record>
 </odoo>

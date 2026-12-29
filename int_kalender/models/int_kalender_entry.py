@@ -23,7 +23,7 @@ class IntKalenderEntry(models.Model):
     type_id = fields.Many2one("int.kalender.entry.type", "Event Type", index=True, ondelete="restrict")
     # one stored value for the sidebar, which cannot group by a domain over the category and the type
     section = fields.Selection(
-        [("congregation", "Congregation Event"), ("brotherhood", "Brotherhood Event"), ("holiday", "Holidays")],
+        [("congregation", "Congregation Event"), ("brotherhood", "Brotherhood Event"), ("holiday", "Holidays"), ("birthday", "Birthdays")],
         compute="_compute_section", store=True,
     )
     name = fields.Char(
@@ -48,7 +48,7 @@ class IntKalenderEntry(models.Model):
             if entry.category == "event":
                 entry.section = entry.type_id.kind or "congregation"
             else:
-                entry.section = "holiday" if entry.category == "holiday" else False
+                entry.section = entry.category
 
     @api.onchange("category")
     def _onchange_category(self):

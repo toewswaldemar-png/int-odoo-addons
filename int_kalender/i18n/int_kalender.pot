@@ -91,8 +91,8 @@ msgid "Birthday"
 msgstr ""
 
 #. module: int_kalender
-#: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_action_birthdays
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_birthdays
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__birthday
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 msgid "Birthdays"
 msgstr ""
 
@@ -208,6 +208,8 @@ msgid "Editor"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_action_events
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_events
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__entry_ids
 msgid "Entries"
 msgstr ""
@@ -230,12 +232,6 @@ msgstr ""
 #. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_form
 msgid "Events and Birthdays"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_action_events
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_events
-msgid "Events and Holidays"
 msgstr ""
 
 #. module: int_kalender
@@ -267,7 +263,7 @@ msgid "Hidden"
 msgstr ""
 
 #. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__holiday
 msgid "Holidays"
 msgstr ""
@@ -322,7 +318,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__month_id
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_form
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_list
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Month"
 msgstr ""
@@ -335,12 +330,6 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__photo
 msgid "Month Photo"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.actions.act_window,name:int_kalender.int_kalender_month_action
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_month
-msgid "Monthly Pages"
 msgstr ""
 
 #. module: int_kalender
@@ -621,7 +610,7 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__brotherhood
 msgid "Brotherhood Event"
 msgstr ""
@@ -677,7 +666,7 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__congregation
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__congregation
 msgid "Congregation Event"
 msgstr ""

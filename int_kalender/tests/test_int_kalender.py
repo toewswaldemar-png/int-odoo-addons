@@ -103,7 +103,7 @@ class TestIntKalender(TransactionCase):
         entry.category = "holiday"
         self.assertEqual(entry.section, "holiday")
         entry.category = "birthday"
-        self.assertFalse(entry.section)
+        self.assertEqual(entry.section, "birthday")
 
     def test_export_carries_end_date_and_brotherhood(self):
         brother = self.env["int.kalender.entry.type"].create({"name": "Test Meeting", "kind": "brotherhood"})
