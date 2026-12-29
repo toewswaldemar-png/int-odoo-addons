@@ -25,6 +25,24 @@ class IntKalenderPerson(models.Model):
     )
     active = fields.Boolean(default=True)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        persons = super().create(vals_list)
+        self.env["int.kalender.year"]._sync_upcoming_birthdays()
+        return persons
+
+    def write(self, vals):
+        result = super().write(vals)
+        if {"first_name", "last_name", "household_id", "birthdate", "calendar_birthday", "calendar_name", "active"} & vals.keys():
+            self.env["int.kalender.year"]._sync_upcoming_birthdays()
+        return result
+
+    def unlink(self):
+        current = fields.Date.context_today(self).year
+        # the entries of past calendars keep the name, the coming ones lose the person
+        self.env["int.kalender.entry"].search([("person_id", "in", self.ids), ("year_id.year", ">=", current)]).unlink()
+        return super().unlink()
+
     @api.depends("first_name", "last_name")
     def _compute_name(self):
         for person in self:

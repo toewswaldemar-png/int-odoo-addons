@@ -67,7 +67,9 @@ class IntKalenderYear(models.Model):
             if not vals.get("month_ids"):
                 vals["month_ids"] = [fields.Command.create({"month": month}) for month in range(1, 13)]
         # keep the originals for printing, the attachments are stored as uploaded
-        return super(IntKalenderYear, self.with_context(image_no_postprocess=True)).create(vals_list)
+        editions = super(IntKalenderYear, self.with_context(image_no_postprocess=True)).create(vals_list)
+        editions._sync_birthdays()
+        return editions.with_env(self.env)
 
     def write(self, vals):
         moved = self.filtered(lambda edition: "year" in vals and edition.year != vals["year"])
@@ -153,44 +155,43 @@ class IntKalenderYear(models.Model):
             })
         return payload, assets
 
-    def action_sync_birthdays(self):
-        """Bring the birthdays of the edition in line with the members; entries typed by hand stay."""
-        self.ensure_one()
-        self.check_access("write")
+    @api.model
+    def _sync_upcoming_birthdays(self):
+        """Follow a change of the members in the editions from this year on; past calendars stay as they were printed."""
+        if self.env.context.get("int_kalender_no_sync"):
+            return
+        current = fields.Date.context_today(self).year
+        # an edition of this year whose birthdays were all typed by hand is left as it is
+        self.search([("year", ">=", current)]).filtered(
+            lambda edition: edition.year > current or edition.month_ids.entry_ids.person_id
+        )._sync_birthdays()
+
+    def _sync_birthdays(self):
+        """Bring the birthdays of the editions in line with the members; entries typed by hand stay."""
         Entry = self.env["int.kalender.entry"]
-        months = {month.month: month for month in self.month_ids}
-        entries = Entry.search([("year_id", "=", self.id), ("category", "=", "birthday")])
-        linked = {entry.person_id: entry for entry in entries.filtered("person_id")}
-        typed = {(entry.date, entry.name): entry for entry in entries if not entry.person_id}
         persons = self.env["int.kalender.person"].search([("birthdate", "!=", False), ("calendar_birthday", "=", True)])
-        new_values, changed, kept = [], 0, Entry
-        for person in persons:
-            month = person.birthdate.month
-            if month not in months:
-                continue
-            # someone born on 29 February is listed on the 28th in the other years
-            day = date(self.year, month, min(person.birthdate.day, monthrange(self.year, month)[1]))
-            name = person._calendar_name()
-            entry = linked.get(person) or typed.pop((day, name), Entry)
-            if not entry:
-                new_values.append({"month_id": months[month].id, "date": day, "name": name, "category": "birthday", "column": "left", "person_id": person.id})
-                continue
-            kept |= entry
-            if (entry.date, entry.name) != (day, name):
-                changed += 1
-            entry.write({"month_id": months[month].id, "date": day, "name": name, "person_id": person.id})
-        gone = entries.filtered("person_id") - kept
-        removed = len(gone)
-        gone.unlink()
-        Entry.create(new_values)
-        return {
-            "type": "ir.actions.client",
-            "tag": "display_notification",
-            "params": {
-                "type": "success",
-                "message": self.env._("Birthdays: %(created)s new, %(changed)s changed, %(removed)s removed.", created=len(new_values), changed=changed, removed=removed),
-            },
-        }
+        for edition in self:
+            months = {month.month: month for month in edition.month_ids}
+            entries = Entry.search([("year_id", "=", edition.id), ("category", "=", "birthday")])
+            linked = {entry.person_id: entry for entry in entries.filtered("person_id")}
+            typed = {(entry.date, entry.name): entry for entry in entries if not entry.person_id}
+            new_values, kept = [], Entry
+            for person in persons:
+                month = person.birthdate.month
+                if month not in months:
+                    continue
+                # someone born on 29 February is listed on the 28th in the other years
+                day = date(edition.year, month, min(person.birthdate.day, monthrange(edition.year, month)[1]))
+                name = person._calendar_name()
+                entry = linked.get(person) or typed.pop((day, name), Entry)
+                if not entry:
+                    new_values.append({"month_id": months[month].id, "date": day, "name": name, "category": "birthday", "column": "left", "person_id": person.id})
+                    continue
+                kept |= entry
+                if (entry.date, entry.name, entry.person_id) != (day, name, person):
+                    entry.write({"month_id": months[month].id, "date": day, "name": name, "person_id": person.id})
+            (entries.filtered("person_id") - kept).unlink()
+            Entry.create(new_values)
 
     def action_export_json(self):
         """Download the data file of the edition."""

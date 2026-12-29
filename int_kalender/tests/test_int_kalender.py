@@ -192,12 +192,13 @@ class TestIntKalender(TransactionCase):
         def birthdays():
             return Entry.search([("year_id", "=", edition.id), ("category", "=", "birthday")])
 
-        edition.action_sync_birthdays()
-        edition.action_sync_birthdays()
         self.assertEqual(birthdays().mapped("name"), ["Anna B.", "Paul K."])
         self.assertEqual(typed.person_id, anna)
         self.assertEqual(str(birthdays()[1].date), "2031-02-28")
         anna.write({"birthdate": "1950-03-07", "calendar_name": "Oma Anna"})
         leap.active = False
-        edition.action_sync_birthdays()
         self.assertEqual([(str(entry.date), entry.name) for entry in birthdays()], [("2031-03-07", "Oma Anna")])
+        later = self.env["int.kalender.year"].create({"year": 2032, "title": "Later", "organization": "Test"})
+        self.assertEqual(later.month_ids.entry_ids.mapped("name"), ["Oma Anna"])
+        anna.unlink()
+        self.assertFalse(birthdays())

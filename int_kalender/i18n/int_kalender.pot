@@ -125,12 +125,6 @@ msgid "Birthdays"
 msgstr ""
 
 #. module: int_kalender
-#. odoo-python
-#: code:addons/int_kalender/models/int_kalender_year.py:0
-msgid "Birthdays: %(created)s new, %(changed)s changed, %(removed)s removed."
-msgstr ""
-
-#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__brotherhood
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
@@ -680,11 +674,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__street
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__street
 msgid "Street"
-msgstr ""
-
-#. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
-msgid "Take Over Birthdays"
 msgstr ""
 
 #. module: int_kalender

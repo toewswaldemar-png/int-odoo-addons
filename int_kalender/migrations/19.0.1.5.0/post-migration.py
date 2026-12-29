@@ -12,7 +12,8 @@ from odoo import SUPERUSER_ID, api
 def migrate(cr, version):
     if not version:  # a new installation has nothing to carry over
         return
-    env = api.Environment(cr, SUPERUSER_ID, {})
+    # the entries are linked below, a sync in between would add them a second time
+    env = api.Environment(cr, SUPERUSER_ID, {"int_kalender_no_sync": True})
     cr.execute("""
         SELECT p.id, p.name, p.birthdate, p.calendar_birthday, p.calendar_name, p.active, p.street, p.city, p.phone,
                h.id, h.name, h.street, h.city, h.phone
