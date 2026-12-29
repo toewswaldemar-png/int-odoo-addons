@@ -266,6 +266,11 @@ msgid "Hidden"
 msgstr ""
 
 #. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+msgid "Holidays"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__category__holiday
 msgid "Holiday"
 msgstr ""
@@ -614,7 +619,7 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
 msgid "Brotherhood Event"
 msgstr ""
 
@@ -669,5 +674,6 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__congregation
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
 msgid "Congregation Event"
 msgstr ""
