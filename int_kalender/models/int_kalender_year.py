@@ -154,32 +154,32 @@ class IntKalenderYear(models.Model):
         return payload, assets
 
     def action_sync_birthdays(self):
-        """Bring the birthdays of the edition in line with the contacts; entries typed by hand stay."""
+        """Bring the birthdays of the edition in line with the members; entries typed by hand stay."""
         self.ensure_one()
         self.check_access("write")
         Entry = self.env["int.kalender.entry"]
         months = {month.month: month for month in self.month_ids}
         entries = Entry.search([("year_id", "=", self.id), ("category", "=", "birthday")])
-        linked = {entry.partner_id: entry for entry in entries.filtered("partner_id")}
-        typed = {(entry.date, entry.name): entry for entry in entries if not entry.partner_id}
-        partners = self.env["res.partner"].search([("birthdate", "!=", False), ("calendar_birthday", "=", True), ("is_company", "=", False)])
+        linked = {entry.person_id: entry for entry in entries.filtered("person_id")}
+        typed = {(entry.date, entry.name): entry for entry in entries if not entry.person_id}
+        persons = self.env["int.kalender.person"].search([("birthdate", "!=", False), ("calendar_birthday", "=", True)])
         new_values, changed, kept = [], 0, Entry
-        for partner in partners:
-            month = partner.birthdate.month
+        for person in persons:
+            month = person.birthdate.month
             if month not in months:
                 continue
             # someone born on 29 February is listed on the 28th in the other years
-            day = date(self.year, month, min(partner.birthdate.day, monthrange(self.year, month)[1]))
-            name = partner._calendar_name()
-            entry = linked.get(partner) or typed.pop((day, name), Entry)
+            day = date(self.year, month, min(person.birthdate.day, monthrange(self.year, month)[1]))
+            name = person._calendar_name()
+            entry = linked.get(person) or typed.pop((day, name), Entry)
             if not entry:
-                new_values.append({"month_id": months[month].id, "date": day, "name": name, "category": "birthday", "column": "left", "partner_id": partner.id})
+                new_values.append({"month_id": months[month].id, "date": day, "name": name, "category": "birthday", "column": "left", "person_id": person.id})
                 continue
             kept |= entry
             if (entry.date, entry.name) != (day, name):
                 changed += 1
-            entry.write({"month_id": months[month].id, "date": day, "name": name, "partner_id": partner.id})
-        gone = entries.filtered("partner_id") - kept
+            entry.write({"month_id": months[month].id, "date": day, "name": name, "person_id": person.id})
+        gone = entries.filtered("person_id") - kept
         removed = len(gone)
         gone.unlink()
         Entry.create(new_values)

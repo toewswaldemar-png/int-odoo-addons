@@ -30,6 +30,12 @@ msgid "A PDF export is already running. Please try again in a moment."
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__active
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__active
+msgid "Active"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__detail
 msgid "Additional Text"
 msgstr ""
@@ -38,15 +44,27 @@ msgstr ""
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__prayers
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__thanksgiving
 msgid ""
-"An empty line separates two bullet points. Put ** around a key word to print "
-"it in bold. Add ' | Phil 4,7' at the end of a point to print a Bible "
+"An empty line separates two bullet points. Put ** around a key word to print"
+" it in bold. Add ' | Phil 4,7' at the end of a point to print a Bible "
 "reference."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.constraint,message:int_kalender.constraint_int_kalender_entry_type_name_uniq
+msgid "An event type with this name already exists."
 msgstr ""
 
 #. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/tools/int_kalender_pdf.py:0
 msgid "An image path lies outside the calendar folder."
+msgstr ""
+
+#. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_person_view_form
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_person_view_search
+msgid "Archived"
 msgstr ""
 
 #. module: int_kalender
@@ -86,14 +104,38 @@ msgid "Bible Verse"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__birthdate
+msgid "Birthdate"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__category__birthday
 msgid "Birthday"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__calendar_birthday
+msgid "Birthday in Calendar"
 msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__birthday
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 msgid "Birthdays"
+msgstr ""
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/models/int_kalender_year.py:0
+msgid "Birthdays: %(created)s new, %(changed)s changed, %(removed)s removed."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__brotherhood
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+msgid "Brotherhood Event"
 msgstr ""
 
 #. module: int_kalender
@@ -104,6 +146,11 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model,name:int_kalender.model_int_kalender_entry
 msgid "Calendar Entry"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model,name:int_kalender.model_int_kalender_entry_type
+msgid "Calendar Event Type"
 msgstr ""
 
 #. module: int_kalender
@@ -122,13 +169,37 @@ msgid "Category"
 msgstr ""
 
 #. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_form
+msgid "Choose or type a new one"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__city
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__city
+msgid "City"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__classic
 msgid "Classic"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__organization
 msgid "Congregation"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__congregation
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__congregation
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+msgid "Congregation Event"
 msgstr ""
 
 #. module: int_kalender
@@ -151,14 +222,20 @@ msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__create_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__create_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__create_uid
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__create_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__create_uid
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__create_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__create_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__create_date
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__create_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__create_date
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__create_date
 msgid "Created on"
 msgstr ""
@@ -166,6 +243,16 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__date
 msgid "Date"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__day_blocks
+msgid "Day Blocks"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__day_rows
+msgid "Day Rows"
 msgstr ""
 
 #. module: int_kalender
@@ -180,7 +267,10 @@ msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__display_name
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__display_name
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__display_name
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__display_name
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__display_name
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__display_name
 msgid "Display Name"
 msgstr ""
@@ -191,8 +281,8 @@ msgid "Download PDF"
 msgstr ""
 
 #. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__year_id
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__year_id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__year_id
 msgid "Edition"
 msgstr ""
 
@@ -208,9 +298,14 @@ msgid "Editor"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__date_end
+msgid "End Date"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_action_events
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_events
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__entry_ids
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_events
 msgid "Entries"
 msgstr ""
 
@@ -222,6 +317,18 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__event_index
 msgid "Event Index"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__type_id
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+msgid "Event Type"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_type_action
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_entry_types
+msgid "Event Types"
 msgstr ""
 
 #. module: int_kalender
@@ -240,6 +347,24 @@ msgid "Export JSON"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.actions.act_window,name:int_kalender.int_kalender_household_action
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_households
+msgid "Families"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model,name:int_kalender.model_int_kalender_household
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__household_id
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_household_view_list
+msgid "Family"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__name
+msgid "Family Name"
+msgstr ""
+
+#. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/models/int_kalender_year.py:0
 msgid "Fill in the theme, the photo and the background for: %(months)s."
@@ -253,8 +378,35 @@ msgid ""
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__first_name
+msgid "First Name"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_entry__name
 msgid "For a birthday, enter the name as it should appear in the calendar."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry__date_end
+msgid ""
+"For an event of several days: the last day. The calendar prints the period "
+"once, on the first day."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__prayer_heading
+msgid "Heading above the prayer points of every monthly page."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__thanksgiving_heading
+msgid "Heading above the thanksgiving points of every monthly page."
+msgstr ""
+
+#. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
+msgid "Headings in the Calendar"
 msgstr ""
 
 #. module: int_kalender
@@ -263,19 +415,22 @@ msgid "Hidden"
 msgstr ""
 
 #. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__holiday
-msgid "Holidays"
-msgstr ""
-
-#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__category__holiday
 msgid "Holiday"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__holiday
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+msgid "Holidays"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__id
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__id
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__id
 msgid "ID"
 msgstr ""
@@ -291,15 +446,38 @@ msgid "Include in Export"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__kind
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__phone
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__landline
+msgid "Landline"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__last_name
+msgid "Last Name"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__write_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__write_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__write_uid
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__write_uid
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__write_uid
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__write_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__write_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__write_date
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__write_date
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__write_date
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -310,8 +488,25 @@ msgid "Left"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model,name:int_kalender.model_int_kalender_person
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__person_id
+msgid "Member"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.actions.act_window,name:int_kalender.int_kalender_person_action
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_members
+msgid "Members"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__column__middle
 msgid "Middle"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__phone
+msgid "Mobile"
 msgstr ""
 
 #. module: int_kalender
@@ -343,6 +538,17 @@ msgid "Motto"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__name
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__name
+msgid "Name"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__calendar_name
+msgid "Name in Calendar"
+msgstr ""
+
+#. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_form
 msgid "One line of text for each printed line"
 msgstr ""
@@ -370,14 +576,19 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.ui.menu,name:int_kalender.int_kalender_menu_root
 #: model:res.groups.privilege,name:int_kalender.int_kalender_privilege
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_res_partner_view_form
 msgid "Parish Calendar"
 msgstr ""
 
 #. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/models/int_kalender_year.py:0
+#: code:addons/int_kalender/tests/test_int_kalender.py:0
 msgid "Parish Calendar %(year)s"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__person_ids
+msgid "Persons"
 msgstr ""
 
 #. module: int_kalender
@@ -424,8 +635,30 @@ msgid "Prayer & Intercession"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__prayer_heading
+msgid "Prayer Heading"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__cover_print_title
+msgid "Print Title on Cover"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__cover_print_title
+msgid ""
+"Print the title and the congregation over the cover image. Switch it off for"
+" an image that already carries them."
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__column__right
 msgid "Right"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__section
+msgid "Section"
 msgstr ""
 
 #. module: int_kalender
@@ -434,8 +667,24 @@ msgid "Separate bullet points by an empty line"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__compact
 msgid "Small Print"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__street
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__street
+msgid "Street"
+msgstr ""
+
+#. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
+msgid "Take Over Birthdays"
 msgstr ""
 
 #. module: int_kalender
@@ -454,6 +703,11 @@ msgid "Thanksgiving & Worship"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__thanksgiving_heading
+msgid "Thanksgiving Heading"
+msgstr ""
+
+#. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/tools/int_kalender_pdf.py:0
 msgid "The PDF export must have a cover and twelve monthly pages."
@@ -469,6 +723,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/int_kalender/tools/int_kalender_pdf.py:0
 msgid "The PDF file could not be built or read on the server."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry_type__kind
+msgid "The calendar prints the events of the brotherhood in their own color."
 msgstr ""
 
 #. module: int_kalender
@@ -496,8 +755,21 @@ msgid "The edition must have all twelve months for the export."
 msgstr ""
 
 #. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/models/int_kalender_entry.py:0
+msgid "The end date must not lie before the first day."
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.constraint,message:int_kalender.constraint_int_kalender_month_valid_month
 msgid "The month number must be between 1 and 12."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_person__calendar_name
+msgid ""
+"The name as the calendar prints it. Left empty, it is the first name and the"
+" first letter of the last name."
 msgstr ""
 
 #. module: int_kalender
@@ -521,16 +793,6 @@ msgid "Title"
 msgstr ""
 
 #. module: int_kalender
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__day_blocks
-msgid "Day Blocks"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__day_rows
-msgid "Day Rows"
-msgstr ""
-
-#. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__week_cards
 msgid "Week Cards"
 msgstr ""
@@ -538,177 +800,4 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__week_grid
 msgid "Week Grid"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__cover_print_title
-msgid "Print Title on Cover"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__cover_print_title
-msgid ""
-"Print the title and the congregation over the cover image. Switch it off for "
-"an image that already carries them."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__thanksgiving_heading
-msgid "Thanksgiving Heading"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__thanksgiving_heading
-msgid "Heading above the thanksgiving points of every monthly page."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__prayer_heading
-msgid "Prayer Heading"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__prayer_heading
-msgid "Heading above the prayer points of every monthly page."
-msgstr ""
-
-#. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
-msgid "Headings in the Calendar"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model,name:int_kalender.model_int_kalender_entry_type
-msgid "Calendar Event Type"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__name
-msgid "Name"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__kind
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-msgid "Kind"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__sequence
-msgid "Sequence"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry_type__active
-msgid "Active"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry_type__kind
-msgid "The calendar prints the events of the brotherhood in their own color."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__brotherhood
-msgid "Brotherhood Event"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__date_end
-msgid "End Date"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry__date_end
-msgid "For an event of several days: the last day. The calendar prints the period once, on the first day."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__type_id
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
-msgid "Event Type"
-msgstr ""
-
-#. module: int_kalender
-#. odoo-python
-#: code:addons/int_kalender/models/int_kalender_entry.py:0
-msgid "The end date must not lie before the first day."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.constraint,message:int_kalender.constraint_int_kalender_entry_type_name_uniq
-msgid "An event type with this name already exists."
-msgstr ""
-
-#. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_form
-msgid "Choose or type a new one"
-msgstr ""
-
-#. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-msgid "Archived"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.actions.act_window,name:int_kalender.int_kalender_entry_type_action
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_entry_types
-msgid "Event Types"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_configuration
-msgid "Configuration"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__congregation
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
-#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__congregation
-msgid "Congregation Event"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__section
-msgid "Section"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_res_partner__birthdate
-msgid "Birthdate"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_res_partner__calendar_birthday
-msgid "Birthday in Calendar"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_res_partner__calendar_name
-msgid "Name in Calendar"
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,help:int_kalender.field_res_partner__calendar_name
-msgid "The name as the calendar prints it. Left empty, it is the first name and the first letter of the last name."
-msgstr ""
-
-#. module: int_kalender
-#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__partner_id
-msgid "Contact"
-msgstr ""
-
-#. module: int_kalender
-#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
-msgid "Take Over Birthdays"
-msgstr ""
-
-#. module: int_kalender
-#. odoo-python
-#: code:addons/int_kalender/models/int_kalender_year.py:0
-msgid "Birthdays: %(created)s new, %(changed)s changed, %(removed)s removed."
 msgstr ""

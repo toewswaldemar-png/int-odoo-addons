@@ -31,7 +31,7 @@ class IntKalenderEntry(models.Model):
         help="For a birthday, enter the name as it should appear in the calendar.",
     )
     detail = fields.Char("Additional Text")
-    partner_id = fields.Many2one("res.partner", "Contact", index="btree_not_null", readonly=True, copy=False)
+    person_id = fields.Many2one("int.kalender.person", "Member", index="btree_not_null", readonly=True, copy=False)
     column = fields.Selection([("left", "Left"), ("middle", "Middle"), ("right", "Right")], "Position", required=True, default="right")
     compact = fields.Boolean("Small Print")
     publish = fields.Boolean("Include in Export", default=True)

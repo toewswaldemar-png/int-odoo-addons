@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_kalender_person_view_list" model="ir.ui.view">
+        <field name="name">int.kalender.person.list</field>
+        <field name="model">int.kalender.person</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="last_name"/>
+                <field name="first_name"/>
+                <field name="birthdate"/>
+                <field name="street"/>
+                <field name="city"/>
+                <field name="landline" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="calendar_birthday" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_kalender_person_view_form" model="ir.ui.view">
+        <field name="name">int.kalender.person.form</field>
+        <field name="model">int.kalender.person</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="first_name"/>
+                            <field name="last_name"/>
+                            <field name="household_id"/>
+                            <field name="street" readonly="household_id" force_save="1"/>
+                            <field name="city" readonly="household_id" force_save="1"/>
+                            <field name="landline" readonly="household_id" force_save="1"/>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="birthdate"/>
+                            <field name="calendar_birthday"/>
+                            <field name="calendar_name"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_kalender_person_view_search" model="ir.ui.view">
+        <field name="name">int.kalender.person.search</field>
+        <field name="model">int.kalender.person</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="household_id"/>
+                <field name="city"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <searchpanel>
+                    <field name="household_id" icon="fa-home" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_kalender_person_action" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">int.kalender.person</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="int_kalender_household_view_list" model="ir.ui.view">
+        <field name="name">int.kalender.household.list</field>
+        <field name="model">int.kalender.household</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="display_name" string="Family"/>
+                <field name="street"/>
+                <field name="city"/>
+                <field name="phone"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_kalender_household_view_form" model="ir.ui.view">
+        <field name="name">int.kalender.household.form</field>
+        <field name="model">int.kalender.household</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="street"/>
+                            <field name="city"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                    <field name="person_ids" context="{'default_last_name': name}">
+                        <list editable="bottom">
+                            <field name="first_name"/>
+                            <field name="last_name"/>
+                            <field name="birthdate"/>
+                            <field name="phone"/>
+                            <field name="calendar_birthday"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_kalender_household_action" model="ir.actions.act_window">
+        <field name="name">Families</field>
+        <field name="res_model">int.kalender.household</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
