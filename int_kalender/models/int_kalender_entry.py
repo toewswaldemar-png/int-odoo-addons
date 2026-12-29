@@ -30,6 +30,7 @@ class IntKalenderEntry(models.Model):
         "Text", required=True, compute="_compute_name", store=True, readonly=False, precompute=True,
         help="For a birthday, enter the name as it should appear in the calendar.",
     )
+    age = fields.Integer(compute="_compute_age", help="The age reached in the year of the edition, for a birthday taken over from a member.")
     detail = fields.Char("Additional Text")
     person_id = fields.Many2one("int.kalender.person", "Member", index="btree_not_null", readonly=True, copy=False)
     column = fields.Selection([("left", "Left"), ("middle", "Middle"), ("right", "Right")], "Position", required=True, default="right")
@@ -50,6 +51,19 @@ class IntKalenderEntry(models.Model):
                 entry.section = entry.type_id.kind or "congregation"
             else:
                 entry.section = entry.category
+
+    @api.depends("category", "person_id.birthdate", "month_id.year_id.year")
+    def _compute_age(self):
+        for entry in self:
+            born = entry.person_id.birthdate
+            entry.age = max(entry.month_id.year_id.year - born.year, 0) if born and entry.category == "birthday" else 0
+
+    def _printed_text(self):
+        """Return the text as the calendar prints it: a birthday carries the age where the edition asks for it."""
+        self.ensure_one()
+        age, rule = self.age, self.month_id.year_id.birthday_age
+        printed = age and self.person_id.show_age and (rule == "all" or (rule == "from_70" and age >= 70) or (rule == "round" and age >= 50 and not age % 5))
+        return f"{self.name.strip()} ({age})" if printed else self.name.strip()
 
     @api.onchange("category")
     def _onchange_category(self):
@@ -81,7 +95,7 @@ class IntKalenderEntry(models.Model):
             "date": self.date.isoformat(),
             "category": self.category,
             "column": self.column,
-            "text": self.name.strip(),
+            "text": self._printed_text(),
         }
         if self.date_end and self.date_end > self.date:
             value["until"] = self.date_end.isoformat()

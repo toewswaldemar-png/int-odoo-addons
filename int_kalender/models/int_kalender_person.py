@@ -23,6 +23,7 @@ class IntKalenderPerson(models.Model):
         "Name in Calendar",
         help="The name as the calendar prints it. Left empty, it is the first name and the first letter of the last name.",
     )
+    show_age = fields.Boolean("Show Age", default=True, help="Switch off to print the birthday of this person without the age.")
     active = fields.Boolean(default=True)
 
     @api.model_create_multi

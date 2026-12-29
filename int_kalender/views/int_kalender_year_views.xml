@@ -30,6 +30,7 @@
                             <field name="title"/>
                             <field name="organization"/>
                             <field name="pdf_layout"/>
+                            <field name="birthday_age"/>
                             <field name="cover_alt"/>
                             <field name="cover_print_title"/>
                         </group>

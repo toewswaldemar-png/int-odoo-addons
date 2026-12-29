@@ -39,6 +39,7 @@
                             <field name="birthdate"/>
                             <field name="calendar_birthday"/>
                             <field name="calendar_name"/>
+                            <field name="show_age"/>
                         </group>
                     </group>
                 </sheet>

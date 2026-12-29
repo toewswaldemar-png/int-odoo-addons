@@ -8,6 +8,7 @@
                 <field name="date"/>
                 <field name="date_end" optional="show"/>
                 <field name="name"/>
+                <field name="age" optional="show"/>
                 <field name="type_id" optional="show"/>
                 <field name="category"/>
                 <field name="month_id"/>

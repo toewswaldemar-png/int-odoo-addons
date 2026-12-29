@@ -202,3 +202,16 @@ class TestIntKalender(TransactionCase):
         self.assertEqual(later.month_ids.entry_ids.mapped("name"), ["Oma Anna"])
         anna.unlink()
         self.assertFalse(birthdays())
+
+    def test_birthday_carries_the_age(self):
+        edition = self.env["int.kalender.year"].create({"year": 2033, "title": "Ages", "organization": "Test"})
+        person = self.env["int.kalender.person"].create({"first_name": "Old", "last_name": "Timer", "birthdate": "1960-04-02"})
+        entry = edition.month_ids.entry_ids.filtered(lambda entry: entry.person_id == person)
+        self.assertEqual((entry.age, entry._astro_value()["text"]), (73, "Old T. (73)"))
+        for rule, text in (("none", "Old T."), ("from_70", "Old T. (73)"), ("round", "Old T.")):
+            edition.birthday_age = rule
+            self.assertEqual(entry._printed_text(), text)
+        edition.birthday_age = "all"
+        person.show_age = False
+        self.assertEqual(entry._printed_text(), "Old T.")
+

@@ -41,6 +41,16 @@ msgid "Additional Text"
 msgstr "Zusatztext"
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__age
+msgid "Age"
+msgstr "Alter"
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__birthday_age
+msgid "Age at Birthdays"
+msgstr "Alter bei Geburtstagen"
+
+#. module: int_kalender
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__prayers
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__thanksgiving
 msgid ""
@@ -270,6 +280,11 @@ msgid "Display Name"
 msgstr "Anzeigename"
 
 #. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__none
+msgid "Do Not Show"
+msgstr "Nicht anzeigen"
+
+#. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Download PDF"
 msgstr "PDF herunterladen"
@@ -336,6 +351,16 @@ msgid "Events and Birthdays"
 msgstr "Termine und Geburtstage"
 
 #. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__round
+msgid "Every Fifth Year from 50"
+msgstr "Ab 50 alle fünf Jahre"
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__all
+msgid "Everyone"
+msgstr "Alle"
+
+#. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Export JSON"
 msgstr "JSON exportieren"
@@ -387,6 +412,11 @@ msgid ""
 "For an event of several days: the last day. The calendar prints the period "
 "once, on the first day."
 msgstr "Bei einem mehrtägigen Termin der letzte Tag. Der Kalender druckt den Zeitraum einmal, am ersten Tag."
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__from_70
+msgid "From 70"
+msgstr "Ab 70"
 
 #. module: int_kalender
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_year__prayer_heading
@@ -666,6 +696,11 @@ msgid "Sequence"
 msgstr "Reihenfolge"
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__show_age
+msgid "Show Age"
+msgstr "Alter zeigen"
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__compact
 msgid "Small Print"
 msgstr "Kleine Schrift"
@@ -675,6 +710,11 @@ msgstr "Kleine Schrift"
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__street
 msgid "Street"
 msgstr "Straße"
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_person__show_age
+msgid "Switch off to print the birthday of this person without the age."
+msgstr "Ausschalten, um den Geburtstag dieser Person ohne Alter zu drucken."
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__name
@@ -713,6 +753,13 @@ msgstr "Der PDF-Export hat nach %(seconds)s Sekunden abgebrochen."
 #: code:addons/int_kalender/tools/int_kalender_pdf.py:0
 msgid "The PDF file could not be built or read on the server."
 msgstr "Die PDF-Datei konnte auf dem Server nicht erstellt oder gelesen werden."
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry__age
+msgid ""
+"The age reached in the year of the edition, for a birthday taken over from a"
+" member."
+msgstr "Das Alter, das im Jahr der Ausgabe erreicht wird, bei einem von einem Mitglied übernommenen Geburtstag."
 
 #. module: int_kalender
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_entry_type__kind
@@ -790,3 +837,10 @@ msgstr "Wochenkarten"
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__week_grid
 msgid "Week Grid"
 msgstr "Wochenraster"
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__birthday_age
+msgid ""
+"Which birthdays are printed with the age the person reaches in the year of "
+"the edition."
+msgstr "Bei welchen Geburtstagen das Alter gedruckt wird, das die Person im Jahr der Ausgabe erreicht."

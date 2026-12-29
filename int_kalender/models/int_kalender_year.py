@@ -40,6 +40,11 @@ class IntKalenderYear(models.Model):
     cover_image = fields.Binary(attachment=True)
     cover_alt = fields.Char("Cover Alternative Text")
     cover_print_title = fields.Boolean("Print Title on Cover", default=True, help="Print the title and the congregation over the cover image. Switch it off for an image that already carries them.")
+    birthday_age = fields.Selection(
+        [("none", "Do Not Show"), ("all", "Everyone"), ("from_70", "From 70"), ("round", "Every Fifth Year from 50")],
+        "Age at Birthdays", required=True, default="all",
+        help="Which birthdays are printed with the age the person reaches in the year of the edition.",
+    )
     thanksgiving_heading = fields.Char("Thanksgiving Heading", default=DEFAULT_THANKSGIVING_HEADING, help="Heading above the thanksgiving points of every monthly page.")
     prayer_heading = fields.Char("Prayer Heading", default=DEFAULT_PRAYER_HEADING, help="Heading above the prayer points of every monthly page.")
     month_ids = fields.One2many("int.kalender.month", "year_id", string="Months", copy=False)

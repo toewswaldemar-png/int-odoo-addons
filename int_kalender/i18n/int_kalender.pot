@@ -41,6 +41,16 @@ msgid "Additional Text"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__age
+msgid "Age"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__birthday_age
+msgid "Age at Birthdays"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__prayers
 #: model:ir.model.fields,help:int_kalender.field_int_kalender_month__thanksgiving
 msgid ""
@@ -270,6 +280,11 @@ msgid "Display Name"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__none
+msgid "Do Not Show"
+msgstr ""
+
+#. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Download PDF"
 msgstr ""
@@ -336,6 +351,16 @@ msgid "Events and Birthdays"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__round
+msgid "Every Fifth Year from 50"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__all
+msgid "Everyone"
+msgstr ""
+
+#. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Export JSON"
 msgstr ""
@@ -386,6 +411,11 @@ msgstr ""
 msgid ""
 "For an event of several days: the last day. The calendar prints the period "
 "once, on the first day."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__birthday_age__from_70
+msgid "From 70"
 msgstr ""
 
 #. module: int_kalender
@@ -666,6 +696,11 @@ msgid "Sequence"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__show_age
+msgid "Show Age"
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__compact
 msgid "Small Print"
 msgstr ""
@@ -674,6 +709,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_household__street
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__street
 msgid "Street"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_person__show_age
+msgid "Switch off to print the birthday of this person without the age."
 msgstr ""
 
 #. module: int_kalender
@@ -712,6 +752,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/int_kalender/tools/int_kalender_pdf.py:0
 msgid "The PDF file could not be built or read on the server."
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_entry__age
+msgid ""
+"The age reached in the year of the edition, for a birthday taken over from a"
+" member."
 msgstr ""
 
 #. module: int_kalender
@@ -789,4 +836,11 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_year__pdf_layout__week_grid
 msgid "Week Grid"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__birthday_age
+msgid ""
+"Which birthdays are printed with the age the person reaches in the year of "
+"the edition."
 msgstr ""
