@@ -13,7 +13,7 @@ Der Grundstock stammt aus dem Modul `gemeindekalender_astro`; Modelle, Rechte un
 3. Termine, Feiertage und Geburtstage im Monat oder über das Menü **Einträge**, mit Ausgabe und Bereich in der Seitenleiste. Der Kalendertag muss im Monat der Ausgabe liegen.
    - Bei einem Termin wählt man die **Terminart** aus der Liste; der Text wird eingetragen und bleibt änderbar. Fehlt die Art, tippt man den Namen und legt sie direkt an. Die Liste pflegt man unter **Gemeindekalender → Konfiguration → Terminarten**; dort steht auch, ob die Art ein Gemeinde- oder ein Bruderschaftstermin ist. Bruderschaftstermine druckt das Layout „Tageszeilen“ in Blau.
    - Dauert ein Termin mehrere Tage, trägt man ihn am ersten Tag ein und setzt das **Enddatum**. Der Kalender druckt den Zeitraum einmal („13.–15.03.“).
-4. In der Ausgabe: **Download PDF**, **Export JSON** oder **Astro ZIP with Images**. Der Export verlangt Titelgrafik sowie Thema und Foto in allen zwölf Monaten; der Hintergrund ist freigestellt. Das Layout „Tageszeilen“ zeigt ihn am Seitenrand und zwischen den Kästen; fehlt er, entsteht er beim PDF-Export weichgezeichnet aus dem Monatsfoto.
+4. In der Ausgabe: **Download PDF**, **Export JSON** oder **Astro ZIP with Images**. Der Export verlangt Titelgrafik sowie Thema und Foto in allen zwölf Monaten; der Hintergrund ist freigestellt. Das Layout „Tageszeilen“ zeigt ihn am Seitenrand und zwischen den Kästen; fehlt er, entsteht er beim PDF-Export weichgezeichnet aus dem Monatsfoto (abschaltbar in der Ausgabe mit „Hintergrund aus dem Monatsfoto“).
 
 Wer die Ausgaben pflegen darf, bestimmt die Gruppe **Gemeindekalender → Editor**.
 

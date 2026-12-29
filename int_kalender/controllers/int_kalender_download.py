@@ -18,7 +18,7 @@ class IntKalenderDownload(http.Controller):
             return request.not_found()
         try:
             payload, assets = edition._astro_export(include_images=True)
-            body = render_pdf(payload, assets, layout=edition.pdf_layout)
+            body = render_pdf(payload, assets, layout=edition.pdf_layout, soft_background=edition.soft_background)
         except (UserError, PdfRenderError) as error:
             # the download client of the web client expects the envelope of report_download
             error = error if isinstance(error, UserError) else UserError(str(error))

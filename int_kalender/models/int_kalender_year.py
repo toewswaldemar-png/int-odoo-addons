@@ -37,6 +37,10 @@ class IntKalenderYear(models.Model):
     title = fields.Char(required=True)
     organization = fields.Char("Congregation", required=True)
     pdf_layout = fields.Selection(PDF_LAYOUTS, "PDF Layout", required=True, default="classic", help="Design of the monthly pages when this edition is exported as PDF.")
+    soft_background = fields.Boolean(
+        "Background from Month Photo", default=True,
+        help="The day rows layout shows the blurred month photo behind a page that has no background of its own. Switch it off for white pages.",
+    )
     cover_image = fields.Binary(attachment=True)
     cover_alt = fields.Char("Cover Alternative Text")
     cover_print_title = fields.Boolean("Print Title on Cover", default=True, help="Print the title and the congregation over the cover image. Switch it off for an image that already carries them.")

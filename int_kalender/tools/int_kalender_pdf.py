@@ -152,18 +152,19 @@ def _stage_project(project, payload, assets, layout):
         destination.write_bytes(image)
 
 
-def render_pdf(payload, assets, *, layout="classic"):
+def render_pdf(payload, assets, *, layout="classic", soft_background=True):
     """Render the snapshot of an edition in a private project and return the complete PDF.
 
     :param payload: the data file of the export
     :param assets: the images of the export by their path in the project
     :param layout: the key of the layout of the monthly pages
+    :param soft_background: make the missing backgrounds of the day rows layout from the month photos
     :raise PdfRenderError: if the PDF cannot be built
     """
     if layout not in LAYOUTS:
         raise PdfRenderError(_lt("The chosen calendar layout is unknown."))
     node, browser = check_configuration()
-    if layout == "day_rows":
+    if layout == "day_rows" and soft_background:
         payload, assets = soft_backgrounds(payload, assets)
     if not _render_slot.acquire(blocking=False):
         raise PdfRenderError(_lt("A PDF export is already running. Please try again in a moment."))

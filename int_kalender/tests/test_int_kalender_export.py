@@ -12,6 +12,7 @@ from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
 from ..controllers import int_kalender_download as download_controller
 from ..models import int_kalender_year as year_models
+from ..tools import int_kalender_pdf as pdf_tools
 from ..tools.int_kalender_astro import astro_zip
 from ..tools.int_kalender_pdf import SOFT_SIZE, PdfRenderError, soft_backgrounds
 
@@ -70,6 +71,15 @@ class TestCalendarExport(TransactionCase):
         # the export of the data keeps what the editor uploaded
         self.assertEqual(payload['months'][1]['media']['background'], '')
         self.assertEqual(len(soft_assets), len(assets) + 11)
+
+    def test_soft_background_can_be_switched_off(self):
+        self.assertTrue(self.edition.soft_background)
+        with patch.object(pdf_tools, 'soft_backgrounds', side_effect=AssertionError) as soft, \
+                patch.object(pdf_tools, 'check_configuration', return_value=('node', 'browser')), \
+                patch.object(pdf_tools, '_stage_project', side_effect=OSError):
+            with self.assertRaises(PdfRenderError):
+                pdf_tools.render_pdf({}, {}, layout='day_rows', soft_background=False)
+        soft.assert_not_called()
 
     def test_year_zip_and_entries(self):
         png = sample_png((2400, 1300))
@@ -172,7 +182,7 @@ class TestCalendarDownload(HttpCase):
         renderer.assert_called_once()
         passed_payload, images = renderer.call_args.args
         self.assertEqual(passed_payload, payload)
-        self.assertEqual(renderer.call_args.kwargs, {'layout': 'portrait'})
+        self.assertEqual(renderer.call_args.kwargs, {'layout': 'portrait', 'soft_background': True})
         self.assertEqual(len(images), 25)
         self.assertEqual(pdf_response.status_code, 200)
         self.assertEqual(pdf_response.headers['Content-Type'], 'application/pdf')

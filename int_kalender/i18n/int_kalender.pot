@@ -104,6 +104,18 @@ msgid "Background"
 msgstr ""
 
 #. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__soft_background
+msgid "Background from Month Photo"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,help:int_kalender.field_int_kalender_year__soft_background
+msgid ""
+"The day rows layout shows the blurred month photo behind a page that has no "
+"background of its own. Switch it off for white pages."
+msgstr ""
+
+#. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__verse_reference
 msgid "Bible Reference"
 msgstr ""
