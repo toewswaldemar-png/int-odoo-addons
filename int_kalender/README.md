@@ -9,7 +9,7 @@ Der Grundstock stammt aus dem Modul `gemeindekalender_astro`; Modelle, Rechte un
 1. **Gemeindekalender → Ausgaben → Neu**: Kalenderjahr, Titel, Gemeindename und Titelgrafik erfassen. Beim Speichern entstehen die zwölf Monate.
 - **Geburtstage**: Geburtsdatum unter **Mitglieder** pflegen (Familien unter Konfiguration). Die Ausgaben ab dem laufenden Jahr folgen automatisch, von Hand angelegte Einträge bleiben. **Alter bei Geburtstagen** an der Ausgabe bestimmt, wessen Alter gedruckt wird.
 
-2. **Monatsseiten**: Thema, Leitsatz, Bibelvers, Dank- und Gebetspunkte, Monatsfoto und Hintergrund. Eine Leerzeile trennt zwei Aufzählungspunkte.
+2. **Monatsseiten** (eigenes Menü mit der Ausgabe in der Seitenleiste, auch aus der Ausgabe erreichbar): Thema, Leitsatz, Bibelvers, Dank- und Gebetspunkte, Monatsfoto und Hintergrund. Eine Leerzeile trennt zwei Aufzählungspunkte.
 3. Termine, Feiertage und Geburtstage im Monat oder über das Menü **Einträge**, mit Ausgabe und Bereich in der Seitenleiste. Der Kalendertag muss im Monat der Ausgabe liegen.
    - Bei einem Termin wählt man die **Terminart** aus der Liste; der Text wird eingetragen und bleibt änderbar. Fehlt die Art, tippt man den Namen und legt sie direkt an. Die Liste pflegt man unter **Gemeindekalender → Konfiguration → Terminarten**; dort steht auch, ob die Art ein Gemeinde- oder ein Bruderschaftstermin ist. Bruderschaftstermine druckt das Layout „Tageszeilen“ in Blau.
    - Dauert ein Termin mehrere Tage, trägt man ihn am ersten Tag ein und setzt das **Enddatum**. Der Kalender druckt den Zeitraum einmal („13.–15.03.“).

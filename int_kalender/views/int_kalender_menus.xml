@@ -2,6 +2,7 @@
 <odoo>
     <menuitem id="int_kalender_menu_root" name="Parish Calendar" sequence="45" groups="int_kalender_group_editor"/>
     <menuitem id="int_kalender_menu_year" parent="int_kalender_menu_root" action="int_kalender_year_action" sequence="10"/>
+    <menuitem id="int_kalender_menu_month" parent="int_kalender_menu_root" action="int_kalender_month_action" sequence="20"/>
     <menuitem id="int_kalender_menu_events" parent="int_kalender_menu_root" action="int_kalender_entry_action_events" sequence="30"/>
     <menuitem id="int_kalender_menu_members" parent="int_kalender_menu_root" action="int_kalender_person_action" sequence="40"/>
     <menuitem id="int_kalender_menu_configuration" name="Configuration" parent="int_kalender_menu_root" sequence="90"/>

@@ -537,6 +537,7 @@ msgstr "Handy"
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__month_id
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_form
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_month_view_list
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Month"
 msgstr "Monat"
@@ -550,6 +551,12 @@ msgstr "Monatsnummer"
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__photo
 msgid "Month Photo"
 msgstr "Monatsfoto"
+
+#. module: int_kalender
+#: model:ir.actions.act_window,name:int_kalender.int_kalender_month_action
+#: model:ir.ui.menu,name:int_kalender.int_kalender_menu_month
+msgid "Monthly Pages"
+msgstr "Monatsseiten"
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__month_ids
