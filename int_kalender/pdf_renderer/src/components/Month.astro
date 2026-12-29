@@ -19,7 +19,7 @@ const titleId = `monat-${data.month}`;
   '--thanks-top': `${layout.thanksTop}pt`, '--prayer-offset': `${layout.prayerOffset}pt`,
   '--verse-spacing': `${layout.verseSpacing}pt`, '--reference-right': `${378 - layout.referenceRight}pt`,
 }}>
-  <img class="sheet-background" src={`./${data.media.background}`} alt="" />
+  {data.media.background && <img class="sheet-background" src={`./${data.media.background}`} alt="" />}
   <section class="editorial" aria-label="Monatsthema">
     <h2 class="theme-heading"><SmallCaps text={data.theme} /></h2>
     <blockquote class="verse">

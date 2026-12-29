@@ -97,7 +97,7 @@ class IntKalenderYear(models.Model):
                     raise ValidationError(self.env._("Cover: please upload a readable JPEG, PNG or WebP of at most 16 MiB and 30 megapixels.")) from error
 
     def _check_export_ready(self):
-        """Check that the edition is complete: cover, title, congregation and all twelve months with theme, photo and background."""
+        """Check that the edition is complete: cover, title, congregation and all twelve months with theme and photo."""
         self.ensure_one()
         self.check_access("read")
         edition = self.with_context(bin_size=True)
@@ -108,10 +108,10 @@ class IntKalenderYear(models.Model):
         missing = [
             format_date(self.env, date(edition.year, month.month, 1), date_format="LLLL")
             for month in edition.month_ids.sorted("month")
-            if not (month.theme and month.theme.strip() and month.photo and month.background)
+            if not (month.theme and month.theme.strip() and month.photo)
         ]
         if missing:
-            raise UserError(self.env._("Fill in the theme, the photo and the background for: %(months)s.", months=", ".join(missing)))
+            raise UserError(self.env._("Fill in the theme and the photo for: %(months)s.", months=", ".join(missing)))
 
     def _astro_export(self, include_images=False):
         """Return the data file of the export, schema version 2, and the images by their path in the Astro project."""
@@ -150,7 +150,7 @@ class IntKalenderYear(models.Model):
                 "verse": {"lines": text_lines(month.verse_lines), "reference": month.verse_reference or ""},
                 "motto": month.motto or "",
                 "media": {
-                    "background": asset_path(month.background, f"{prefix}-hintergrund"),
+                    "background": asset_path(month.background, f"{prefix}-hintergrund") if month.background else "",
                     "photo": asset_path(month.photo, f"{prefix}-foto"),
                     "photoAlt": month.photo_alt or "",
                 },

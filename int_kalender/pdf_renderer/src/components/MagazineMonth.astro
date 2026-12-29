@@ -9,7 +9,7 @@ const { name, days } = makeMonth(year, data, getLayout(data.month).showOpeningWe
 ---
 <section class="sheet alt-sheet magazine-sheet" aria-label={`${name} ${year} · Fotomagazin`}>
   <div class="magazine-story">
-    <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+    {data.media.background && <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />}
     <header class="magazine-heading">
       <p class="magazine-date">{name} <span>{year}</span></p>
       <h2>{data.theme}</h2>

@@ -386,7 +386,7 @@ msgstr ""
 #. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/models/int_kalender_year.py:0
-msgid "Fill in the theme, the photo and the background for: %(months)s."
+msgid "Fill in the theme and the photo for: %(months)s."
 msgstr ""
 
 #. module: int_kalender

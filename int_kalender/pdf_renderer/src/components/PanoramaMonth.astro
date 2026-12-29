@@ -11,7 +11,7 @@ const titleId = `panorama-${data.month}`;
 const verse = data.verse.lines.join(' ');
 ---
 <section class="sheet panorama" aria-labelledby={titleId} data-month={data.month}>
-  <img class="panorama-background" src={`./${data.media.background}`} alt="" />
+  {data.media.background && <img class="panorama-background" src={`./${data.media.background}`} alt="" />}
   <header class="panorama-heading">
     <h2 id={titleId}>{name} <span>{year}</span></h2>
     <div class="panorama-heading-text">

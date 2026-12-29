@@ -10,7 +10,7 @@ const categories = [['event', 'Termine'], ['birthday', 'Geburtstage'], ['holiday
 const entries = days.flatMap((day) => [...day.left, ...day.middle, ...day.right]);
 ---
 <section class="sheet alt-sheet index-sheet" aria-label={`${name} ${year} · Terminregister`}>
-  <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+  {data.media.background && <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />}
   <header class="index-header">
     <div>
       <h2>{name} <span>{year}</span></h2>

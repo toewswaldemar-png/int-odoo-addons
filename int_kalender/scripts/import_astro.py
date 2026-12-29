@@ -57,7 +57,7 @@ def import_astro(environment, project_root):
         "thanksgiving": "\n\n".join(month["thanksgiving"]),
         "prayers": "\n\n".join(month["prayers"]),
         "photo": image_data(month["media"]["photo"]),
-        "background": image_data(month["media"]["background"]),
+        "background": month["media"]["background"] and image_data(month["media"]["background"]),
         "photo_alt": month["media"]["photoAlt"],
         "entry_ids": [Command.create(entry_value(entry, index)) for index, entry in enumerate(month["entries"])],
     }) for month in months]

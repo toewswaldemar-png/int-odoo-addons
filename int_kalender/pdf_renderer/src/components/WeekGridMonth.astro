@@ -32,7 +32,7 @@ const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
     </table>
   </div>
   <aside class="week-grid-sidebar" aria-label="Monatsthema und Gebetsanliegen">
-    <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+    {data.media.background && <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />}
     <h3>{data.theme}</h3>
     <img class="week-grid-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
     <div class="alt-editorial"><Editorial data={data} /></div>

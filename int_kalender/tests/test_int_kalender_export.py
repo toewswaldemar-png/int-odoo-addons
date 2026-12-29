@@ -48,6 +48,14 @@ class TestCalendarExport(TransactionCase):
         with self.assertRaises(ValidationError):
             self.january.photo = base64.b64encode(b'keine Bilddatei')
 
+    def test_export_without_background(self):
+        image = base64.b64encode(sample_png())
+        self.edition.cover_image = image
+        self.edition.month_ids.write({'theme': 'Gebet', 'photo': image})
+        payload, assets = self.edition._astro_export(include_images=True)
+        self.assertEqual({month['media']['background'] for month in payload['months']}, {''})
+        self.assertEqual(len(assets), 13)
+
     def test_year_zip_and_entries(self):
         png = sample_png((2400, 1300))
         image = base64.b64encode(png)

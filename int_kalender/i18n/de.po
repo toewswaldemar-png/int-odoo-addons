@@ -386,8 +386,8 @@ msgstr "Familienname"
 #. module: int_kalender
 #. odoo-python
 #: code:addons/int_kalender/models/int_kalender_year.py:0
-msgid "Fill in the theme, the photo and the background for: %(months)s."
-msgstr "Ergänzen Sie Thema, Monatsfoto und Hintergrund für: %(months)s."
+msgid "Fill in the theme and the photo for: %(months)s."
+msgstr "Ergänzen Sie Thema und Monatsfoto für: %(months)s."
 
 #. module: int_kalender
 #. odoo-python

@@ -8,7 +8,7 @@ const { name, days } = makeMonth(year, data, false);
 const weeks = getCalendarWeeks(days);
 ---
 <section class="sheet alt-sheet week-cards-sheet" aria-label={`${name} ${year} · Wochenkarten`}>
-  <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+  {data.media.background && <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />}
   <header class="week-cards-header">
     <h2>{name} <span>{year}</span></h2>
     <h3>{data.theme}</h3>
