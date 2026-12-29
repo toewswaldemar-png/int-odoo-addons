@@ -35,7 +35,7 @@
                             <field name="cover_print_title"/>
                         </group>
                         <group>
-                            <field name="cover_image" widget="image" options="{'size': [340, 240]}"/>
+                            <field name="cover_image" widget="image" options="{'size': [340, 0]}"/>
                         </group>
                     </group>
                     <group string="Headings in the Calendar">
