@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="int_kalender_type_abendmahl" model="int.kalender.entry.type">
+        <field name="name">Abendmahl</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="int_kalender_type_adventsingen" model="int.kalender.entry.type">
+        <field name="name">Adventsingen</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="int_kalender_type_erntedankfest" model="int.kalender.entry.type">
+        <field name="name">Erntedankfest</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="int_kalender_type_evangelisation" model="int.kalender.entry.type">
+        <field name="name">Evangelisation</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="int_kalender_type_familie" model="int.kalender.entry.type">
+        <field name="name">Familie</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="int_kalender_type_freie_beitraege" model="int.kalender.entry.type">
+        <field name="name">Freie Beiträge</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="int_kalender_type_gebetswoche" model="int.kalender.entry.type">
+        <field name="name">Gebetswoche</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="int_kalender_type_gemeindechor" model="int.kalender.entry.type">
+        <field name="name">Gemeindechor</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="int_kalender_type_gemeindefest" model="int.kalender.entry.type">
+        <field name="name">Gemeindefest</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="int_kalender_type_gemeindestunde" model="int.kalender.entry.type">
+        <field name="name">Gemeindestunde</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="int_kalender_type_gitarren" model="int.kalender.entry.type">
+        <field name="name">Gitarren</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="int_kalender_type_gaeste" model="int.kalender.entry.type">
+        <field name="name">Gäste</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="int_kalender_type_jugend" model="int.kalender.entry.type">
+        <field name="name">Jugend</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="int_kalender_type_jugendfreizeit" model="int.kalender.entry.type">
+        <field name="name">Jugendfreizeit</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="int_kalender_type_jungschar" model="int.kalender.entry.type">
+        <field name="name">Jungschar</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="int_kalender_type_jungscharfreizeit" model="int.kalender.entry.type">
+        <field name="name">Jungscharfreizeit</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="int_kalender_type_kinderchor" model="int.kalender.entry.type">
+        <field name="name">Kinderchor</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="int_kalender_type_kinderfreizeit" model="int.kalender.entry.type">
+        <field name="name">Kinderfreizeit</field>
+        <field name="sequence">180</field>
+    </record>
+    <record id="int_kalender_type_kindergruppe" model="int.kalender.entry.type">
+        <field name="name">Kindergruppe</field>
+        <field name="sequence">190</field>
+    </record>
+    <record id="int_kalender_type_kinderweihnachtstag" model="int.kalender.entry.type">
+        <field name="name">Kinderweihnachtstag</field>
+        <field name="sequence">200</field>
+    </record>
+    <record id="int_kalender_type_missionstag" model="int.kalender.entry.type">
+        <field name="name">Missionstag</field>
+        <field name="sequence">210</field>
+    </record>
+    <record id="int_kalender_type_maennerchor" model="int.kalender.entry.type">
+        <field name="name">Männerchor</field>
+        <field name="sequence">220</field>
+    </record>
+    <record id="int_kalender_type_orchester" model="int.kalender.entry.type">
+        <field name="name">Orchester</field>
+        <field name="sequence">230</field>
+    </record>
+    <record id="int_kalender_type_psalmtag" model="int.kalender.entry.type">
+        <field name="name">Psalmtag</field>
+        <field name="sequence">240</field>
+    </record>
+    <record id="int_kalender_type_seniorenfest" model="int.kalender.entry.type">
+        <field name="name">Seniorenfest</field>
+        <field name="sequence">250</field>
+    </record>
+    <record id="int_kalender_type_silvester" model="int.kalender.entry.type">
+        <field name="name">Silvester</field>
+        <field name="sequence">260</field>
+    </record>
+    <record id="int_kalender_type_spruechetag" model="int.kalender.entry.type">
+        <field name="name">Sprüchetag</field>
+        <field name="sequence">270</field>
+    </record>
+    <record id="int_kalender_type_tauffest" model="int.kalender.entry.type">
+        <field name="name">Tauffest</field>
+        <field name="sequence">280</field>
+    </record>
+    <record id="int_kalender_type_thema" model="int.kalender.entry.type">
+        <field name="name">Thema</field>
+        <field name="sequence">290</field>
+    </record>
+    <record id="int_kalender_type_zeugnisse" model="int.kalender.entry.type">
+        <field name="name">Zeugnisse</field>
+        <field name="sequence">300</field>
+    </record>
+    <record id="int_kalender_type_zeugnistag" model="int.kalender.entry.type">
+        <field name="name">Zeugnistag</field>
+        <field name="sequence">310</field>
+    </record>
+    <record id="int_kalender_type_allg_br" model="int.kalender.entry.type">
+        <field name="name">Allg. Br</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">320</field>
+    </record>
+    <record id="int_kalender_type_ae_plus_g" model="int.kalender.entry.type">
+        <field name="name">Ä+G</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">330</field>
+    </record>
+    <record id="int_kalender_type_jg_l" model="int.kalender.entry.type">
+        <field name="name">Jg-L</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">340</field>
+    </record>
+    <record id="int_kalender_type_jn_l" model="int.kalender.entry.type">
+        <field name="name">Jn-L</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">350</field>
+    </record>
+    <record id="int_kalender_type_ki_l" model="int.kalender.entry.type">
+        <field name="name">Ki-L</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">360</field>
+    </record>
+    <record id="int_kalender_type_ki_l_int" model="int.kalender.entry.type">
+        <field name="name">Ki-L (int)</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">370</field>
+    </record>
+    <record id="int_kalender_type_pr_sem" model="int.kalender.entry.type">
+        <field name="name">Pr-Sem</field>
+        <field name="kind">brotherhood</field>
+        <field name="sequence">380</field>
+    </record>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_kalender_entry_view_list" model="ir.ui.view">
+        <field name="name">int.kalender.entry.list</field>
+        <field name="model">int.kalender.entry</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not publish">
+                <field name="date"/>
+                <field name="date_end" optional="show"/>
+                <field name="name"/>
+                <field name="type_id" optional="show"/>
+                <field name="category"/>
+                <field name="month_id"/>
+                <field name="column" optional="show"/>
+                <field name="publish" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_kalender_entry_view_form" model="ir.ui.view">
+        <field name="name">int.kalender.entry.form</field>
+        <field name="model">int.kalender.entry</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="month_id" options="{'no_create': True}"/>
+                            <field name="date"/>
+                            <field name="date_end" invisible="category == 'birthday'"/>
+                            <field name="type_id" invisible="category != 'event'" placeholder="Choose or type a new one"/>
+                            <field name="name" placeholder="Event or name as printed"/>
+                            <field name="detail"/>
+                        </group>
+                        <group>
+                            <field name="column"/>
+                            <field name="sequence"/>
+                            <field name="compact"/>
+                            <field name="publish"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_kalender_entry_view_search" model="ir.ui.view">
+        <field name="name">int.kalender.entry.search</field>
+        <field name="model">int.kalender.entry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="month_id"/>
+                <field name="date"/>
+                <filter name="brotherhood" string="Brotherhood Event" domain="[('type_id.kind', '=', 'brotherhood')]"/>
+                <separator/>
+                <filter name="published" string="In Export" domain="[('publish', '=', True)]"/>
+                <filter name="unpublished" string="Hidden" domain="[('publish', '=', False)]"/>
+                <group>
+                    <filter name="group_month" string="Month" context="{'group_by': 'month_id'}"/>
+                    <filter name="group_type" string="Event Type" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_kalender_entry_action_events" model="ir.actions.act_window">
+        <field name="name">Events and Holidays</field>
+        <field name="res_model">int.kalender.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category', '!=', 'birthday')]</field>
+    </record>
+
+    <record id="int_kalender_entry_action_birthdays" model="ir.actions.act_window">
+        <field name="name">Birthdays</field>
+        <field name="res_model">int.kalender.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category', '=', 'birthday')]</field>
+        <field name="context">{'default_category': 'birthday', 'default_column': 'left'}</field>
+    </record>
+</odoo>

@@ -1,0 +1,60 @@
+---
+import Month from '../components/Month.astro';
+import PanoramaMonth from '../components/PanoramaMonth.astro';
+import WeekGridMonth from '../components/WeekGridMonth.astro';
+import WeekCardsMonth from '../components/WeekCardsMonth.astro';
+import MagazineMonth from '../components/MagazineMonth.astro';
+import EventIndexMonth from '../components/EventIndexMonth.astro';
+import PortraitMonth from '../components/PortraitMonth.astro';
+import DayBlocksMonth from '../components/DayBlocksMonth.astro';
+import DayRowsMonth from '../components/DayRowsMonth.astro';
+import Cover from '../components/Cover.astro';
+import exportData from '../data/odoo-export.json';
+import renderOptions from '../data/render-options.json';
+import { getOrderedMonths, type CalendarExport } from '../lib/calendar';
+import printStyles from '../styles/calendar.css?raw';
+import panoramaStyles from '../styles/panorama.css?raw';
+import alternativeStyles from '../styles/alternative-layouts.css?raw';
+import portraitStyles from '../styles/portrait.css?raw';
+import dayBlocksStyles from '../styles/day-blocks.css?raw';
+import dayRowsStyles from '../styles/day-rows.css?raw';
+
+const data = exportData as CalendarExport;
+const months = getOrderedMonths(data);
+const selected = renderOptions.previewMonth == null ? months : months.filter((month) => month.month === renderOptions.previewMonth);
+if (selected.length === 0) throw new Error('Der Vorschaumonat fehlt in der Jahresausgabe.');
+const pages = {
+  classic: Month,
+  panorama: PanoramaMonth,
+  week_grid: WeekGridMonth,
+  week_cards: WeekCardsMonth,
+  magazine: MagazineMonth,
+  event_index: EventIndexMonth,
+  portrait: PortraitMonth,
+  day_blocks: DayBlocksMonth,
+  day_rows: DayRowsMonth,
+};
+const layout = renderOptions.layout as keyof typeof pages;
+const MonthPage = pages[layout];
+if (!MonthPage) throw new Error('Das gewählte Kalenderlayout ist unbekannt.');
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{data.cover.title}</title>
+    <style is:inline set:html={printStyles}></style>
+    {layout === 'panorama' && <style is:inline set:html={panoramaStyles}></style>}
+    {layout !== 'classic' && layout !== 'panorama' && <style is:inline set:html={alternativeStyles}></style>}
+    {layout === 'portrait' && <style is:inline set:html={portraitStyles}></style>}
+    {layout === 'day_blocks' && <style is:inline set:html={dayBlocksStyles}></style>}
+    {layout === 'day_rows' && <style is:inline set:html={dayRowsStyles}></style>}
+  </head>
+  <body>
+    <main>
+      {renderOptions.previewMonth == null && <Cover data={data.cover} />}
+      {selected.map((month) => <MonthPage data={month} year={data.year} />)}
+    </main>
+  </body>
+</html>

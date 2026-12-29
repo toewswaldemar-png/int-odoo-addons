@@ -1,0 +1,35 @@
+---
+import type { makeMonth } from '../lib/calendar';
+
+const { days }: { days: ReturnType<typeof makeMonth>['days'] } = Astro.props;
+const label = `${days[0].number}–${days.at(-1)?.number}`;
+---
+<table class="panorama-days" aria-label={`Kalendertage ${label}`}>
+  <caption><span>{label}</span><span class="panorama-kw-label">KW</span></caption>
+  <colgroup><col class="panorama-date-col" /><col /><col class="panorama-week-col" /></colgroup>
+  <tbody>
+    {days.map((day) => (
+      <tr class={day.weekend}>
+        <th scope="row">
+          <time datetime={day.date}><span>{day.number}</span> <span>{day.weekday}</span></time>
+        </th>
+        <td>
+          <div class="panorama-day-entries">
+            {(['left', 'middle', 'right'] as const).map((column) => day[column].length > 0 && (
+              <span class:list={['panorama-entry-group', `panorama-entry-${column}`]}>
+                {day[column].map((entry) => (
+                  <span class:list={['panorama-entry', entry.category, { compact: entry.compact || entry.detail }]}>
+                    {entry.text}{entry.detail && <> <small>{entry.detail}</small></>}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </td>
+        <td class="panorama-week">
+          {day.week !== undefined && <span aria-label={`Kalenderwoche ${day.week}`}>{day.week}</span>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

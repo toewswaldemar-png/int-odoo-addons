@@ -1,0 +1,145 @@
+.panorama {
+  --pan-paper: #faf8f1;
+  --pan-ink: #263d32;
+  --pan-muted: #526357;
+  --pan-rule: #cdd3c7;
+  --pan-rust: #803927;
+  padding: 21pt 24pt 19pt;
+  background: var(--pan-paper);
+  color: var(--pan-ink);
+  isolation: isolate;
+}
+
+.panorama-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 182pt;
+  object-fit: cover;
+  object-position: center 23%;
+  opacity: .46;
+  mask-image: linear-gradient(black, transparent);
+}
+
+.panorama-heading {
+  display: grid;
+  grid-template-columns: 1fr 1.19fr;
+  align-items: center;
+  gap: 18pt;
+  min-height: 53pt;
+  margin-bottom: 7pt;
+}
+
+.panorama-heading h2 {
+  font: normal 41pt/1 Georgia, 'Liberation Serif', serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.panorama-heading h2 span {
+  display: inline-block;
+  margin-left: 6pt;
+  font: 600 15pt/1 Ebrima, 'Segoe UI', sans-serif;
+  letter-spacing: .1em;
+  vertical-align: .34em;
+  color: var(--pan-muted);
+}
+
+.panorama-heading-text { text-align: right; }
+.panorama-heading-text h3 { font: normal 20pt/1.1 Georgia, 'Liberation Serif', serif; }
+.panorama-heading-text p {
+  margin-top: 5pt;
+  font-size: 9.4pt;
+  line-height: 1.25;
+  color: var(--pan-muted);
+  white-space: pre-line;
+}
+
+.panorama-photo {
+  display: block;
+  width: 100%;
+  height: 216pt;
+  object-fit: cover;
+  object-position: center var(--pan-focus, 46%);
+  border: .5pt solid var(--pan-rule);
+  border-radius: 6pt;
+}
+
+.panorama[data-month='1'] { --pan-focus: 47%; }
+.panorama[data-month='2'], .panorama[data-month='12'] { --pan-focus: 14%; }
+.panorama[data-month='3'] { --pan-focus: 22%; }
+.panorama[data-month='6'], .panorama[data-month='9'] { --pan-focus: 8%; }
+.panorama[data-month='7'] { --pan-focus: 19%; }
+.panorama[data-month='8'] { --pan-focus: 45%; }
+.panorama[data-month='10'] { --pan-focus: 35%; }
+
+.panorama-body {
+  display: grid;
+  grid-template-columns: 226pt repeat(2, minmax(0, 1fr));
+  gap: 14pt;
+  align-items: start;
+  margin-top: 12pt;
+}
+
+.panorama-editorial { padding-right: 7pt; font-size: 9.4pt; line-height: 1.25; }
+.panorama-verse {
+  border-left: 1.7pt solid #869a84;
+  padding: 1pt 0 1pt 8pt;
+  margin-bottom: 12pt;
+  font: italic 11pt/1.24 Georgia, 'Liberation Serif', serif;
+}
+.panorama-verse cite {
+  display: block;
+  margin-top: 4pt;
+  font: 600 8.2pt/1.15 Ebrima, 'Segoe UI', sans-serif;
+  color: var(--pan-muted);
+}
+.panorama-editorial section + section { margin-top: 10pt; }
+.panorama-editorial h4 {
+  margin: 0 0 4pt;
+  font-size: 8.7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+.panorama-editorial ul { padding-left: 11pt; }
+.panorama-editorial li + li { margin-top: 2pt; }
+.panorama-editorial li::marker { color: #788e75; }
+
+.panorama-days { width: 100%; table-layout: fixed; border-spacing: 0; font-size: 8.6pt; }
+.panorama-days caption {
+  position: relative;
+  padding: 5.2pt 7pt 5.5pt;
+  border-radius: 3pt 3pt 0 0;
+  background: #355345;
+  color: #fffdf6;
+  text-align: left;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.panorama-kw-label { position: absolute; right: 4pt; top: 6.4pt; font-size: 7pt; letter-spacing: .03em; }
+.panorama-date-col { width: 38pt; }
+.panorama-week-col { width: 15pt; }
+.panorama-days th, .panorama-days td {
+  height: 15.6pt;
+  padding: 1.6pt 4pt;
+  border-bottom: .35pt solid var(--pan-rule);
+  vertical-align: middle;
+  line-height: 1.09;
+}
+.panorama-days th { text-align: left; padding-left: 7pt; font-weight: normal; }
+.panorama-days th span:first-child { font-weight: 700; }
+.panorama-days th span:last-child { color: var(--pan-muted); font-size: 7.7pt; }
+.panorama-days .saturday { background: #edf0e7; }
+.panorama-days .sunday { background: #e1e9db; }
+.panorama-day-entries { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2pt 4pt; }
+.panorama-entry-group { display: inline-flex; flex-wrap: wrap; gap: 1pt 4pt; }
+.panorama-entry-right { margin-left: auto; }
+.panorama-entry { overflow-wrap: anywhere; }
+.panorama-entry.compact { font-size: 7.9pt; }
+.panorama-entry small { font-size: .9em; }
+.panorama-entry.birthday, .panorama-entry.holiday { color: var(--pan-rust); }
+.panorama-entry.holiday { font-weight: 700; }
+.panorama-days .panorama-week { padding-inline: 1pt 4pt; text-align: right; color: var(--pan-muted); font-size: 7pt; }

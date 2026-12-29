@@ -1,0 +1,29 @@
+---
+import CalendarRows from './CalendarRows.astro';
+import Editorial from './Editorial.astro';
+import { makeMonth, type CalendarMonth } from '../lib/calendar';
+import { getLayout } from '../lib/layout';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, getLayout(data.month).showOpeningWeek);
+---
+<section class="sheet alt-sheet magazine-sheet" aria-label={`${name} ${year} · Fotomagazin`}>
+  <div class="magazine-story">
+    <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+    <header class="magazine-heading">
+      <p class="magazine-date">{name} <span>{year}</span></p>
+      <h2>{data.theme}</h2>
+      {data.motto && <p>{data.motto}</p>}
+    </header>
+    <img class="magazine-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+    <div class="magazine-notes alt-editorial">
+      <Editorial data={data} part="verse" />
+      <Editorial data={data} part="thanksgiving" />
+      <Editorial data={data} part="prayers" />
+    </div>
+  </div>
+  <section class="magazine-rail" aria-label="Monatskalender">
+    <div class="magazine-rail-label"><h3>Kalender</h3><span>KW</span></div>
+    <CalendarRows days={days} />
+  </section>
+</section>

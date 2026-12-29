@@ -1,0 +1,17 @@
+{
+  "name": "gemeindekalender-2026",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pdf": "astro build && vivliostyle build"
+  },
+  "devDependencies": {
+    "@vivliostyle/cli": "11.6.1",
+    "astro": "7.5.3"
+  }
+}

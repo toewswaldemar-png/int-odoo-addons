@@ -1,0 +1,151 @@
+---
+import { prayerHeading, thanksgivingHeading } from '../lib/labels';
+import Editorial from './Editorial.astro';
+import PointText from './PointText.astro';
+import { parsePoint, pointLength } from '../lib/points';
+import { makeMonth, type CalendarDay, type CalendarEntry, type CalendarMonth } from '../lib/calendar';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, false);
+const order = { holiday: 0, event: 1, birthday: 2 };
+
+// Split the entries by kind, not by position: birthdays and then holidays stand left, the rest right.
+function columnsOf(day: CalendarDay) {
+  const entries = [...day.left, ...day.middle, ...day.right].sort((a, b) => order[a.category] - order[b.category]);
+  return {
+    left: [
+      ...entries.filter((entry) => entry.category === 'birthday'),
+      ...entries.filter((entry) => entry.category === 'holiday'),
+    ],
+    right: entries.filter((entry) => entry.category !== 'birthday' && entry.category !== 'holiday'),
+  };
+}
+
+// Estimate the characters of a column to shrink the pills of a crowded day instead of wrapping them.
+function width(entries: CalendarEntry[]) {
+  return entries.reduce((sum, entry) => sum + entry.text.length + (entry.detail?.length ?? 0) + 4, 0);
+}
+
+// The longer list gets the wider card, then the largest size is chosen at which both lists fit.
+const cardsWidth = 388;
+const pointBudget = 154;
+const charsOf = (points: string[]) => points.reduce((sum, point) => sum + pointLength(point) + 12, 0);
+const share = Math.min(0.6, Math.max(0.4, charsOf(data.thanksgiving) / (charsOf(data.thanksgiving) + charsOf(data.prayers) || 1)));
+function pointsHeight(points: string[], size: number, cardWidth: number) {
+  const perLine = (cardWidth - 40) / (size * 0.5);
+  return points.reduce((sum, point) => {
+    const reference = parsePoint(point).reference ? size * 0.84 * 1.26 : 0;
+    return sum + Math.ceil(pointLength(point) / perLine) * size * 1.26 + reference + 7;
+  }, 0);
+}
+const pointSize = [12.4, 11.8, 11.2, 10.6, 10, 9.4, 8.8, 8.2].find((size) =>
+  pointsHeight(data.thanksgiving, size, cardsWidth * share) <= pointBudget &&
+  pointsHeight(data.prayers, size, cardsWidth * (1 - share)) <= pointBudget) ?? 8;
+
+const sameEntry = (a: CalendarEntry, b: CalendarEntry) =>
+  a.category === b.category && a.text === b.text && (a.detail ?? '') === (b.detail ?? '');
+// One notation for every period: "13.–15.03." within a month, "29.06.–02.07." across two months.
+const two = (value: number | string) => String(value).padStart(2, '0');
+const periodOf = (startDay: number, startMonth: number, endDay: number, endMonth: number) =>
+  startMonth === endMonth
+    ? `${startDay}.–${endDay}.${two(endMonth)}.`
+    : `${startDay}.${two(startMonth)}.–${endDay}.${two(endMonth)}.`;
+// Print the end date of an entry like a period; the periods typed into older entries ("Name bis 07.03", "vom 01.01-07.01") read alike.
+function withPeriod(entry: CalendarEntry, day: CalendarDay): CalendarEntry {
+  const startDay = Number(day.number);
+  const startMonth = Number(day.date.slice(5, 7));
+  if (entry.until && entry.until > day.date) {
+    return { ...entry, detail: periodOf(startDay, startMonth, Number(entry.until.slice(8, 10)), Number(entry.until.slice(5, 7))) };
+  }
+  const inName = entry.text.match(/^(.*\S)\s+bis\s+(\d{1,2})\.(\d{1,2})\.?$/);
+  if (inName) {
+    return { ...entry, text: inName[1], detail: periodOf(startDay, startMonth, Number(inName[2]), Number(inName[3])) };
+  }
+  const range = entry.detail?.match(/^vom\s+(\d{1,2})\.(\d{1,2})\.?\s*-\s*(\d{1,2})\.(\d{1,2})\.?$/);
+  if (range) {
+    return { ...entry, detail: periodOf(Number(range[1]), Number(range[2]), Number(range[3]), Number(range[4])) };
+  }
+  const until = entry.detail?.match(/^bis\s+(\d{1,2})\.(\d{1,2})\.?$/);
+  if (until) {
+    return { ...entry, detail: periodOf(startDay, startMonth, Number(until[1]), Number(until[2])) };
+  }
+  return entry;
+}
+const columnsPerDay = days.map((day) => {
+  const columns = columnsOf(day);
+  return { left: columns.left, right: columns.right.map((entry) => withPeriod(entry, day)) };
+});
+// The last day of an entry that repeats on the days after `index`, or `index` itself.
+function lastDayOf(entry: CalendarEntry, index: number) {
+  let last = index;
+  while (columnsPerDay[last + 1]?.right.some((other) => sameEntry(other, entry))) last += 1;
+  return last;
+}
+const rows = days.map((day, index) => {
+  const columns = columnsPerDay[index];
+  // The week number sits on the line above each Monday; the start of the month carries none.
+  const week = day.date.endsWith('-01') ? undefined : day.week;
+  // An entry that repeats on the following days is printed once, on its first day, with its period.
+  const shown = columns.right
+    .filter((entry) => !columnsPerDay[index - 1]?.right.some((other) => sameEntry(other, entry)))
+    .map((entry) => {
+      const last = lastDayOf(entry, index);
+      if (last === index || entry.detail) return entry;
+      return { ...entry, detail: `${Number(day.number)}.–${Number(days[last].number)}.${days[last].date.slice(5, 7)}.` };
+    });
+  return {
+    day, left: columns.left, right: shown, week,
+    tightLeft: width(columns.left) > 40, tightRight: width(shown) > 40,
+  };
+});
+---
+<section class="sheet alt-sheet day-rows-sheet" aria-label={`${name} ${year} · Tageszeilen`}>
+  <div class="day-rows-side">
+    <div class="day-rows-photo"><img src={`./${data.media.photo}`} alt={data.media.photoAlt} /></div>
+    <header class="day-rows-card day-rows-heading">
+      <p class="day-rows-eyebrow">Monatsthema</p>
+      <h3>{data.theme}</h3>
+      <Editorial data={data} part="verse" />
+    </header>
+    <div class="day-rows-prayers" style={{ '--point-size': `${pointSize}pt`, 'grid-template-columns': `${share}fr ${1 - share}fr` }}>
+      <section class="day-rows-card day-rows-prayer is-thanks">
+        <h3>{thanksgivingHeading}</h3>
+        <ol>{data.thanksgiving.map((point) => <li><span class="day-rows-point"><PointText point={point} /></span></li>)}</ol>
+      </section>
+      <section class="day-rows-card day-rows-prayer is-prayer">
+        <h3>{prayerHeading}</h3>
+        <ol>{data.prayers.map((point) => <li><span class="day-rows-point"><PointText point={point} /></span></li>)}</ol>
+      </section>
+    </div>
+  </div>
+  <section class="day-rows-card day-rows-calendar" aria-label={`Kalender ${name} ${year}`}>
+    <h2 class="day-rows-title"><span class="day-rows-month">{name}</span> <span class="day-rows-year">{year}</span></h2>
+    <div class="day-rows-list" style={{ '--day-count': days.length }}>
+      {rows.map(({ day, left, right, week, tightLeft, tightRight }, index) => (
+        <div class:list={['day-rows-row', day.weekend && `is-${day.weekend}`, {
+          'has-entries': left.length + right.length > 0, 'is-first': index === 0, 'is-week-start': day.week,
+        }]}>
+          <div class="day-rows-date">
+            <time datetime={day.date}>{Number(day.number)}</time>
+            <span>{day.weekday}</span>
+          </div>
+          {week && <span class="day-rows-kw">KW {week}</span>}
+          <div class:list={['day-rows-col', { 'is-tight': tightLeft }]}>
+            {left.map((entry) => (
+              <span class={`day-rows-entry kind-${entry.category}`}>
+                {entry.text}{entry.detail && <small>{entry.detail}</small>}
+              </span>
+            ))}
+          </div>
+          <div class:list={['day-rows-col is-right', { 'is-tight': tightRight }]}>
+            {right.map((entry) => (
+              <span class:list={['day-rows-entry', `kind-${entry.category}`, { 'on-sunday': day.weekend === 'sunday', 'is-brotherhood': entry.kind === 'brotherhood' }]}>
+                {entry.text}{entry.detail && <small>{entry.detail}</small>}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</section>

@@ -1,0 +1,201 @@
+/* Tageszeilen */
+.day-rows-sheet {
+  --alt-paper: #fafafa;
+  --alt-text: #09090b;
+  --alt-muted: #71717a;
+  --alt-line: #e4e4e7;
+  --alt-accent: #166534;
+  --alt-holiday: #b91c1c;
+  /* The month theme is set in a calligraphic face; the texts of its side in a calm book face. */
+  --hand: Z003, 'URW Chancery L', 'Apple Chancery', 'Lucida Calligraphy', 'Lucida Handwriting', cursive;
+  --face: P052, 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  padding: 20pt;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+}
+.day-rows-side {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 8pt;
+  min-height: 0;
+}
+.day-rows-card {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  border: .6pt solid var(--alt-line);
+  border-radius: 6pt;
+}
+.day-rows-photo {
+  position: relative;
+  height: 214pt;
+  min-height: 0;
+  overflow: hidden;
+  background: #e4e4e7;
+  border: .6pt solid var(--alt-line);
+  border-radius: 6pt;
+}
+/* A soft shade at the lower edge leads the eye from the photo into the theme card. */
+.day-rows-photo::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 100%); pointer-events: none; }
+/* All photos get the same height so the cards below stay in place from month to month.
+   The files carry a white and dark frame of their own; the zoom crops it away. */
+.day-rows-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+.day-rows-heading,
+.day-rows-title {
+  background: linear-gradient(180deg, #f0fdf4 0%, #fff 100%);
+  font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', serif;
+  text-align: center;
+}
+.day-rows-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4pt;
+  min-height: 96pt;
+  padding: 12pt 20pt;
+}
+.day-rows-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7pt;
+  color: var(--alt-accent);
+  font: 700 6.8pt/1 Ebrima, 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.day-rows-eyebrow::before,
+.day-rows-eyebrow::after { content: ''; width: 22pt; height: .6pt; background: #86c99b; }
+.day-rows-heading h3 { font-family: var(--hand); font-size: 29pt; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+.day-rows-heading h3::after { content: ''; display: block; width: 24pt; height: 1.4pt; margin: 6pt auto 0; background: var(--alt-accent); border-radius: 1pt; }
+.day-rows-heading .alt-verse { align-self: stretch; margin: 5pt 0 0; padding: 0; font: italic 13pt/1.28 var(--face); text-wrap: pretty; }
+.day-rows-heading .alt-verse p { margin: 0; }
+.day-rows-heading .alt-verse cite {
+  margin-top: 3pt;
+  color: var(--alt-muted);
+  font: 700 7.4pt/1.1 Ebrima, 'Segoe UI', Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: .06em;
+}
+
+.day-rows-prayers { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; min-height: 0; }
+.day-rows-prayer { display: flex; flex-direction: column; }
+.day-rows-prayer h3 {
+  padding: 6pt 11pt;
+  border-bottom: .6pt solid var(--tone-line);
+  background: var(--tone-bg);
+  color: var(--tone-text);
+  font: italic 700 11.6pt/1.1 var(--face);
+  letter-spacing: .01em;
+  text-align: center;
+}
+.day-rows-prayer.is-thanks { --tone-bg: #f0fdf4; --tone-line: #bbf7d0; --tone-text: #166534; --tone-chip: #dcfce7; }
+.day-rows-prayer.is-prayer { --tone-bg: #fffbeb; --tone-line: #fde68a; --tone-text: #92400e; --tone-chip: #fef3c7; }
+.day-rows-prayer ol { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.day-rows-prayer li {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: .7em;
+  min-height: 0;
+  padding: 3pt 11pt;
+  overflow: hidden;
+  border-top: .5pt solid #f1f1f3;
+  font-family: var(--face);
+  font-size: calc(var(--point-size, 8.6pt) * 1.04);
+  line-height: 1.24;
+}
+.day-rows-prayer li:first-child { border-top: 0; }
+.day-rows-point { min-width: 0; }
+.day-rows-point .point-ref { font-family: Ebrima, 'Segoe UI', Arial, sans-serif; display: block; margin-top: .12em; color: var(--alt-muted); opacity: 1; }
+.day-rows-prayer li::before {
+  content: "";
+  flex: none;
+  width: 4.6pt;
+  height: 4.6pt;
+  margin: 0 1.6pt;
+  border-radius: 50%;
+  background: var(--tone-text);
+  opacity: .75;
+}
+
+.day-rows-calendar { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.day-rows-title {
+  padding: 5pt 11pt 6pt;
+  border-bottom: .6pt solid var(--alt-line);
+  font-family: var(--hand);
+  font-size: 25pt;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.day-rows-year { margin-left: 4pt; color: var(--alt-accent); }
+.day-rows-list { display: grid; grid-template-rows: repeat(var(--day-count, 31), minmax(0, 1fr)); min-height: 0; }
+.day-rows-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34pt minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4pt;
+  align-items: center;
+  min-height: 0;
+  padding: 0 8pt 0 10pt;
+  border-top: .5pt solid #f1f1f3;
+}
+.day-rows-row:first-child { border-top: 0; }
+.day-rows-row.is-week-start:not(.is-first) { border-top: .6pt solid #d4d4d8; }
+.day-rows-row.is-saturday { background: #f6f6f7; }
+.day-rows-row.is-sunday { background: #f0fdf4; }
+.day-rows-date { display: flex; align-items: baseline; gap: 3pt; color: #a1a1aa; font-size: 7pt; line-height: 1; white-space: nowrap; }
+.day-rows-date time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 13pt;
+  height: 13pt;
+  border-radius: 50%;
+  color: #3f3f46;
+  font: 300 10pt/1 Roboto, 'Segoe UI', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.day-rows-row.is-saturday time { color: #a1a1aa; }
+/* The week number rides on the line that starts the week, in the middle of the calendar. */
+.day-rows-kw {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  padding: .3pt 4pt;
+  transform: translate(-50%, -50%);
+  border: .5pt solid #d4d4d8;
+  border-radius: 6pt;
+  background: #fff;
+  color: #8b8b94;
+  font: 700 5.6pt/1.1 Ebrima, 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .08em;
+}
+/* Every day has the same slim number; only the Sunday stands in a green disc. */
+.day-rows-row.is-sunday .day-rows-date { color: var(--alt-accent); }
+.day-rows-row.is-sunday time { background: var(--alt-accent); color: #fff; font-weight: 500; }
+.day-rows-col { display: flex; gap: 3pt; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+.day-rows-col.is-right { justify-content: flex-end; }
+.day-rows-entry {
+  padding: .6pt 5pt;
+  border: .5pt solid transparent;
+  border-radius: 8pt;
+  font-size: 7.8pt;
+  font-weight: 700;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+.day-rows-entry small { margin-left: 3pt; font-size: 6.9pt; font-weight: 400; opacity: .78; }
+/* All pill kinds share one pattern: a see-through tint, a border of the same hue and a dark text of it. */
+.day-rows-entry.kind-event { background: rgba(24, 24, 27, .1); border-color: rgba(24, 24, 27, .34); color: #18181b; }
+.day-rows-entry.kind-event.on-sunday { background: rgba(22, 101, 52, .14); border-color: rgba(22, 101, 52, .42); color: #14532d; }
+.day-rows-entry.kind-event.is-brotherhood { background: rgba(37, 99, 235, .12); border-color: rgba(37, 99, 235, .42); color: #1e3a8a; }
+.day-rows-entry.kind-holiday { background: rgba(185, 28, 28, .1); border-color: rgba(185, 28, 28, .38); color: #991b1b; }
+.day-rows-entry.kind-birthday { background: rgba(217, 119, 6, .13); border-color: rgba(217, 119, 6, .45); color: #7a4a0e; }
+.day-rows-col.is-tight { gap: 2pt; }
+.is-tight .day-rows-entry { padding: .4pt 4pt; font-size: 6.9pt; }
+.is-tight .day-rows-entry small { font-size: 6.2pt; }

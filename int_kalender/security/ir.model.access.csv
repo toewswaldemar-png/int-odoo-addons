@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_int_kalender_year_editor,int.kalender.year.editor,model_int_kalender_year,int_kalender_group_editor,1,1,1,0
+access_int_kalender_month_editor,int.kalender.month.editor,model_int_kalender_month,int_kalender_group_editor,1,1,1,0
+access_int_kalender_entry_editor,int.kalender.entry.editor,model_int_kalender_entry,int_kalender_group_editor,1,1,1,1
+access_int_kalender_entry_type_editor,int.kalender.entry.type.editor,model_int_kalender_entry_type,int_kalender_group_editor,1,1,1,1

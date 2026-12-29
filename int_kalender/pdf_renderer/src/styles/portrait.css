@@ -1,0 +1,34 @@
+@page { size: 600.96pt 847.44pt; margin: 0; }
+
+.sheet { width: 600.96pt; height: 847.44pt; }
+.cover-artwork { left: 28pt; top: 249pt; width: 544.96pt; height: 348.2pt; }
+.cover-title { top: 80pt; font-size: 44pt; line-height: 50pt; }
+.cover-photo { left: 28pt; top: 190pt; width: 544.96pt; height: 510pt; }
+.cover-organization { top: 728pt; font-size: 19pt; }
+
+.portrait-sheet {
+  --alt-paper: #fffefb;
+  --alt-text: #223331;
+  --alt-muted: #4b625d;
+  --alt-accent: #31695e;
+  --alt-birthday: #823851;
+  --alt-holiday: #a04425;
+  --alt-line: #cbd6d1;
+  --alt-sat: #f4f8f6;
+  --alt-sun: #e9f2ee;
+  --alt-row-height: 15.8pt;
+  --alt-date-width: 46pt;
+  padding: 22pt 29pt 17pt;
+}
+.portrait-heading { min-height: 61pt; display: flex; justify-content: space-between; align-items: end; gap: 18pt; padding-bottom: 8pt; border-bottom: 1pt solid #6b978b; }
+.portrait-heading h2 { font: normal 35pt/1 Georgia, 'Liberation Serif', serif; white-space: nowrap; }
+.portrait-heading h2 span { font-size: 16pt; color: var(--alt-accent); }
+.portrait-heading h3 { font-size: 12pt; margin-top: 5pt; }
+.portrait-heading p { max-width: 245pt; color: var(--alt-muted); text-align: right; font-size: 9.2pt; line-height: 1.2; }
+.portrait-intro { display: grid; grid-template-columns: 238pt 1fr; gap: 17pt; align-items: center; margin: 9pt 0; }
+.portrait-photo { display: block; width: 100%; height: 98pt; object-fit: contain; background: #eaf2ed; }
+.portrait-intro .alt-verse { border-left: 1.5pt solid #8aada0; padding-left: 9pt; }
+.portrait-labels { display: grid; grid-template-columns: 46pt 1fr auto; background: #34685d; color: #fff; padding: 4pt 4pt; font-size: 8.4pt; letter-spacing: .03em; }
+.portrait-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 17pt; margin-top: 10pt; }
+.portrait-notes > * + * { margin-top: 0; }
+.portrait-notes .alt-prayer { border-top: .75pt solid #7fa396; padding-top: 6pt; font-size: 8.7pt; }

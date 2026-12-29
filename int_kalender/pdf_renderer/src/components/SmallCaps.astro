@@ -1,0 +1,8 @@
+---
+const { text }: { text: string } = Astro.props;
+const parts = text.split(/(\p{Ll}+|&| )/u);
+---
+{parts.map((part) => /^\p{Ll}/u.test(part) ?
+  <span class="small-caps">{part}</span> : part === '&' ?
+  <span class="ampersand">{part}</span> : part === ' ' ?
+  <span class="heading-space">{part}</span> : part)}

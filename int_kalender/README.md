@@ -1,0 +1,36 @@
+# int_kalender
+
+Jahreskalender der Gemeinde. Pro Jahr gibt es eine Ausgabe mit Titelblatt, zwölf Monatsseiten und den datierten Einträgen (Termine, Geburtstage, Feiertage). Die Ausgabe lässt sich als PDF, als JSON und als Astro-ZIP mit Bildern exportieren.
+
+Der Grundstock stammt aus dem Modul `gemeindekalender_astro`; Modelle, Rechte und Exportformat (Version 2) sind dieselben, nur die Namen sind `int.kalender.*`.
+
+## Redaktion
+
+1. **Gemeindekalender → Ausgaben → Neu**: Kalenderjahr, Titel, Gemeindename und Titelgrafik erfassen. Beim Speichern entstehen die zwölf Monate.
+2. **Monatsseiten**: Thema, Leitsatz, Bibelvers, Dank- und Gebetspunkte, Monatsfoto und Hintergrund. Eine Leerzeile trennt zwei Aufzählungspunkte.
+3. Termine und Geburtstage im Monat oder über die getrennten Menüs. Der Kalendertag muss im Monat der Ausgabe liegen.
+   - Bei einem Termin wählt man die **Terminart** aus der Liste; der Text wird eingetragen und bleibt änderbar. Fehlt die Art, tippt man den Namen und legt sie direkt an. Die Liste pflegt man unter **Gemeindekalender → Konfiguration → Terminarten**; dort steht auch, ob die Art ein Gemeinde- oder ein Bruderschaftstermin ist. Bruderschaftstermine druckt das Layout „Tageszeilen“ in Blau.
+   - Dauert ein Termin mehrere Tage, trägt man ihn am ersten Tag ein und setzt das **Enddatum**. Der Kalender druckt den Zeitraum einmal („13.–15.03.“).
+4. In der Ausgabe: **Download PDF**, **Export JSON** oder **Astro ZIP with Images**. Der Export verlangt Titelgrafik sowie Thema, Foto und Hintergrund in allen zwölf Monaten.
+
+Wer die Ausgaben pflegen darf, bestimmt die Gruppe **Gemeindekalender → Editor**.
+
+## PDF-Engine einmalig einrichten
+
+Der PDF-Export setzt die Seiten mit Astro und Vivliostyle. Dafür braucht der Server Node.js ab 22.23.4 und Chrome oder Chromium. Im Modulordner einmal die gepinnten Pakete holen:
+
+```bash
+cd /pfad/int_kalender/pdf_renderer
+npm ci
+```
+
+Der Dienstbenutzer von Odoo braucht Leserechte auf `pdf_renderer` samt `node_modules`, darf `node` und den Browser starten und muss in sein temporäres Verzeichnis schreiben. Beim Export wird nichts nachinstalliert und nichts heruntergeladen. Der Export bricht nach 240 Sekunden ab (auf dem Unraid-Server dauert ein Lauf rund eine Minute) und läuft nur einmal gleichzeitig.
+
+Liegen `node` oder der Browser nicht im PATH des Dienstes, die Pfade in der Umgebung des Dienstes setzen:
+
+```ini
+INT_KALENDER_NODE=/usr/bin/node
+INT_KALENDER_CHROMIUM=/usr/bin/chromium
+```
+
+JSON und ZIP gehen auch ohne Node. Das ZIP enthält `src/data/odoo-export.json` und `public/bilder/<Jahr>/…`; in einem Astro-Projekt erzeugt dann `npm run pdf` das PDF.
