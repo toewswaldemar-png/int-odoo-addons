@@ -192,6 +192,7 @@ msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__year_id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__year_id
 msgid "Edition"
 msgstr ""
 
@@ -267,6 +268,7 @@ msgstr ""
 
 #. module: int_kalender
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__holiday
 msgid "Holidays"
 msgstr ""
 
@@ -620,6 +622,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__brotherhood
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__brotherhood
 msgid "Brotherhood Event"
 msgstr ""
 
@@ -675,5 +678,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry_type__kind__congregation
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_type_view_search
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search_events
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__congregation
 msgid "Congregation Event"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__section
+msgid "Section"
 msgstr ""

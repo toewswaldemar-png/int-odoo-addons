@@ -72,12 +72,20 @@
         <field name="mode">primary</field>
         <field name="priority">20</field>
         <field name="arch" type="xml">
+            <data>
             <filter name="published" position="before">
                 <filter name="congregation" string="Congregation Event" domain="[('category', '=', 'event'), '|', ('type_id', '=', False), ('type_id.kind', '=', 'congregation')]"/>
                 <filter name="brotherhood" string="Brotherhood Event" domain="[('type_id.kind', '=', 'brotherhood')]"/>
                 <filter name="holiday" string="Holidays" domain="[('category', '=', 'holiday')]"/>
                 <separator/>
             </filter>
+            <xpath expr="//group" position="after">
+                <searchpanel>
+                    <field name="year_id" icon="fa-calendar" enable_counters="1"/>
+                    <field name="section" icon="fa-filter" enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+            </data>
         </field>
     </record>
 

@@ -13,6 +13,7 @@ class IntKalenderEntry(models.Model):
     _order = "date, sequence, id"
 
     month_id = fields.Many2one("int.kalender.month", "Month", required=True, ondelete="cascade", index=True)
+    year_id = fields.Many2one(related="month_id.year_id", store=True, index=True)
     date = fields.Date(required=True)
     date_end = fields.Date(
         "End Date",
@@ -20,6 +21,11 @@ class IntKalenderEntry(models.Model):
     )
     category = fields.Selection([("event", "Event"), ("birthday", "Birthday"), ("holiday", "Holiday")], required=True, default="event")
     type_id = fields.Many2one("int.kalender.entry.type", "Event Type", index=True, ondelete="restrict")
+    # one stored value for the sidebar, which cannot group by a domain over the category and the type
+    section = fields.Selection(
+        [("congregation", "Congregation Event"), ("brotherhood", "Brotherhood Event"), ("holiday", "Holidays")],
+        compute="_compute_section", store=True,
+    )
     name = fields.Char(
         "Text", required=True, compute="_compute_name", store=True, readonly=False, precompute=True,
         help="For a birthday, enter the name as it should appear in the calendar.",
@@ -35,6 +41,14 @@ class IntKalenderEntry(models.Model):
         for entry in self:
             # a later rename of the type leaves the printed text of the past entries as it is
             entry.name = entry.type_id.name or entry.name
+
+    @api.depends("category", "type_id.kind")
+    def _compute_section(self):
+        for entry in self:
+            if entry.category == "event":
+                entry.section = entry.type_id.kind or "congregation"
+            else:
+                entry.section = "holiday" if entry.category == "holiday" else False
 
     @api.onchange("category")
     def _onchange_category(self):

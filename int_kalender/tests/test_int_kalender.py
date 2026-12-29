@@ -89,6 +89,22 @@ class TestIntKalender(TransactionCase):
                 {"month_id": self.january.id, "date": "2026-01-10", "date_end": "2026-01-09", "name": "Backwards"}
             )
 
+    def test_section_follows_category_and_type(self):
+        edition = self.env["int.kalender.year"].create({"year": 2031, "title": "Test", "organization": "Test"})
+        month = edition.month_ids.filtered(lambda month: month.month == 1)
+        brother = self.env["int.kalender.entry.type"].create({"name": "Test Section", "kind": "brotherhood"})
+        values = {"month_id": month.id, "date": "2031-01-05", "name": "Test"}
+        entry = self.env["int.kalender.entry"].create(values)
+        self.assertEqual((entry.year_id, entry.section), (edition, "congregation"))
+        entry.type_id = brother
+        self.assertEqual(entry.section, "brotherhood")
+        brother.kind = "congregation"
+        self.assertEqual(entry.section, "congregation")
+        entry.category = "holiday"
+        self.assertEqual(entry.section, "holiday")
+        entry.category = "birthday"
+        self.assertFalse(entry.section)
+
     def test_export_carries_end_date_and_brotherhood(self):
         brother = self.env["int.kalender.entry.type"].create({"name": "Test Meeting", "kind": "brotherhood"})
         entry = self.env["int.kalender.entry"].create(
