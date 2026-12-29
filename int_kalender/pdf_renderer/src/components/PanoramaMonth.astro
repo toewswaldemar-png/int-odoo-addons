@@ -1,0 +1,47 @@
+---
+import PanoramaDays from './PanoramaDays.astro';
+import { makeMonth, type CalendarMonth } from '../lib/calendar';
+import { getLayout } from '../lib/layout';
+import { thanksgivingHeading, prayerHeading } from '../lib/labels';
+import PointText from './PointText.astro';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, getLayout(data.month).showOpeningWeek);
+const titleId = `panorama-${data.month}`;
+const verse = data.verse.lines.join(' ');
+---
+<section class="sheet panorama" aria-labelledby={titleId} data-month={data.month}>
+  <img class="panorama-background" src={`./${data.media.background}`} alt="" />
+  <header class="panorama-heading">
+    <h2 id={titleId}>{name} <span>{year}</span></h2>
+    <div class="panorama-heading-text">
+      <h3>{data.theme}</h3>
+      {data.motto && <p>{data.motto}</p>}
+    </div>
+  </header>
+  <img class="panorama-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+  <div class="panorama-body">
+    <aside class="panorama-editorial" aria-label="Bibelvers und Gebetsanliegen">
+      {(verse || data.verse.reference) && (
+        <blockquote class="panorama-verse">
+          <p>{verse}</p>
+          {data.verse.reference && <cite>{data.verse.reference}</cite>}
+        </blockquote>
+      )}
+      {data.thanksgiving.length > 0 && (
+        <section>
+          <h4>{thanksgivingHeading}</h4>
+          <ul>{data.thanksgiving.map((item) => <li><PointText point={item} /></li>)}</ul>
+        </section>
+      )}
+      {data.prayers.length > 0 && (
+        <section>
+          <h4>{prayerHeading}</h4>
+          <ul>{data.prayers.map((item) => <li><PointText point={item} /></li>)}</ul>
+        </section>
+      )}
+    </aside>
+    <PanoramaDays days={days.slice(0, 15)} />
+    <PanoramaDays days={days.slice(15)} />
+  </div>
+</section>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_kalender_month_view_list" model="ir.ui.view">
+        <field name="name">int.kalender.month.list</field>
+        <field name="model">int.kalender.month</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="display_name" string="Month"/>
+                <field name="theme"/>
+                <field name="year_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_kalender_month_view_form" model="ir.ui.view">
+        <field name="name">int.kalender.month.form</field>
+        <field name="model">int.kalender.month</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <sheet>
+                    <group>
+                        <field name="display_name" string="Month" readonly="1"/>
+                        <field name="theme"/>
+                        <field name="motto"/>
+                    </group>
+                    <notebook>
+                        <page string="Texts" name="texts">
+                            <group>
+                                <field name="verse_lines" placeholder="One line of text for each printed line"/>
+                                <field name="verse_reference"/>
+                                <field name="thanksgiving" placeholder="Separate bullet points by an empty line"/>
+                                <field name="prayers" placeholder="Separate bullet points by an empty line"/>
+                            </group>
+                        </page>
+                        <page string="Pictures" name="pictures">
+                            <group>
+                                <group>
+                                    <field name="photo" widget="image" options="{'size': [340, 210]}"/>
+                                    <field name="photo_alt"/>
+                                </group>
+                                <group>
+                                    <field name="background" widget="image" options="{'size': [340, 210]}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Events and Birthdays" name="entries">
+                            <field name="entry_ids">
+                                <list decoration-muted="not publish">
+                                    <field name="date"/>
+                                    <field name="date_end" optional="show"/>
+                                    <field name="type_id" optional="show"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="column"/>
+                                    <field name="publish"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_kalender_month_action" model="ir.actions.act_window">
+        <field name="name">Monthly Pages</field>
+        <field name="res_model">int.kalender.month</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

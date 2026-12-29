@@ -1,0 +1,22 @@
+---
+import type { CalendarExport } from '../lib/calendar';
+
+const { data }: { data: CalendarExport['cover'] } = Astro.props;
+---
+{data.printTitle ? (
+  <section class="sheet cover cover-printed" aria-labelledby="cover-title">
+    <h1 class="cover-title" id="cover-title">{data.title}</h1>
+    <img class="cover-photo" src={`./${data.image}`} alt={`${data.title}. ${data.organization}. ${data.imageAlt}`} />
+    <p class="cover-organization">{data.organization}</p>
+  </section>
+) : (
+  <section class="sheet cover" aria-labelledby="cover-title">
+    <h1 class="visually-hidden" id="cover-title">{data.title}</h1>
+    <p class="visually-hidden">{data.organization}</p>
+    <img
+      class="cover-artwork"
+      src={`./${data.image}`}
+      alt={`${data.title}. ${data.organization}. ${data.imageAlt}`}
+    />
+  </section>
+)}

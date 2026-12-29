@@ -1,0 +1,26 @@
+---
+import EntryText from './EntryText.astro';
+import type { CalendarDay } from '../lib/calendar';
+
+const { days, showWeek = true }: { days: CalendarDay[]; showWeek?: boolean } = Astro.props;
+const columns = ['left', 'middle', 'right'] as const;
+---
+<table class="alt-rows" aria-label="Kalendertage und Termine">
+  <tbody>
+    {days.map((day) => (
+      <tr class={day.weekend}>
+        <th scope="row"><time datetime={day.date}><b>{day.number}</b> {day.weekday}</time></th>
+        <td>
+          <div class="alt-row-content">
+            {columns.map((column) => day[column].length > 0 && (
+              <span class:list={['alt-column', `alt-${column}`]}>
+                {day[column].map((entry) => <EntryText entry={entry} />)}
+              </span>
+            ))}
+          </div>
+        </td>
+        {showWeek && <td class="alt-row-week">{day.week !== undefined && <span aria-label={`Kalenderwoche ${day.week}`}>{day.week}</span>}</td>}
+      </tr>
+    ))}
+  </tbody>
+</table>

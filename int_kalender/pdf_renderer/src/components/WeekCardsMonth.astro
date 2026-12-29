@@ -1,0 +1,33 @@
+---
+import CalendarRows from './CalendarRows.astro';
+import Editorial from './Editorial.astro';
+import { getCalendarWeeks, makeMonth, type CalendarMonth } from '../lib/calendar';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, false);
+const weeks = getCalendarWeeks(days);
+---
+<section class="sheet alt-sheet week-cards-sheet" aria-label={`${name} ${year} · Wochenkarten`}>
+  <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+  <header class="week-cards-header">
+    <h2>{name} <span>{year}</span></h2>
+    <h3>{data.theme}</h3>
+  </header>
+  <div class="week-cards-intro">
+    <img class="week-cards-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+    <div class="week-cards-note alt-editorial">
+      <Editorial data={data} part="verse" />
+      {data.motto && <p class="alt-motto">{data.motto}</p>}
+    </div>
+    <div class="alt-editorial"><Editorial data={data} part="thanksgiving" /></div>
+    <div class="alt-editorial"><Editorial data={data} part="prayers" /></div>
+  </div>
+  <div class="week-cards-list">
+    {weeks.map((week) => (
+      <section class="week-card">
+        <h3><span>KW {week.number}</span><span>{week.days[0].number}–{week.days.at(-1)?.number}</span></h3>
+        <CalendarRows days={week.days} showWeek={false} />
+      </section>
+    ))}
+  </div>
+</section>

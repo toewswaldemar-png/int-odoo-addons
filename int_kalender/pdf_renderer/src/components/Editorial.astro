@@ -1,0 +1,28 @@
+---
+import type { CalendarMonth } from '../lib/calendar';
+import { thanksgivingHeading, prayerHeading } from '../lib/labels';
+import PointText from './PointText.astro';
+
+const { data, part = 'all' }: {
+  data: CalendarMonth;
+  part?: 'all' | 'verse' | 'thanksgiving' | 'prayers';
+} = Astro.props;
+---
+{(part === 'all' || part === 'verse') && (data.verse.lines.length > 0 || data.verse.reference) && (
+  <blockquote class="alt-verse">
+    <p>{data.verse.lines.join(' ')}</p>
+    {data.verse.reference && <cite>{data.verse.reference}</cite>}
+  </blockquote>
+)}
+{(part === 'all' || part === 'thanksgiving') && data.thanksgiving.length > 0 && (
+  <section class="alt-prayer">
+    <h3>{thanksgivingHeading}</h3>
+    <ul>{data.thanksgiving.map((point) => <li><PointText point={point} /></li>)}</ul>
+  </section>
+)}
+{(part === 'all' || part === 'prayers') && data.prayers.length > 0 && (
+  <section class="alt-prayer">
+    <h3>{prayerHeading}</h3>
+    <ul>{data.prayers.map((point) => <li><PointText point={point} /></li>)}</ul>
+  </section>
+)}

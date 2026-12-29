@@ -1,0 +1,53 @@
+---
+import Editorial from './Editorial.astro';
+import { getCalendarWeeks, makeMonth, type CalendarEntry, type CalendarMonth } from '../lib/calendar';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, false);
+const weeks = getCalendarWeeks(days);
+const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const order = { holiday: 0, event: 1, birthday: 2 };
+
+// Merge the three position columns: the block places an entry by its kind, not by its column.
+function entriesOf(day: (typeof days)[number]): CalendarEntry[] {
+  return [...day.left, ...day.middle, ...day.right].sort((a, b) => order[a.category] - order[b.category]);
+}
+---
+<section class="sheet alt-sheet day-blocks-sheet" aria-label={`${name} ${year} · Tagesblöcke`}>
+  <div class="day-blocks-top">
+    <div class="day-blocks-photo"><img src={`./${data.media.photo}`} alt={data.media.photoAlt} /></div>
+    <header class="day-blocks-card day-blocks-heading">
+      <p class="day-blocks-month">{name} {year}</p>
+      <h2>{data.theme}</h2>
+      {data.motto && <p class="alt-motto">{data.motto}</p>}
+      <Editorial data={data} part="verse" />
+    </header>
+    <div class="day-blocks-card alt-editorial"><Editorial data={data} part="thanksgiving" /></div>
+    <div class="day-blocks-card alt-editorial"><Editorial data={data} part="prayers" /></div>
+  </div>
+  <div class="day-blocks-calendar" style={{ '--week-count': weeks.length }}>
+    {weekdays.map((day) => <div class:list={['day-blocks-weekday', { 'is-sunday': day === 'So' }]}>{day}</div>)}
+    {weeks.map((week) => week.cells.map((day, column) => {
+      const week_label = column === 0 ? <span class="day-blocks-kw">KW {week.number}</span> : null;
+      if (!day) {
+        return <div class="day-blocks-day is-blank" aria-hidden="true">{week_label}</div>;
+      }
+      const entries = entriesOf(day);
+      return (
+        <div class:list={['day-blocks-day', day.weekend, { 'is-dense': entries.length > 3 }]}>
+          <div class="day-blocks-number">
+            <time datetime={day.date}>{Number(day.number)}</time>
+            {week_label}
+          </div>
+          <div class="day-blocks-entries">
+            {entries.map((entry) => (
+              <span class:list={['day-blocks-entry', `kind-${entry.category}`, { 'on-sunday': day.weekend === 'sunday' }]}>
+                {entry.text}{entry.detail && <small>{entry.detail}</small>}
+              </span>
+            ))}
+          </div>
+        </div>
+      );
+    }))}
+  </div>
+</section>

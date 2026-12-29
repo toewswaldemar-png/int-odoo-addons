@@ -1,0 +1,76 @@
+---
+import SmallCaps from './SmallCaps.astro';
+import { makeMonth, type CalendarMonth } from '../lib/calendar';
+import { getLayout } from '../lib/layout';
+import { thanksgivingHeading, prayerHeading } from '../lib/labels';
+import PointText from './PointText.astro';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const layout = getLayout(data.month);
+const { name, days } = makeMonth(year, data, layout.showOpeningWeek);
+const [photoLeft, photoTop, photoWidth, photoHeight] = layout.photo;
+const titleId = `monat-${data.month}`;
+---
+<section class="sheet" aria-labelledby={titleId} style={{
+  '--photo-left': `${photoLeft}pt`, '--photo-top': `${photoTop}pt`,
+  '--photo-width': `${photoWidth}pt`, '--photo-height': `${photoHeight}pt`,
+  '--theme-size': `${layout.themeSize}pt`, '--theme-top': `${59.67 - layout.themeSize * .878}pt`,
+  '--month-heading-left': `${layout.headingLeft}pt`, '--grid-top': `${layout.gridTop}pt`,
+  '--thanks-top': `${layout.thanksTop}pt`, '--prayer-offset': `${layout.prayerOffset}pt`,
+  '--verse-spacing': `${layout.verseSpacing}pt`, '--reference-right': `${378 - layout.referenceRight}pt`,
+}}>
+  <img class="sheet-background" src={`./${data.media.background}`} alt="" />
+  <section class="editorial" aria-label="Monatsthema">
+    <h2 class="theme-heading"><SmallCaps text={data.theme} /></h2>
+    <blockquote class="verse">
+      <p>{data.verse.lines.map((line, index) => (
+        <span class="verse-line">
+          {line}{layout.inlineReference && index === data.verse.lines.length - 1 && <> <cite>{data.verse.reference}</cite></>}
+        </span>
+      ))}</p>
+      {!layout.inlineReference && <cite class="verse-reference">{data.verse.reference}</cite>}
+    </blockquote>
+    <img class="month-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+    <div class="prayers">
+      <section>
+        <h3>{thanksgivingHeading}</h3>
+        <ul>{data.thanksgiving.map((item) => <li><PointText point={item} /></li>)}</ul>
+      </section>
+      <section>
+        <h3>{prayerHeading}</h3>
+        <ul>{data.prayers.map((item) => <li><PointText point={item} /></li>)}</ul>
+      </section>
+    </div>
+  </section>
+  <section class="calendar" aria-labelledby="month-title">
+    <h2 class="month-heading" id={titleId}><SmallCaps text={`${name} ${year}`} /></h2>
+    <p class="motto">{data.motto}</p>
+    <table class="days" aria-label="Kalendertage und Termine">
+      <tbody>
+        {days.map((day) => (
+          <tr class={day.weekend}>
+            <th scope="row">
+              <time datetime={day.date}>{day.number} <SmallCaps text={day.weekday} /></time>
+            </th>
+            <td>
+              <div class="day-content">
+                {(['left', 'middle', 'right'] as const).map((column) => (
+                  <div class:list={['entries', `entries-${column}`]}>
+                    {day[column].map((entry) => (
+                      <span class:list={['entry', entry.category, { compact: entry.compact || entry.detail }]}>
+                        {entry.text}{entry.detail && <> <small>{entry.detail}</small></>}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+                {day.week !== undefined && (
+                  <span class="week" aria-label={`Kalenderwoche ${day.week}`}>{day.week}</span>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</section>

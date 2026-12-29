@@ -1,0 +1,192 @@
+@page {
+  size: 847.44pt 600.96pt;
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  font: 11pt/1 Ebrima, 'Segoe UI', Arial, sans-serif;
+  color: #000302;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, p, ul, blockquote { margin: 0; }
+
+.sheet {
+  position: relative;
+  width: 847.44pt;
+  height: 600.96pt;
+  background: #f0f3db;
+}
+
+.sheet + .sheet { break-before: page; }
+.cover { background: white; }
+.cover-artwork {
+  position: absolute;
+  left: 19.78pt;
+  top: 52.78pt;
+  width: 809.76pt;
+  height: 517.44pt;
+}
+
+.cover-printed { background: white; color: #223331; text-align: center; }
+.cover-title {
+  position: absolute;
+  left: 20pt;
+  right: 20pt;
+  top: 30pt;
+  font: normal 54pt/60pt Georgia, 'Liberation Serif', 'DejaVu Serif', serif;
+}
+.cover-photo {
+  position: absolute;
+  left: 19.78pt;
+  top: 116pt;
+  width: 809.76pt;
+  height: 410pt;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.cover-organization {
+  position: absolute;
+  left: 20pt;
+  right: 20pt;
+  top: 544pt;
+  font: normal 22pt/28pt Georgia, 'Liberation Serif', 'DejaVu Serif', serif;
+  letter-spacing: .06em;
+  color: #31695e;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sheet-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.editorial, .calendar { position: absolute; inset: 0; }
+.theme-heading, .month-heading, .verse, .motto { position: absolute; text-align: center; }
+
+.theme-heading, .month-heading {
+  top: 26.65pt;
+  font-size: 36pt;
+  font-weight: normal;
+  line-height: 36pt;
+}
+
+.theme-heading {
+  left: 0;
+  width: 381.2pt;
+  top: var(--theme-top);
+  font-size: var(--theme-size);
+  line-height: 1;
+  white-space: nowrap;
+}
+.month-heading { left: var(--month-heading-left); width: auto; white-space: nowrap; }
+.small-caps, .heading-space { font-size: .7143em; }
+.small-caps { text-transform: uppercase; }
+.ampersand { font-size: .7778em; }
+
+.verse {
+  top: 69.6pt;
+  left: 16pt;
+  width: 362pt;
+  line-height: var(--verse-spacing);
+}
+
+.verse-line { display: block; letter-spacing: -.14pt; }
+.verse cite { font-style: normal; }
+.verse-reference { display: block; text-align: right; padding-right: var(--reference-right); }
+.motto {
+  top: 69.8pt;
+  left: 403.72pt;
+  width: 454pt;
+  line-height: 11pt;
+  letter-spacing: -.14pt;
+  white-space: pre-line;
+}
+
+.month-photo {
+  position: absolute;
+  left: var(--photo-left);
+  top: var(--photo-top);
+  width: var(--photo-width);
+  height: var(--photo-height);
+  object-fit: cover;
+}
+
+.prayers { position: absolute; top: var(--thanks-top); left: 28.29pt; width: 348pt; }
+.prayers section:first-child { min-height: var(--prayer-offset); padding-bottom: 12pt; }
+.prayers h3 { font-size: 11pt; line-height: 11pt; margin-bottom: 6pt; }
+.prayers ul { padding: 0; list-style: none; line-height: 16.5pt; }
+.prayers li { padding-left: 9pt; position: relative; white-space: pre-line; letter-spacing: -.09pt; }
+.prayers li::before { content: '•'; position: absolute; left: 0; }
+.prayers section + section h3 { margin-bottom: 5.2pt; }
+
+.days {
+  position: absolute;
+  top: var(--grid-top);
+  left: 381.34pt;
+  table-layout: fixed;
+  border-spacing: 0;
+  width: 449.15pt;
+}
+
+.days th, .days td {
+  height: 15.603pt;
+  padding: 0;
+  border-bottom: .35pt solid #000302;
+  vertical-align: middle;
+}
+
+.days th {
+  width: 35.01pt;
+  padding-left: .91pt;
+  border-right: .4pt solid #000302;
+  text-align: left;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.saturday { background: rgb(249 238 19 / 15%); }
+.sunday { background: rgb(252 181 26 / 14.8%); }
+
+.day-content {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5pt;
+  padding-left: 3.74pt;
+  font-size: 10pt;
+}
+
+.day-content:has(.week) { padding-right: 9pt; }
+.entries { display: flex; flex-wrap: wrap; column-gap: 4pt; }
+.entries-middle { position: absolute; left: 171pt; top: 0; }
+.entries-right { justify-content: flex-end; text-align: right; }
+.entry.compact { font-size: 9pt; }
+.entry small { font-size: 8pt; }
+.birthday { color: #9b1d20; }
+.holiday { color: #ed1c2a; }
+.week { position: absolute; right: 0; bottom: -.8pt; font-size: 7pt; font-weight: bold; }
+
+@media screen {
+  .sheet { margin-inline: auto; }
+  .sheet + .sheet { margin-top: 16px; }
+}
+
+/* The Bible reference after a prayer point and its bold key word. */
+.point-ref { font-size: .84em; font-weight: 400; font-style: normal; opacity: .72; white-space: nowrap; }
+li strong { font-weight: 700; }

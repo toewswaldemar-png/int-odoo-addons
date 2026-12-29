@@ -1,0 +1,51 @@
+---
+import EntryText from './EntryText.astro';
+import Editorial from './Editorial.astro';
+import { makeMonth, type CalendarMonth } from '../lib/calendar';
+import { getLayout } from '../lib/layout';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, getLayout(data.month).showOpeningWeek);
+const categories = [['event', 'Termine'], ['birthday', 'Geburtstage'], ['holiday', 'Feiertage & Festtage']] as const;
+const entries = days.flatMap((day) => [...day.left, ...day.middle, ...day.right]);
+---
+<section class="sheet alt-sheet index-sheet" aria-label={`${name} ${year} · Terminregister`}>
+  <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+  <header class="index-header">
+    <div>
+      <h2>{name} <span>{year}</span></h2>
+      <h3>{data.theme}</h3>
+      {data.motto && <p class="alt-motto">{data.motto}</p>}
+    </div>
+    <div class="alt-editorial"><Editorial data={data} part="verse" /></div>
+    <img class="index-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+  </header>
+  <ol class="index-day-strip" aria-label="Tagesübersicht" style={{ '--month-length': days.length }}>
+    {days.map((day) => (
+      <li class={day.weekend}>
+        <time datetime={day.date}><b>{day.number}</b><span>{day.weekday}</span></time>
+        <div class="index-strip-footer">
+          {day.left.length + day.middle.length + day.right.length > 0 && <span class="index-has-entry" aria-label="Kalendereintrag vorhanden"></span>}
+          {day.week !== undefined && <span class="index-week">KW {day.week}</span>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="index-categories">
+    {categories.map(([category, title]) => {
+      const sorted = entries.filter((entry) => entry.category === category);
+      return (
+        <section class:list={['index-category', `index-${category}`, { 'index-dense': sorted.length > 10 }]}>
+          <h3>{title}</h3>
+          {sorted.length ? <ul>{sorted.map((entry) => (
+            <li><time datetime={entry.date}>{entry.date.slice(8)}.</time><EntryText entry={entry} /></li>
+          ))}</ul> : <p class="index-empty">Keine Einträge</p>}
+        </section>
+      );
+    })}
+  </div>
+  <footer class="index-prayers alt-editorial">
+    <Editorial data={data} part="thanksgiving" />
+    <Editorial data={data} part="prayers" />
+  </footer>
+</section>

@@ -1,0 +1,26 @@
+---
+import CalendarRows from './CalendarRows.astro';
+import Editorial from './Editorial.astro';
+import { makeMonth, type CalendarMonth } from '../lib/calendar';
+import { getLayout } from '../lib/layout';
+
+const { data, year }: { data: CalendarMonth; year: number } = Astro.props;
+const { name, days } = makeMonth(year, data, getLayout(data.month).showOpeningWeek);
+---
+<section class="sheet alt-sheet portrait-sheet" aria-label={`${name} ${year} · Schreibkalender`}>
+  <img class="alt-backdrop" src={`./${data.media.background}`} alt="" />
+  <header class="portrait-heading">
+    <div><h2>{name} <span>{year}</span></h2><h3>{data.theme}</h3></div>
+    <p>{data.motto}</p>
+  </header>
+  <div class="portrait-intro">
+    <img class="portrait-photo" src={`./${data.media.photo}`} alt={data.media.photoAlt} />
+    <div class="alt-editorial"><Editorial data={data} part="verse" /></div>
+  </div>
+  <div class="portrait-labels"><span>Tag</span><span>Termine und Notizen</span><span>KW</span></div>
+  <CalendarRows days={days} />
+  <footer class="portrait-notes alt-editorial">
+    <Editorial data={data} part="thanksgiving" />
+    <Editorial data={data} part="prayers" />
+  </footer>
+</section>

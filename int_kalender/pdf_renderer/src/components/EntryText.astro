@@ -1,0 +1,8 @@
+---
+import type { CalendarEntry } from '../lib/calendar';
+
+const { entry }: { entry: CalendarEntry } = Astro.props;
+---
+<span class:list={['alt-entry', `kind-${entry.category}`, { 'is-compact': entry.compact || entry.detail }]}>
+  {entry.text}{entry.detail && <> <small>{entry.detail}</small></>}
+</span>
