@@ -13,7 +13,7 @@ from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 from ..controllers import int_kalender_download as download_controller
 from ..models import int_kalender_year as year_models
 from ..tools.int_kalender_astro import astro_zip
-from ..tools.int_kalender_pdf import PdfRenderError
+from ..tools.int_kalender_pdf import SOFT_SIZE, PdfRenderError, soft_backgrounds
 
 
 def sample_png(size=(12, 8)):
@@ -55,6 +55,21 @@ class TestCalendarExport(TransactionCase):
         payload, assets = self.edition._astro_export(include_images=True)
         self.assertEqual({month['media']['background'] for month in payload['months']}, {''})
         self.assertEqual(len(assets), 13)
+
+    def test_soft_backgrounds_from_the_photos(self):
+        image = base64.b64encode(sample_png())
+        self.edition.cover_image = image
+        self.edition.month_ids.write({'theme': 'Gebet', 'photo': image})
+        self.january.background = image
+        payload, assets = self.edition._astro_export(include_images=True)
+        soft, soft_assets = soft_backgrounds(payload, assets)
+        self.assertEqual(soft['months'][0]['media']['background'], payload['months'][0]['media']['background'])
+        self.assertEqual(soft['months'][1]['media']['background'], 'bilder/2096/02-weich.jpg')
+        with Image.open(BytesIO(soft_assets['bilder/2096/02-weich.jpg'])) as picture:
+            self.assertEqual(picture.size, SOFT_SIZE)
+        # the export of the data keeps what the editor uploaded
+        self.assertEqual(payload['months'][1]['media']['background'], '')
+        self.assertEqual(len(soft_assets), len(assets) + 11)
 
     def test_year_zip_and_entries(self):
         png = sample_png((2400, 1300))

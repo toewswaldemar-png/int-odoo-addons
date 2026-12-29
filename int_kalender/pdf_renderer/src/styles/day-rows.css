@@ -199,3 +199,7 @@
 .day-rows-col.is-tight { gap: 2pt; }
 .is-tight .day-rows-entry { padding: .4pt 4pt; font-size: 6.9pt; }
 .is-tight .day-rows-entry small { font-size: 6.2pt; }
+
+/* The picture behind the page shows at its edges and between the cards, which stay opaque. */
+.day-rows-sheet { position: relative; isolation: isolate; }
+.day-rows-background { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }

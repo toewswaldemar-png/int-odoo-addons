@@ -8,6 +8,8 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from threading import BoundedSemaphore
 
+from PIL import Image, ImageFilter
+
 from odoo.tools.pdf import PdfReadError, PdfReader
 from odoo.tools.translate import LazyTranslate
 
@@ -22,6 +24,8 @@ LAYOUTS = (
     "classic", "panorama", "week_grid", "week_cards", "magazine", "event_index", "portrait",
     "day_blocks", "day_rows",
 )
+# A4 landscape at 150 dpi, far more than a blurred picture needs
+SOFT_SIZE = (1754, 1240)
 _render_slot = BoundedSemaphore(1)
 
 
@@ -92,6 +96,40 @@ def _run_renderer(project, node, browser):
         raise PdfRenderError(_lt("Astro or Vivliostyle could not build the calendar. The Odoo server log has the details."))
 
 
+def _soft_picture(content):
+    """Return the photo as a blurred and slightly lightened picture of the size of a page, as a JPEG."""
+    with Image.open(io.BytesIO(content)) as source:
+        photo = source.convert("RGB")
+    # many photos carry a frame of their own, which would show as a stripe along the page
+    edge_x, edge_y = photo.width // 25, photo.height // 25
+    photo = photo.crop((edge_x, edge_y, photo.width - edge_x, photo.height - edge_y))
+    width, height = SOFT_SIZE
+    scale = max(width / photo.width, height / photo.height)
+    photo = photo.resize((max(width, round(photo.width * scale)), max(height, round(photo.height * scale))))
+    left, top = (photo.width - width) // 2, (photo.height - height) // 2
+    photo = photo.crop((left, top, left + width, top + height)).filter(ImageFilter.GaussianBlur(34))
+    output = io.BytesIO()
+    Image.blend(photo, Image.new("RGB", SOFT_SIZE, "white"), 0.25).save(output, format="JPEG", quality=88)
+    return output.getvalue()
+
+
+def soft_backgrounds(payload, assets):
+    """Give every month without a background one made from its photo.
+
+    :return: copies of the data file and the images; the arguments stay as they are
+    """
+    assets = dict(assets)
+    months = []
+    for month in payload["months"]:
+        media = month["media"]
+        if not media["background"]:
+            path = f"bilder/{payload['year']}/{month['month']:02}-weich.jpg"
+            assets[path] = _soft_picture(assets[media["photo"]])
+            month = {**month, "media": {**media, "background": path}}
+        months.append(month)
+    return {**payload, "months": months}, assets
+
+
 def _stage_project(project, payload, assets, layout):
     shutil.copytree(RENDERER / "src", project / "src")
     for name in ("package.json", "astro.config.mjs", "vivliostyle.config.js"):
@@ -125,6 +163,8 @@ def render_pdf(payload, assets, *, layout="classic"):
     if layout not in LAYOUTS:
         raise PdfRenderError(_lt("The chosen calendar layout is unknown."))
     node, browser = check_configuration()
+    if layout == "day_rows":
+        payload, assets = soft_backgrounds(payload, assets)
     if not _render_slot.acquire(blocking=False):
         raise PdfRenderError(_lt("A PDF export is already running. Please try again in a moment."))
     try:

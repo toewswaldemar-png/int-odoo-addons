@@ -100,6 +100,7 @@ const rows = days.map((day, index) => {
 });
 ---
 <section class="sheet alt-sheet day-rows-sheet" aria-label={`${name} ${year} · Tageszeilen`}>
+  {data.media.background && <img class="day-rows-background" src={`./${data.media.background}`} alt="" />}
   <div class="day-rows-side">
     <div class="day-rows-photo"><img src={`./${data.media.photo}`} alt={data.media.photoAlt} /></div>
     <header class="day-rows-card day-rows-heading">
