@@ -888,3 +888,23 @@ msgstr "Der Browser hat für das PDF zu lange gebraucht."
 #: code:addons/int_kalender/tools/int_kalender_directory.py:0
 msgid "The browser could not build the PDF."
 msgstr "Der Browser konnte das PDF nicht erstellen."
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_person__family_role
+msgid "Role in Family"
+msgstr "Stellung in der Familie"
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_person__family_role__husband
+msgid "Husband"
+msgstr "Mann"
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_person__family_role__wife
+msgid "Wife"
+msgstr "Frau"
+
+#. module: int_kalender
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_person__family_role__child
+msgid "Child"
+msgstr "Kind"

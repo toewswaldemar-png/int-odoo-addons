@@ -53,6 +53,17 @@ class TestMemberDirectory(TransactionCase):
         self.assertLess(html.index('Zeno</td>'), html.index('Anna</td>'))
         self.assertLess(html.index('Anna</td>'), html.index('Maria</td>'))
 
+    def test_husband_wife_children(self):
+        family = self.env['int.kalender.household'].create({'name': 'Rolle'})
+        self.Person.create([
+            {'first_name': 'Kind', 'household_id': family.id, 'family_role': 'child', 'birthdate': '2000-01-01'},
+            {'first_name': 'Frau', 'household_id': family.id, 'family_role': 'wife', 'birthdate': '1970-01-01'},
+            {'first_name': 'Mann', 'household_id': family.id, 'family_role': 'husband', 'birthdate': '1972-01-01'},
+        ])
+        html = self.Person._directory_html()
+        self.assertLess(html.index('Mann</td>'), html.index('Frau</td>'))
+        self.assertLess(html.index('Frau</td>'), html.index('Kind</td>'))
+
     def test_room_around_the_slash(self):
         self.Person.create({'first_name': 'Nummer', 'last_name': 'Probe', 'landline': '000/444', 'phone': '000 \\ 555'})
         html = self.Person._directory_html()

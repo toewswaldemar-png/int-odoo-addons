@@ -23,6 +23,10 @@ class IntKalenderPerson(models.Model):
     first_name = fields.Char(required=True)
     last_name = fields.Char(required=True, compute="_compute_last_name", store=True, readonly=False, precompute=True)
     household_id = fields.Many2one("int.kalender.household", "Family", index=True, ondelete="set null")
+    # in the member directory a family starts with the husband, followed by the wife and the children
+    family_role = fields.Selection(
+        [("husband", "Husband"), ("wife", "Wife"), ("child", "Child")], "Role in Family",
+    )
     # members of a family get its address, a single person types their own
     street = fields.Char(compute="_compute_address", store=True, readonly=False, precompute=True)
     city = fields.Char(compute="_compute_address", store=True, readonly=False, precompute=True)
@@ -97,12 +101,17 @@ class IntKalenderPerson(models.Model):
             raise UserError(self.env._("There are no members to print."))
         households = [(family.name, family, members) for family, members in persons.grouped("household_id").items() if family]
         households += [(person.last_name, person, person) for person in persons if not person.household_id]
-        # the oldest member heads a family, families of one surname follow each other by the age of that member
+        # husband and wife head a family, the others follow by age; families of one surname follow each other by
+        # the age of their oldest member
         def age_key(person):
             return person.birthdate or date.max, _sort_key(person.first_name)
 
-        households = [(surname, address, members.sorted(age_key)) for surname, address, members in households]
-        households.sort(key=lambda item: (_sort_key(item[0]), age_key(item[2][0])))
+        ranks = {"husband": 0, "wife": 1}
+        households = [
+            (surname, address, members.sorted(lambda p: (ranks.get(p.family_role, 2), *age_key(p))))
+            for surname, address, members in households
+        ]
+        households.sort(key=lambda item: (_sort_key(item[0]), min(age_key(person) for person in item[2])))
         surnames = {}
         for surname, address, members in households:
             surnames.setdefault(surname, []).append({
