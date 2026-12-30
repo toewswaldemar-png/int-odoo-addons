@@ -34,7 +34,7 @@ class TestMemberDirectory(TransactionCase):
         self.assertEqual(html.count('<div class="card">'), 1)
         self.assertEqual(html.count('<div class="house">'), 2)
         self.assertLess(html.index('Alt</td>'), html.index('Jung</td>'))
-        self.assertIn('Testweg 1, Testdorf', html)
+        self.assertIn('Testweg 1<span class="dot">·</span><span class="muted">Testdorf</span>', html)
         self.assertIn('11.11.80</td>', html)
         self.assertIn('Gast Anders', html)
         self.assertIn('&lt;Solo&gt;', html)
@@ -64,11 +64,14 @@ class TestMemberDirectory(TransactionCase):
         self.assertLess(html.index('Mann</td>'), html.index('Frau</td>'))
         self.assertLess(html.index('Frau</td>'), html.index('Kind</td>'))
 
-    def test_room_around_the_slash(self):
+    def test_area_code_set_back(self):
         self.Person.create({'first_name': 'Nummer', 'last_name': 'Probe', 'landline': '000/444', 'phone': '000 \\ 555'})
         html = self.Person._directory_html()
-        self.assertIn('000\u00a0/\u00a0444', html)
-        self.assertIn('000\u00a0/\u00a0555', html)
+        for number in ('444', '555'):
+            self.assertIn(f'<span class="muted area">000</span><span class="number">{number}</span>', html)
+
+    def test_font_in_the_page(self):
+        self.assertIn('url(data:font/woff2;base64,d09GMg', self.Person._directory_html())
 
     def test_editors_only(self):
         with patch.object(person_models, 'check_browser'):

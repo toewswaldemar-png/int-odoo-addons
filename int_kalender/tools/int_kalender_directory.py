@@ -4,6 +4,7 @@ The page is printed by the headless browser of the PDF export. A script in the p
 columns and takes the largest type size at which everything fits on the sheet.
 """
 
+import base64
 import os
 import re
 import subprocess
@@ -18,6 +19,8 @@ from .int_kalender_pdf import BROWSERS, PdfRenderError, _executable, _render_slo
 _lt = LazyTranslate(__name__)
 
 DIRECTORY_TIMEOUT = 90
+# Inter (SIL Open Font License, see LICENSE.txt next to it), embedded so that the server needs no installed font
+FONT = Path(__file__).resolve().parent.parent / "static" / "fonts" / "InterVariable.woff2"
 
 
 def _icon(paths):
@@ -48,14 +51,14 @@ STYLE = """
 @page { size: A4 portrait; margin: 9mm 9mm 8mm; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --size: 11; --column: calc((192mm - 10.5mm) / 4); }
-body { width: 192mm; font: calc(var(--size) * 1pt)/1.12 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;
+body { width: 192mm; font: calc(var(--size) * 1pt)/1.12 InterDirectory, 'Liberation Sans', Arial, sans-serif;
        color: #18181b; }
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt;
          border-bottom: 1.6pt solid #166534; padding-bottom: 3pt; margin-bottom: 6pt; }
-h1 { font: 700 13.5pt/1.1 'Liberation Serif', Georgia, serif; color: #166534; white-space: nowrap; }
-h1 .total { font: 400 11pt Arial, sans-serif; background: #dcfce7; border-radius: 99pt; padding: 1pt 7pt;
+h1 { font: 700 12.2pt/1.1 InterDirectory, 'Liberation Sans', sans-serif; color: #166534; white-space: nowrap; }
+h1 .total { font: 400 10pt InterDirectory, 'Liberation Sans', sans-serif; background: #dcfce7; border-radius: 99pt; padding: 1pt 7pt;
             vertical-align: .2em; }
-header > span { color: #71717a; font-size: 7.5pt; white-space: nowrap; }
+header > span { color: #71717a; font-size: 7pt; white-space: nowrap; }
 main { display: flex; align-items: flex-start; gap: 3.5mm; }
 .next { break-before: page; }
 .col { width: var(--column); flex: none; display: flow-root; }
@@ -66,6 +69,10 @@ h2 { display: inline-block; font-size: calc((var(--size) + 1) * 1pt); color: #14
 .house { break-inside: avoid; margin-bottom: 1.5pt; }
 .house + .house { border-top: .7pt solid #e4e4e7; padding-top: 1pt; }
 .head p { color: #3f3f46; font-size: calc((var(--size) - 1.2) * 1pt); padding: 0 2pt; white-space: nowrap; }
+.muted { color: #71717a; }
+.dot { color: #a1a1aa; margin: 0 .35em; }
+.area { margin-right: .45em; }
+.number { color: #18181b; }
 .ic { width: .85em; height: .85em; margin-right: .35em; vertical-align: -.08em; }
 table { width: 100%; border-collapse: collapse; margin-top: 2pt; }
 td { padding: 0 2pt; height: 1.3em; line-height: 1.3em; white-space: nowrap; vertical-align: middle;
@@ -76,7 +83,7 @@ td.mobile { color: #3f3f46; font-size: calc((var(--size) - 1.2) * 1pt); }
 """
 
 SCRIPT = """
-(() => {
+Promise.all(['400', '700'].map((weight) => document.fonts.load(weight + ' 11px InterDirectory'))).then(() => {
   const main = document.querySelector('main');
   const source = main.innerHTML;
   const make = (parent, tag, name) =>
@@ -137,7 +144,7 @@ SCRIPT = """
     const page = make(document.body, 'main', 'next');
     columns.slice(start, start + 4).forEach((column) => page.appendChild(column));
   }
-})();
+});
 """
 
 
@@ -154,29 +161,43 @@ def directory_html(organization, stamp, total, surnames):
         f'<div class="card"><h2>{USERS}{escape(surname)}</h2>{"".join(_household(h) for h in households)}</div>'
         for surname, households in surnames
     )
+    font = base64.b64encode(FONT.read_bytes()).decode()
+    face = (
+        "@font-face { font-family: InterDirectory; font-weight: 100 900; "
+        f"src: url(data:font/woff2;base64,{font}) format('woff2'); }}"
+    )
     return (
-        f'<!DOCTYPE html><html lang="de"><meta charset="utf-8"><style>{STYLE}</style>'
+        f'<!DOCTYPE html><html lang="de"><meta charset="utf-8"><style>{face}{STYLE}</style>'
         f'<header><h1>{escape(organization)} · Mitglieder <span class="total">{total}</span></h1>'
         f'<span>Stand {escape(stamp)} · Nur für den Gebrauch in der Gemeinde</span></header>'
         f'<main>{cards}</main><script>{SCRIPT}</script></html>'
     )
 
 
-def _spaced(number):
-    """Give the slash behind the area code some room, without a line break there."""
-    return re.sub(r"\s*[/\\]\s*", "\u00a0/\u00a0", number or "")
+def _place(street, city):
+    """Return the address line: the street, then the city set back behind a dot."""
+    if not (street and city):
+        return escape(street or city or "")
+    return f'{escape(street)}<span class="dot">·</span><span class="muted">{escape(city)}</span>'
+
+
+def _number(number):
+    """Return a phone number: the area code set back, the slash behind it left out."""
+    parts = re.split(r"\s*[/\\]\s*", number or "", maxsplit=1)
+    if len(parts) != 2:
+        return f'<span class="number">{escape(parts[0])}</span>' if parts[0] else ""
+    return f'<span class="muted area">{escape(parts[0])}</span><span class="number">{escape(parts[1])}</span>'
 
 
 def _household(household):
-    place = ", ".join(part for part in (household["street"], household["city"]) if part)
-    lines = [(PIN, place), (PHONE, _spaced(household["phone"]))]
-    head = "".join(f"<p>{icon}{escape(text)}</p>" for icon, text in lines if text)
+    lines = [(PIN, _place(household["street"], household["city"])), (PHONE, _number(household["phone"]))]
+    head = "".join(f"<p>{icon}{text}</p>" for icon, text in lines if text)
     rows = ""
     for person in household["persons"]:
         born = CAKE + person["birthdate"].strftime("%d.%m.%y") if person["birthdate"] else ""
         rows += f'<tr><td>{escape(person["name"])}</td><td class="born">{born}</td></tr>'
         if person["mobile"]:
-            rows += f'<tr><td class="mobile" colspan="2">{PHONE}{escape(_spaced(person["mobile"]))}</td></tr>'
+            rows += f'<tr><td class="mobile" colspan="2">{PHONE}{_number(person["mobile"])}</td></tr>'
     return f'<div class="house"><div class="head">{head}</div><table>{rows}</table></div>'
 
 

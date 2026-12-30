@@ -1,7 +1,7 @@
 {
     "name": "Parish Calendar",
     "summary": "Edit the yearly parish calendar: monthly pages, events, birthdays and holidays.",
-    "version": "19.0.1.15.0",
+    "version": "19.0.1.16.0",
     "category": "Productivity",
     "author": "Waldemar Toews",
     "license": "LGPL-3",
