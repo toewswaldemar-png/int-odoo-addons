@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="int_spielplan_player_view_list" model="ir.ui.view">
-        <field name="name">int.spielplan.player.list</field>
+        <field name="name">int.spielplan.player.view.list</field>
         <field name="model">int.spielplan.player</field>
         <field name="arch" type="xml">
             <list editable="bottom">
@@ -19,7 +19,7 @@
     </record>
 
     <record id="int_spielplan_player_view_search" model="ir.ui.view">
-        <field name="name">int.spielplan.player.search</field>
+        <field name="name">int.spielplan.player.view.search</field>
         <field name="model">int.spielplan.player</field>
         <field name="arch" type="xml">
             <search>

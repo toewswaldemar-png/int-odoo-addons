@@ -2,7 +2,7 @@ import base64
 import json
 import os
 from datetime import datetime, timedelta
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -12,7 +12,7 @@ from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
 from odoo.tests import TransactionCase, new_test_user, tagged
 
-from ..models import int_spielplan_notify as notify
+from ..models import int_spielplan_player as notify
 from ..tools.int_spielplan_push import is_push_endpoint
 
 
@@ -43,6 +43,10 @@ class TestIntSpielplanNotify(TransactionCase):
         patcher = patch.object(notify, "send_push", side_effect=self._send)
         patcher.start()
         self.addCleanup(patcher.stop)
+        # a test must not commit; the run of the scheduled action is checked by its calls
+        saver = patch.object(self.env.registry["ir.cron"], "_commit_progress", return_value=float("inf"))
+        self.commit_progress = saver.start()
+        self.addCleanup(saver.stop)
 
     def _send(self, session, endpoint, keys, payload, *args):
         if self.status == 410:
@@ -63,6 +67,13 @@ class TestIntSpielplanNotify(TransactionCase):
         self.time.tick(timedelta(minutes=minutes))
         self.env["int.spielplan.player"]._cron_notify()
         return self.messages
+
+    def test_progress_is_saved_after_each_player(self):
+        ben = self.env["int.spielplan.player"].create({"name": "Ben"})
+        self.anna._subscribe(subscription("anna"))
+        ben._subscribe(subscription("ben"))
+        self._run()
+        self.assertEqual(self.commit_progress.call_args_list, [call(remaining=2), call(1), call(1)])
 
     def test_switching_on_does_not_report_what_is_planned(self):
         self._service("2027-01-15")

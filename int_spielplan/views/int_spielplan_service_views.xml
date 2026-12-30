@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="int_spielplan_service_view_list" model="ir.ui.view">
-        <field name="name">int.spielplan.service.list</field>
+        <field name="name">int.spielplan.service.view.list</field>
         <field name="model">int.spielplan.service</field>
         <field name="arch" type="xml">
             <list>
@@ -16,7 +16,7 @@
     </record>
 
     <record id="int_spielplan_service_view_form" model="ir.ui.view">
-        <field name="name">int.spielplan.service.form</field>
+        <field name="name">int.spielplan.service.view.form</field>
         <field name="model">int.spielplan.service</field>
         <field name="arch" type="xml">
             <form>
@@ -47,7 +47,7 @@
     </record>
 
     <record id="int_spielplan_service_view_calendar" model="ir.ui.view">
-        <field name="name">int.spielplan.service.calendar</field>
+        <field name="name">int.spielplan.service.view.calendar</field>
         <field name="model">int.spielplan.service</field>
         <field name="arch" type="xml">
             <calendar date_start="date" mode="month" scales="day,month" quick_create="0">
@@ -59,7 +59,7 @@
     </record>
 
     <record id="int_spielplan_service_view_search" model="ir.ui.view">
-        <field name="name">int.spielplan.service.search</field>
+        <field name="name">int.spielplan.service.view.search</field>
         <field name="model">int.spielplan.service</field>
         <field name="arch" type="xml">
             <search>

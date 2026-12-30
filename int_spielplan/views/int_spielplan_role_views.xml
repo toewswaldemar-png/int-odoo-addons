@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="int_spielplan_role_view_list" model="ir.ui.view">
-        <field name="name">int.spielplan.role.list</field>
+        <field name="name">int.spielplan.role.view.list</field>
         <field name="model">int.spielplan.role</field>
         <field name="arch" type="xml">
             <list editable="bottom">

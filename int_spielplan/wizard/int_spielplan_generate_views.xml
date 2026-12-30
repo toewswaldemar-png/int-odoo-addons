@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="int_spielplan_generate_view_form" model="ir.ui.view">
-        <field name="name">int.spielplan.generate.form</field>
+        <field name="name">int.spielplan.generate.view.form</field>
         <field name="model">int.spielplan.generate</field>
         <field name="arch" type="xml">
             <form>
                 <group>
                     <group>
                         <field name="month"/>
-                        <field name="year" options="{'format': False}"/>
+                        <field name="year" options="{'enable_formatting': False}"/>
                     </group>
                     <group>
                         <field name="role_ids" widget="many2many_tags" options="{'no_create': True}"/>

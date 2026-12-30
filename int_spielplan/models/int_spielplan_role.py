@@ -12,3 +12,8 @@ class IntSpielplanRole(models.Model):
     sequence = fields.Integer(default=10)
 
     _name_unique = models.Constraint("UNIQUE(name)", "A role with this name already exists.")
+
+    def write(self, vals):
+        result = super().write(vals)
+        self.env["int.spielplan.player"]._bus_changed()
+        return result

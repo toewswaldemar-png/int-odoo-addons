@@ -23,6 +23,7 @@ class IntSpielplanAssignment(models.Model):
     def create(self, vals_list):
         assignments = super().create(vals_list)
         assignments.player_id._mark_changed()
+        self.env["int.spielplan.player"]._bus_changed()
         return assignments
 
     def write(self, vals):
@@ -31,10 +32,12 @@ class IntSpielplanAssignment(models.Model):
         players = self.player_id
         result = super().write(vals)
         (players | self.player_id)._mark_changed()
+        self.env["int.spielplan.player"]._bus_changed()
         return result
 
     def unlink(self):
         players = self.player_id
         result = super().unlink()
         players._mark_changed()
+        self.env["int.spielplan.player"]._bus_changed()
         return result

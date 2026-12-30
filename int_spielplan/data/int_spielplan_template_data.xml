@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <record id="int_spielplan_role_piano" model="int.spielplan.role">
-        <field name="name">Klavier</field>
-        <field name="sequence">10</field>
-    </record>
-    <record id="int_spielplan_role_conductor" model="int.spielplan.role">
-        <field name="name">Dirigent</field>
-        <field name="sequence">20</field>
-    </record>
-
     <record id="int_spielplan_template_wednesday" model="int.spielplan.template">
         <field name="name">Bibelbetrachtung</field>
         <field name="weekday">2</field>

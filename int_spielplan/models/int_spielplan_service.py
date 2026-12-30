@@ -36,6 +36,11 @@ class IntSpielplanService(models.Model):
         for service in self:
             service.date = service.entry_id.date or service.date
 
+    @api.depends("date")
+    def _compute_weekday(self):
+        for service in self:
+            service.weekday = format_date(self.env, service.date, date_format="EEE") if service.date else False
+
     @api.depends("entry_id.name", "template_id")
     def _compute_name(self):
         for service in self:
@@ -47,11 +52,6 @@ class IntSpielplanService(models.Model):
         for service in self:
             service.role_ids = service.template_id.role_ids or service.role_ids
 
-    @api.depends("date")
-    def _compute_weekday(self):
-        for service in self:
-            service.weekday = format_date(self.env, service.date, date_format="EEE") if service.date else False
-
     @api.depends("assignment_ids.role_id", "assignment_ids.player_id.name", "assignment_ids.declined")
     def _compute_lineup(self):
         for service in self:
@@ -60,10 +60,6 @@ class IntSpielplanService(models.Model):
                 f"{role.name}: {', '.join(players.filtered(lambda a: a.role_id == role).player_id.mapped('name'))}"
                 for role in players.role_id.sorted(lambda r: (r.sequence, r.id))
             )
-
-    def _missing_roles(self):
-        self.ensure_one()
-        return self.role_ids - self.assignment_ids.filtered(lambda a: not a.declined).role_id
 
     @api.depends("role_ids", "assignment_ids.role_id", "assignment_ids.declined")
     def _compute_open_role_ids(self):
@@ -75,10 +71,17 @@ class IntSpielplanService(models.Model):
         for service in self:
             service.is_open = bool(service._missing_roles())
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        services = super().create(vals_list)
+        self.env["int.spielplan.player"]._bus_changed()
+        return services
+
     def write(self, vals):
         result = super().write(vals)
         if {"date", "period", "name"} & vals.keys():
             self.assignment_ids.player_id._mark_changed()
+        self.env["int.spielplan.player"]._bus_changed()
         return result
 
     def unlink(self):
@@ -86,4 +89,9 @@ class IntSpielplanService(models.Model):
         players = self.assignment_ids.player_id
         result = super().unlink()
         players._mark_changed()
+        self.env["int.spielplan.player"]._bus_changed()
         return result
+
+    def _missing_roles(self):
+        self.ensure_one()
+        return self.role_ids - self.assignment_ids.filtered(lambda a: not a.declined).role_id

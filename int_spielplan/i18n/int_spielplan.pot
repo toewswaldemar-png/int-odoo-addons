@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260817\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:42+0000\n"
-"PO-Revision-Date: 2026-12-30 16:42+0000\n"
+"POT-Creation-Date: 2026-12-30 19:50+0000\n"
+"PO-Revision-Date: 2026-12-30 19:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -106,7 +106,7 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_generate_action
 #: model:ir.model,name:int_spielplan.model_int_spielplan_generate
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_generate
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_generate_menu
 #: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
 msgid "Create Month"
 msgstr ""
@@ -363,7 +363,7 @@ msgstr ""
 
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_player_action
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_player
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_player_menu
 msgid "Players"
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_role_action
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_role
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_role_menu
 msgid "Roles"
 msgstr ""
 
@@ -411,7 +411,7 @@ msgstr ""
 
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_service_action
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_service
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_service_menu
 msgid "Schedule"
 msgstr ""
 
@@ -448,7 +448,7 @@ msgstr ""
 
 #. module: int_spielplan
 #. odoo-python
-#: code:addons/int_spielplan/models/int_spielplan_notify.py:0
+#: code:addons/int_spielplan/models/int_spielplan_player.py:0
 msgid "The message could not be sent. The server log names the reason."
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 
 #. module: int_spielplan
 #. odoo-python
-#: code:addons/int_spielplan/models/int_spielplan_notify.py:0
+#: code:addons/int_spielplan/models/int_spielplan_player.py:0
 msgid "This player has not switched reminders on."
 msgstr ""
 
@@ -533,7 +533,7 @@ msgstr ""
 
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_template_action
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_template
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_template_menu
 msgid "Weekly Services"
 msgstr ""
 

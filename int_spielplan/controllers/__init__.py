@@ -1,1 +1,1 @@
-from . import int_spielplan_app
+from . import int_spielplan
