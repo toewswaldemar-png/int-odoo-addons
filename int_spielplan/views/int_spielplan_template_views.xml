@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_spielplan_template_view_list" model="ir.ui.view">
+        <field name="name">int.spielplan.template.list</field>
+        <field name="model">int.spielplan.template</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="weekday"/>
+                <field name="period"/>
+                <field name="role_ids" widget="many2many_tags"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_spielplan_template_action" model="ir.actions.act_window">
+        <field name="name">Weekly Services</field>
+        <field name="res_model">int.spielplan.template</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

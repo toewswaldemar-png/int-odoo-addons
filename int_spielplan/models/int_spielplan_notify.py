@@ -1,0 +1,167 @@
+import json
+import logging
+from datetime import timedelta
+
+from requests import Session
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.tools.misc import format_date
+
+from ..tools.int_spielplan_push import SubscriptionGone, is_push_endpoint, send_push
+from .int_spielplan_template import PERIODS
+
+_logger = logging.getLogger(__name__)
+
+# wait until the schedule has been left alone for a moment, so a player gets one message, not one per click
+QUIET = timedelta(minutes=5)
+REMINDER_HOUR = 17
+MAX_DEVICES = 5
+MAX_LINES = 4
+# the app is German only
+APP_LANG = "de_DE"
+
+
+class IntSpielplanPlayer(models.Model):
+    _inherit = "int.spielplan.player"
+
+    device_ids = fields.One2many("int.spielplan.device", "player_id", "Phones")
+    has_reminders = fields.Boolean("Reminders On", compute="_compute_has_reminders")
+    # the duties the player was last told about, to report what changed since then
+    told = fields.Json(copy=False)
+    changed_on = fields.Datetime(copy=False)
+
+    @api.depends("device_ids")
+    def _compute_has_reminders(self):
+        for player in self:
+            player.has_reminders = bool(player.device_ids)
+
+    def write(self, vals):
+        result = super().write(vals)
+        if "active" in vals and not vals["active"]:
+            self.sudo().device_ids.unlink()
+        return result
+
+    def action_new_link(self):
+        super().action_new_link()
+        # whoever holds the old link must not get messages any more
+        self.sudo().device_ids.unlink()
+
+    def _mark_changed(self):
+        if self:
+            self.sudo().write({"changed_on": fields.Datetime.now()})
+            self.env.ref("int_spielplan.int_spielplan_cron_notify").sudo()._trigger(fields.Datetime.now() + QUIET)
+
+    def _local_now(self):
+        tz = self.env.ref("base.user_admin").sudo().tz or "Europe/Berlin"
+        return fields.Datetime.context_timestamp(self.with_context(tz=tz), fields.Datetime.now())
+
+    def _duty_text(self, assignment):
+        service = assignment.service_id
+        day = format_date(self.env, service.date, date_format="EEE dd.MM.", lang_code=APP_LANG)
+        period = {"am": "Vormittag", "pm": "Nachmittag"}.get(service.period)
+        return f"{' '.join(filter(None, [day, service.name, period]))} · {assignment.role_id.name}"
+
+    def _duties(self):
+        """Return the coming duties of the player as they can be stored and compared."""
+        self.ensure_one()
+        assignments = self.env["int.spielplan.assignment"].search([
+            ("player_id", "=", self.id), ("declined", "=", False),
+            ("service_id.date", ">=", self._local_now().date()),
+        ])
+        return {
+            f"{a.service_id.id}:{a.role_id.id}": {"date": a.service_id.date.isoformat(), "text": self._duty_text(a)}
+            for a in assignments.sorted(lambda a: (a.service_id.date, a.service_id.period or "", a.role_id.sequence))
+        }
+
+    def _push(self, body):
+        """Send a message to all phones of the player and return whether one of them took it."""
+        self.ensure_one()
+        config = self.env["ir.config_parameter"].sudo()
+        public_key = self.env["mail.push.device"].sudo().get_web_push_vapid_public_key()
+        private_key = config.get_param("mail.web_push_vapid_private_key")
+        base_url = self.get_base_url()
+        # push services want to know whom to contact; Apple accepts an https or mailto address only
+        contact = base_url if base_url.startswith("https://") else f"mailto:{self.env.company.email or 'admin@example.com'}"
+        payload = json.dumps({"title": "Spielplan", "body": body, "url": f"/spielplan/{self.access_token}"})
+        session, sent = Session(), False
+        for device in self.sudo().device_ids:
+            try:
+                send_push(session, device.endpoint, device.keys, payload, private_key, public_key, contact)
+                sent = True
+            except SubscriptionGone:
+                device.unlink()
+            except Exception:  # noqa: BLE001 - one phone must not stop the messages to the others
+                _logger.warning("Could not send to a phone of player %s", self.id, exc_info=True)
+        return sent
+
+    def _notify_changes(self):
+        self.ensure_one()
+        now, told, today = self._duties(), self.told or {}, self._local_now().date().isoformat()
+        new = [duty["text"] for key, duty in now.items() if told.get(key, {}).get("text") != duty["text"]]
+        gone = [duty["text"] for key, duty in told.items() if key not in now and duty["date"] >= today]
+        lines = [f"Neu: {text}" for text in new] + [f"Nicht mehr: {text}" for text in gone]
+        if len(lines) > MAX_LINES:
+            lines = lines[:MAX_LINES] + [f"und {len(lines) - MAX_LINES} weitere Änderungen"]
+        # without a change there is nothing to send, only past duties to forget
+        if not lines or self._push("\n".join(lines)):
+            self.sudo().write({"told": now, "changed_on": False})
+
+    def _remind(self):
+        self.ensure_one()
+        now = self._local_now()
+        if now.hour < REMINDER_HOUR:
+            return
+        tomorrow = now.date() + timedelta(days=1)
+        due = self.env["int.spielplan.assignment"].search([
+            ("player_id", "=", self.id), ("declined", "=", False), ("service_id.date", "=", tomorrow),
+        ]).filtered(lambda a: a.reminded_for != tomorrow)
+        if due:
+            texts = [self._duty_text(a) for a in due.sorted(lambda a: (a.service_id.period or "", a.role_id.sequence))]
+            if self._push("\n".join(f"Morgen: {text}" for text in texts)):
+                due.sudo().write({"reminded_for": tomorrow})
+
+    @api.model
+    def _cron_notify(self):
+        for player in self.search([("device_ids", "!=", False)]):
+            if not player.changed_on or player.changed_on <= fields.Datetime.now() - QUIET:
+                player._notify_changes()
+            player._remind()
+
+    def _subscribe(self, subscription):
+        """Register the phone of a visitor who holds the link of this player."""
+        self.ensure_one()
+        endpoint = subscription.get("endpoint") if isinstance(subscription, dict) else None
+        keys = subscription.get("keys") if endpoint else None
+        if not is_push_endpoint(endpoint) or not isinstance(keys, dict):
+            return False
+        if not all(isinstance(keys.get(name), str) and len(keys[name]) < 200 for name in ("p256dh", "auth")):
+            return False
+        values = {"player_id": self.id, "keys": json.dumps({name: keys[name] for name in ("p256dh", "auth")})}
+        Device = self.env["int.spielplan.device"].sudo()
+        device = Device.search([("endpoint", "=", endpoint)])
+        if device.player_id == self:
+            device.keys = values["keys"]
+            return True
+        # what is planned already is not news to a player who just switched the reminders on
+        if not self.device_ids:
+            self.told = self._duties()
+        if device:
+            device.write(values)
+        else:
+            self.device_ids[:max(len(self.device_ids) - MAX_DEVICES + 1, 0)].unlink()
+            Device.create({**values, "endpoint": endpoint})
+        self._push("Erinnerungen sind eingeschaltet.")
+        return True
+
+    def _unsubscribe(self, endpoint):
+        self.ensure_one()
+        self.device_ids.filtered(lambda d: d.endpoint == endpoint).unlink()
+
+    def action_test_message(self):
+        self.ensure_one()
+        self.check_access("write")
+        if not self.sudo().device_ids:
+            raise UserError(self.env._("This player has not switched reminders on."))
+        if not self._push("Testnachricht vom Spielplan."):
+            raise UserError(self.env._("The message could not be sent. The server log names the reason."))

@@ -1,0 +1,548 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* int_spielplan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 16:42+0000\n"
+"PO-Revision-Date: 2026-12-30 16:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_role_name_unique
+msgid "A role with this name already exists."
+msgstr "Eine Rolle mit diesem Namen gibt es schon."
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__access_token
+msgid "Access Token"
+msgstr "Zugangsschlüssel"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__active
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_service__period__pm
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__period__pm
+msgid "Afternoon"
+msgstr "Nachmittag"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__4
+msgid "April"
+msgstr "April"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_search
+msgid "Archived"
+msgstr "Archiviert"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__lineup
+msgid "Assigned"
+msgstr "Eingeteilt"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_assignment
+msgid "Assignment"
+msgstr "Einteilung"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__assignment_ids
+msgid "Assignments"
+msgstr "Einteilungen"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__8
+msgid "August"
+msgstr "August"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_kalender_entry
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__entry_id
+msgid "Calendar Entry"
+msgstr "Kalendereintrag"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__entry_ids
+msgid "Calendar Events"
+msgstr "Kalendertermine"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
+msgid "Calendar events that also need players"
+msgstr "Kalendertermine, die auch Spieler brauchen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__declined
+msgid "Cannot Come"
+msgstr "Kann nicht"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__changed_on
+msgid "Changed On"
+msgstr "Geändert am"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__color
+msgid "Color"
+msgstr "Farbe"
+
+#. module: int_spielplan
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_configuration
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#. module: int_spielplan
+#: model:ir.actions.act_window,name:int_spielplan.int_spielplan_generate_action
+#: model:ir.model,name:int_spielplan.model_int_spielplan_generate
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_generate
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
+msgid "Create Month"
+msgstr "Monat erzeugen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__create_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__create_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__date
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__date_from
+msgid "Date From"
+msgstr "Datum von"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__date_to
+msgid "Date To"
+msgstr "Datum bis"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__12
+msgid "December"
+msgstr "Dezember"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
+msgid "Discard"
+msgstr "Verwerfen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__display_name
+#: model:ir.model.fields,field_description:int_spielplan.field_ir_websocket__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: int_spielplan
+#: model:res.groups,name:int_spielplan.int_spielplan_group_editor
+msgid "Editor"
+msgstr "Editor"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__endpoint
+msgid "Endpoint"
+msgstr "Adresse"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__2
+msgid "February"
+msgstr "Februar"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__4
+msgid "Friday"
+msgstr "Freitag"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__is_open
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
+msgid "Has Open Roles"
+msgstr "Offene Rollen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__id
+#: model:ir.model.fields,field_description:int_spielplan.field_ir_websocket__id
+msgid "ID"
+msgstr "ID"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__1
+msgid "January"
+msgstr "Januar"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__7
+msgid "July"
+msgstr "Juli"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__6
+msgid "June"
+msgstr "Juni"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__keys
+msgid "Keys"
+msgstr "Schlüssel"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__write_uid
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__write_date
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: int_spielplan
+#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_player__person_id
+msgid "Leave empty for a guest."
+msgstr "Bei einem Gast leer lassen."
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__3
+msgid "March"
+msgstr "März"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__5
+msgid "May"
+msgstr "Mai"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__person_id
+msgid "Member"
+msgstr "Mitglied"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__0
+msgid "Monday"
+msgstr "Montag"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__month
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
+msgid "Month"
+msgstr "Monat"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_service__period__am
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__period__am
+msgid "Morning"
+msgstr "Vormittag"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_role
+msgid "Music Role"
+msgstr "Spielplan-Rolle"
+
+#. module: int_spielplan
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_root
+#: model:res.groups.privilege,name:int_spielplan.int_spielplan_privilege
+msgid "Music Schedule"
+msgstr "Spielplan"
+
+#. module: int_spielplan
+#: model:ir.actions.server,name:int_spielplan.int_spielplan_cron_notify_ir_actions_server
+msgid "Music Schedule: notify players"
+msgstr "Spielplan: Spieler benachrichtigen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__name
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__name
+msgid "Name"
+msgstr "Name"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
+msgid "New Link"
+msgstr "Neuer Link"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__11
+msgid "November"
+msgstr "November"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__10
+msgid "October"
+msgstr "Oktober"
+
+#. module: int_spielplan
+#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_template__period
+msgid "Only needed if there are several services on one day."
+msgstr "Nur nötig, wenn es an einem Tag mehrere Termine gibt."
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__open_role_ids
+msgid "Open"
+msgstr "Offen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__access_url
+msgid "Personal Link"
+msgstr "Persönlicher Link"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_device
+msgid "Phone of a Player"
+msgstr "Handy eines Spielers"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__device_ids
+msgid "Phones"
+msgstr "Handys"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_player
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__player_id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__player_id
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
+msgid "Player"
+msgstr "Spieler"
+
+#. module: int_spielplan
+#: model:ir.actions.act_window,name:int_spielplan.int_spielplan_player_action
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_player
+msgid "Players"
+msgstr "Spieler"
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_generate_valid_year
+msgid "Please enter a four-digit year."
+msgstr "Bitte eine vierstellige Jahreszahl eingeben."
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__reminded_for
+msgid "Reminded For"
+msgstr "Erinnert für"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__has_reminders
+msgid "Reminders On"
+msgstr "Erinnerungen an"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__role_ids
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__role_ids
+msgid "Required Roles"
+msgstr "Benötigte Rollen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__role_id
+msgid "Role"
+msgstr "Rolle"
+
+#. module: int_spielplan
+#: model:ir.actions.act_window,name:int_spielplan.int_spielplan_role_action
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_role
+msgid "Roles"
+msgstr "Rollen"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__role_ids
+msgid "Roles for Calendar Events"
+msgstr "Rollen für Kalendertermine"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__5
+msgid "Saturday"
+msgstr "Samstag"
+
+#. module: int_spielplan
+#: model:ir.actions.act_window,name:int_spielplan.int_spielplan_service_action
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_service
+msgid "Schedule"
+msgstr "Termine"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_service
+msgid "Scheduled Service"
+msgstr "Spielplan-Termin"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__9
+msgid "September"
+msgstr "September"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_role__sequence
+msgid "Sequence"
+msgstr "Reihenfolge"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__service_id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__name
+msgid "Service"
+msgstr "Termin"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__6
+msgid "Sunday"
+msgstr "Sonntag"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
+msgid "Test Message"
+msgstr "Testnachricht"
+
+#. module: int_spielplan
+#. odoo-python
+#: code:addons/int_spielplan/models/int_spielplan_notify.py:0
+msgid "The message could not be sent. The server log names the reason."
+msgstr "Die Nachricht konnte nicht gesendet werden. Den Grund nennt das Serverprotokoll."
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
+msgid "The old link stops working. Create a new one?"
+msgstr "Der alte Link funktioniert dann nicht mehr. Neuen Link erzeugen?"
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_token_unique
+msgid "This key is already in use."
+msgstr "Dieser Schlüssel ist schon vergeben."
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_person_unique
+msgid "This member is already a player."
+msgstr "Dieses Mitglied ist schon als Spieler angelegt."
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_device_endpoint_unique
+msgid "This phone is already registered."
+msgstr "Dieses Handy ist schon angemeldet."
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_assignment_unique_assignment
+msgid "This player already has this role on that day."
+msgstr "Dieser Spieler hat diese Rolle an dem Termin schon."
+
+#. module: int_spielplan
+#. odoo-python
+#: code:addons/int_spielplan/models/int_spielplan_notify.py:0
+msgid "This player has not switched reminders on."
+msgstr "Dieser Spieler hat die Erinnerungen nicht eingeschaltet."
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_service_template_date_unique
+msgid "This weekly service already exists on that day."
+msgstr "Diesen Wochentermin gibt es an dem Tag schon."
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__3
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__period
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__period
+msgid "Time of Day"
+msgstr "Tageszeit"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__told
+msgid "Told"
+msgstr "Mitgeteilt"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__1
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
+msgid "Upcoming"
+msgstr "Kommende"
+
+#. module: int_spielplan
+#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__2
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__weekday
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__weekday
+msgid "Weekday"
+msgstr "Wochentag"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_int_spielplan_template
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__template_id
+msgid "Weekly Service"
+msgstr "Wochentermin"
+
+#. module: int_spielplan
+#: model:ir.actions.act_window,name:int_spielplan.int_spielplan_template_action
+#: model:ir.ui.menu,name:int_spielplan.int_spielplan_menu_template
+msgid "Weekly Services"
+msgstr "Wochenvorlage"
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__year
+msgid "Year"
+msgstr "Jahr"
+
+#. module: int_spielplan
+#: model:ir.model,name:int_spielplan.model_ir_websocket
+msgid "websocket message handling"
+msgstr "Verarbeitung von WebSocket-Nachrichten"

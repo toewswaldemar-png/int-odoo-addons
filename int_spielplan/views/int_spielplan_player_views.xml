@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_spielplan_player_view_list" model="ir.ui.view">
+        <field name="name">int.spielplan.player.list</field>
+        <field name="model">int.spielplan.player</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="person_id" options="{'no_create': True}"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="has_reminders"/>
+                <button name="action_test_message" type="object" string="Test Message" icon="fa-bell" invisible="not has_reminders"/>
+                <field name="access_url" widget="CopyClipboardURL"/>
+                <button name="action_new_link" type="object" string="New Link" icon="fa-refresh"
+                        confirm="The old link stops working. Create a new one?"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="int_spielplan_player_view_search" model="ir.ui.view">
+        <field name="name">int.spielplan.player.search</field>
+        <field name="model">int.spielplan.player</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="int_spielplan_player_action" model="ir.actions.act_window">
+        <field name="name">Players</field>
+        <field name="res_model">int.spielplan.player</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

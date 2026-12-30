@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- create the key pair for web push now: two first visitors at once would both try to create it.
+         Not noupdate, so it also runs on an update; an existing pair is kept -->
+    <function model="mail.push.device" name="get_web_push_vapid_public_key"/>
+</odoo>

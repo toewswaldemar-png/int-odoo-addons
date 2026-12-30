@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the page of the app; its script and style are built from app/ and served as they are -->
+    <template id="app_page">
+        <html lang="de">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex"/>
+                <title>Spielplan</title>
+                <link rel="manifest" t-att-href="manifest_url"/>
+                <link rel="icon" href="/int_spielplan/static/description/icon.svg"/>
+                <link rel="apple-touch-icon" href="/int_spielplan/static/description/icon.png"/>
+                <link rel="stylesheet" t-attf-href="/int_spielplan/static/app/spielplan.css?v={{ version }}"/>
+            </head>
+            <body>
+                <div id="root" t-att-data-token="token" t-att-data-bus-version="bus_version"/>
+                <script type="module" t-attf-src="/int_spielplan/static/app/spielplan.js?v={{ version }}"/>
+            </body>
+        </html>
+    </template>
+</odoo>

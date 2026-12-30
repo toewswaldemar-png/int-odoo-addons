@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="int_spielplan_role_piano" model="int.spielplan.role">
+        <field name="name">Klavier</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="int_spielplan_role_conductor" model="int.spielplan.role">
+        <field name="name">Dirigent</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="int_spielplan_template_wednesday" model="int.spielplan.template">
+        <field name="name">Bibelbetrachtung</field>
+        <field name="weekday">2</field>
+        <field name="role_ids" eval="[Command.set([ref('int_spielplan_role_piano')])]"/>
+    </record>
+    <record id="int_spielplan_template_friday" model="int.spielplan.template">
+        <field name="name">Gebetszeit</field>
+        <field name="weekday">4</field>
+        <field name="role_ids" eval="[Command.set([ref('int_spielplan_role_piano')])]"/>
+    </record>
+    <record id="int_spielplan_template_sunday_am" model="int.spielplan.template">
+        <field name="name">Gottesdienst</field>
+        <field name="weekday">6</field>
+        <field name="period">am</field>
+        <field name="role_ids" eval="[Command.set([ref('int_spielplan_role_piano'), ref('int_spielplan_role_conductor')])]"/>
+    </record>
+    <record id="int_spielplan_template_sunday_pm" model="int.spielplan.template">
+        <field name="name">Gottesdienst</field>
+        <field name="weekday">6</field>
+        <field name="period">pm</field>
+        <field name="role_ids" eval="[Command.set([ref('int_spielplan_role_piano'), ref('int_spielplan_role_conductor')])]"/>
+    </record>
+</odoo>

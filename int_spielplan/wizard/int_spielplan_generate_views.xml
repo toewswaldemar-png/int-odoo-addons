@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="int_spielplan_generate_view_form" model="ir.ui.view">
+        <field name="name">int.spielplan.generate.form</field>
+        <field name="model">int.spielplan.generate</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="month"/>
+                        <field name="year" options="{'format': False}"/>
+                    </group>
+                    <group>
+                        <field name="role_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="date_from" invisible="1"/>
+                        <field name="date_to" invisible="1"/>
+                    </group>
+                </group>
+                <separator string="Calendar events that also need players"/>
+                <field name="entry_ids" domain="[('category', '=', 'event'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]">
+                    <list>
+                        <field name="date"/>
+                        <field name="name"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_generate" type="object" string="Create Month" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="int_spielplan_generate_action" model="ir.actions.act_window">
+        <field name="name">Create Month</field>
+        <field name="res_model">int.spielplan.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
