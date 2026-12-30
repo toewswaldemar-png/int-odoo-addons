@@ -297,6 +297,7 @@ msgid "Do Not Show"
 msgstr ""
 
 #. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_person_view_list
 #: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
 msgid "Download PDF"
 msgstr ""
@@ -862,4 +863,28 @@ msgstr ""
 msgid ""
 "Which birthdays are printed with the age the person reaches in the year of "
 "the edition."
+msgstr ""
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/models/int_kalender_person.py:0
+msgid "There are no members to print."
+msgstr ""
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/tools/int_kalender_directory.py:0
+msgid "Another PDF is being built. Please try again in a minute."
+msgstr ""
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/tools/int_kalender_directory.py:0
+msgid "The browser took too long to build the PDF."
+msgstr ""
+
+#. module: int_kalender
+#. odoo-python
+#: code:addons/int_kalender/tools/int_kalender_directory.py:0
+msgid "The browser could not build the PDF."
 msgstr ""

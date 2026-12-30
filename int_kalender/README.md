@@ -8,6 +8,7 @@ Der Grundstock stammt aus dem Modul `gemeindekalender_astro`; Modelle, Rechte un
 
 1. **Gemeindekalender → Ausgaben → Neu**: Kalenderjahr, Titel, Gemeindename und Titelgrafik erfassen. Beim Speichern entstehen die zwölf Monate.
 - **Geburtstage**: Geburtsdatum unter **Mitglieder** pflegen (Familien unter Konfiguration). Die Ausgaben ab dem laufenden Jahr folgen automatisch, von Hand angelegte Einträge bleiben. **Alter bei Geburtstagen** an der Ausgabe bestimmt, wessen Alter gedruckt wird.
+- **Mitgliederverzeichnis**: In der Liste **Mitglieder** erzeugt **Download PDF** ein A4-Blatt mit allen nicht archivierten Mitgliedern, nach Nachnamen gruppiert, mit Adresse, Telefon und Geburtsdatum. Die Schrift passt sich an, damit es auf eine Seite geht. Es braucht nur Chrome oder Chromium, kein Node.js.
 
 2. **Monatsseiten** (eigenes Menü mit der Ausgabe in der Seitenleiste, auch aus der Ausgabe erreichbar): Thema, Leitsatz, Bibelvers, Dank- und Gebetspunkte, Monatsfoto und (wahlweise) Hintergrund. Eine Leerzeile trennt zwei Aufzählungspunkte.
 3. Termine, Feiertage und Geburtstage im Monat oder über das Menü **Einträge**, mit Ausgabe und Bereich in der Seitenleiste. Der Kalendertag muss im Monat der Ausgabe liegen.

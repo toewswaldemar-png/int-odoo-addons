@@ -20,6 +20,7 @@ _logger = logging.getLogger(__name__)
 
 RENDERER = Path(__file__).resolve().parent.parent / "pdf_renderer"
 RENDER_TIMEOUT = 240
+BROWSERS = ("chromium", "chromium-browser", "google-chrome", "chrome")
 LAYOUTS = (
     "classic", "panorama", "week_grid", "week_cards", "magazine", "event_index", "portrait",
     "day_blocks", "day_rows",
@@ -48,7 +49,7 @@ def check_configuration():
     :raise PdfRenderError: if one of them is missing
     """
     node = _executable("INT_KALENDER_NODE", ("node",))
-    browser = _executable("INT_KALENDER_CHROMIUM", ("chromium", "chromium-browser", "google-chrome", "chrome"))
+    browser = _executable("INT_KALENDER_CHROMIUM", BROWSERS)
     dependency_dir = RENDERER / "node_modules"
     if not all((dependency_dir / script).is_file() for script in ("astro/bin/astro.mjs", "@vivliostyle/cli/dist/cli.js")):
         raise PdfRenderError(_lt("Astro and Vivliostyle are missing. Run npm ci once in the folder pdf_renderer of the module."))

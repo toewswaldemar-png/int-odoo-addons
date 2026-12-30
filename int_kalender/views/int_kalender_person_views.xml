@@ -5,6 +5,9 @@
         <field name="model">int.kalender.person</field>
         <field name="arch" type="xml">
             <list>
+                <header>
+                    <button name="action_download_directory" type="object" string="Download PDF" display="always"/>
+                </header>
                 <field name="last_name"/>
                 <field name="first_name"/>
                 <field name="birthdate"/>

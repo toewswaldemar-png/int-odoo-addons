@@ -1,4 +1,13 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from ..tools.int_kalender_directory import check_browser, directory_html
+from ..tools.int_kalender_pdf import PdfRenderError
+
+
+def _sort_key(text):
+    """Sort umlauts next to their base letter, as a phone book does."""
+    return (text or "").casefold().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
 
 
 class IntKalenderPerson(models.Model):
@@ -61,6 +70,49 @@ class IntKalenderPerson(models.Model):
             person.street = household.street if household else person.street
             person.city = household.city if household else person.city
             person.landline = household.phone if household else person.landline
+
+    def action_download_directory(self):
+        """Check the browser, then let the web client download the member directory."""
+        self.check_access("read")
+        try:
+            check_browser()
+        except PdfRenderError as error:
+            raise UserError(str(error)) from error
+        return {
+            "type": "ir.actions.client",
+            "tag": "int_kalender.pdf_download",
+            "params": {"url": "/int_kalender/members/pdf"},
+        }
+
+    @api.model
+    def _directory_html(self):
+        """Return the page of the member directory with all members that are not archived.
+
+        The members of a family stand together with its address, a single person counts as a family of their own.
+        """
+        persons = self.search([("active", "=", True)])
+        if not persons:
+            raise UserError(self.env._("There are no members to print."))
+        households = [(family.name, family, members) for family, members in persons.grouped("household_id").items() if family]
+        households += [(person.last_name, person, person) for person in persons if not person.household_id]
+        households.sort(key=lambda item: (_sort_key(item[0]), sorted(_sort_key(name) for name in item[2].mapped("first_name"))))
+        surnames = {}
+        for surname, address, members in households:
+            members = members.sorted(lambda p: (p.birthdate or fields.Date.to_date("9999-12-31"), p.first_name))
+            surnames.setdefault(surname, []).append({
+                "street": address.street,
+                "city": address.city,
+                # a family has one phone number, a single person their landline
+                "phone": address.phone if address._name == "int.kalender.household" else address.landline,
+                "persons": [{
+                    "name": person.first_name if person.last_name == surname else person.name,
+                    "birthdate": person.birthdate,
+                    "mobile": person.phone,
+                } for person in members],
+            })
+        edition = self.env["int.kalender.year"].search([], order="year desc", limit=1)
+        stamp = fields.Date.context_today(self).strftime("%d.%m.%Y")
+        return directory_html(edition.organization or self.env.company.name, stamp, len(persons), list(surnames.items()))
 
     def _calendar_name(self):
         self.ensure_one()
