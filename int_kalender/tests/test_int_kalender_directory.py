@@ -42,7 +42,7 @@ class TestMemberDirectory(TransactionCase):
             self.assertIn(number, html)
         self.assertNotIn('Archiviert', html)
 
-    def test_families_by_their_oldest_member(self):
+    def test_families_by_the_age_of_their_oldest_member(self):
         families = self.env['int.kalender.household'].create([{'name': 'Reihe'}, {'name': 'Reihe'}])
         self.Person.create([
             {'first_name': 'Anna', 'household_id': families[0].id, 'birthdate': '2012-01-01'},
@@ -50,8 +50,8 @@ class TestMemberDirectory(TransactionCase):
             {'first_name': 'Maria', 'household_id': families[1].id, 'birthdate': '1990-01-01'},
         ])
         html = self.Person._directory_html()
-        self.assertLess(html.index('Maria</td>'), html.index('Zeno</td>'))
         self.assertLess(html.index('Zeno</td>'), html.index('Anna</td>'))
+        self.assertLess(html.index('Anna</td>'), html.index('Maria</td>'))
 
     def test_room_around_the_slash(self):
         self.Person.create({'first_name': 'Nummer', 'last_name': 'Probe', 'landline': '000/444', 'phone': '000 \\ 555'})

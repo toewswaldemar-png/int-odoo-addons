@@ -1,3 +1,5 @@
+from datetime import date
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -95,12 +97,12 @@ class IntKalenderPerson(models.Model):
             raise UserError(self.env._("There are no members to print."))
         households = [(family.name, family, members) for family, members in persons.grouped("household_id").items() if family]
         households += [(person.last_name, person, person) for person in persons if not person.household_id]
-        # the oldest member heads a family, families of one surname follow each other by the name at their head
-        households = [
-            (surname, address, members.sorted(lambda p: (p.birthdate or fields.Date.to_date("9999-12-31"), p.first_name)))
-            for surname, address, members in households
-        ]
-        households.sort(key=lambda item: (_sort_key(item[0]), [_sort_key(name) for name in item[2].mapped("first_name")]))
+        # the oldest member heads a family, families of one surname follow each other by the age of that member
+        def age_key(person):
+            return person.birthdate or date.max, _sort_key(person.first_name)
+
+        households = [(surname, address, members.sorted(age_key)) for surname, address, members in households]
+        households.sort(key=lambda item: (_sort_key(item[0]), age_key(item[2][0])))
         surnames = {}
         for surname, address, members in households:
             surnames.setdefault(surname, []).append({
