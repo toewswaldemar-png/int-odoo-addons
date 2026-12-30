@@ -5,6 +5,7 @@ columns and takes the largest type size at which everything fits on the sheet.
 """
 
 import os
+import re
 import subprocess
 import tempfile
 from html import escape
@@ -161,16 +162,21 @@ def directory_html(organization, stamp, total, surnames):
     )
 
 
+def _spaced(number):
+    """Give the slash behind the area code some room, without a line break there."""
+    return re.sub(r"\s*[/\\]\s*", "\u00a0/\u00a0", number or "")
+
+
 def _household(household):
     place = ", ".join(part for part in (household["street"], household["city"]) if part)
-    lines = [(PIN, place), (PHONE, household["phone"])]
+    lines = [(PIN, place), (PHONE, _spaced(household["phone"]))]
     head = "".join(f"<p>{icon}{escape(text)}</p>" for icon, text in lines if text)
     rows = ""
     for person in household["persons"]:
         born = CAKE + person["birthdate"].strftime("%d.%m.%y") if person["birthdate"] else ""
         rows += f'<tr><td>{escape(person["name"])}</td><td class="born">{born}</td></tr>'
         if person["mobile"]:
-            rows += f'<tr><td class="mobile" colspan="2">{PHONE}{escape(person["mobile"])}</td></tr>'
+            rows += f'<tr><td class="mobile" colspan="2">{PHONE}{escape(_spaced(person["mobile"]))}</td></tr>'
     return f'<div class="house"><div class="head">{head}</div><table>{rows}</table></div>'
 
 

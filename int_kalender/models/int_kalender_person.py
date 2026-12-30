@@ -95,10 +95,14 @@ class IntKalenderPerson(models.Model):
             raise UserError(self.env._("There are no members to print."))
         households = [(family.name, family, members) for family, members in persons.grouped("household_id").items() if family]
         households += [(person.last_name, person, person) for person in persons if not person.household_id]
-        households.sort(key=lambda item: (_sort_key(item[0]), sorted(_sort_key(name) for name in item[2].mapped("first_name"))))
+        # the oldest member heads a family, families of one surname follow each other by the name at their head
+        households = [
+            (surname, address, members.sorted(lambda p: (p.birthdate or fields.Date.to_date("9999-12-31"), p.first_name)))
+            for surname, address, members in households
+        ]
+        households.sort(key=lambda item: (_sort_key(item[0]), [_sort_key(name) for name in item[2].mapped("first_name")]))
         surnames = {}
         for surname, address, members in households:
-            members = members.sorted(lambda p: (p.birthdate or fields.Date.to_date("9999-12-31"), p.first_name))
             surnames.setdefault(surname, []).append({
                 "street": address.street,
                 "city": address.city,

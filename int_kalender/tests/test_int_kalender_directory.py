@@ -42,6 +42,23 @@ class TestMemberDirectory(TransactionCase):
             self.assertIn(number, html)
         self.assertNotIn('Archiviert', html)
 
+    def test_families_by_their_oldest_member(self):
+        families = self.env['int.kalender.household'].create([{'name': 'Reihe'}, {'name': 'Reihe'}])
+        self.Person.create([
+            {'first_name': 'Anna', 'household_id': families[0].id, 'birthdate': '2012-01-01'},
+            {'first_name': 'Zeno', 'household_id': families[0].id, 'birthdate': '1970-01-01'},
+            {'first_name': 'Maria', 'household_id': families[1].id, 'birthdate': '1990-01-01'},
+        ])
+        html = self.Person._directory_html()
+        self.assertLess(html.index('Maria</td>'), html.index('Zeno</td>'))
+        self.assertLess(html.index('Zeno</td>'), html.index('Anna</td>'))
+
+    def test_room_around_the_slash(self):
+        self.Person.create({'first_name': 'Nummer', 'last_name': 'Probe', 'landline': '000/444', 'phone': '000 \\ 555'})
+        html = self.Person._directory_html()
+        self.assertIn('000\u00a0/\u00a0444', html)
+        self.assertIn('000\u00a0/\u00a0555', html)
+
     def test_editors_only(self):
         with patch.object(person_models, 'check_browser'):
             action = self.Person.browse().action_download_directory()
