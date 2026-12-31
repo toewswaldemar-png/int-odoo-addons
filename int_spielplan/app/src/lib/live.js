@@ -18,7 +18,8 @@ export function useLiveUpdates(token, version, refresh) {
       socket = new WebSocket(`${scheme}://${window.location.host}/websocket?version=${encodeURIComponent(version)}`);
       socket.onopen = () => {
         wait = 1000;
-        socket.send(JSON.stringify({ event_name: "subscribe", data: { channels: [`int_spielplan:${token}`], last } }));
+        // Odoo 20 requires check_outdated; the app reloads its data on every reconnect itself, so the server need not check
+        socket.send(JSON.stringify({ event_name: "subscribe", data: { channels: [`int_spielplan:${token}`], last, check_outdated: false } }));
         // what changed while there was no connection
         if (connected) refresh();
         connected = true;

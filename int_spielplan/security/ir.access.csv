@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_int_spielplan_role_editor,int.spielplan.role.editor,int.spielplan.role,int_spielplan_group_editor,crud,
+access_int_spielplan_player_editor,int.spielplan.player.editor,int.spielplan.player,int_spielplan_group_editor,crud,
+access_int_spielplan_template_editor,int.spielplan.template.editor,int.spielplan.template,int_spielplan_group_editor,crud,
+access_int_spielplan_service_editor,int.spielplan.service.editor,int.spielplan.service,int_spielplan_group_editor,crud,
+access_int_spielplan_assignment_editor,int.spielplan.assignment.editor,int.spielplan.assignment,int_spielplan_group_editor,crud,
+access_int_spielplan_generate_editor,int.spielplan.generate.editor,int.spielplan.generate,int_spielplan_group_editor,crud,
+access_int_spielplan_device_editor,int.spielplan.device.editor,int.spielplan.device,int_spielplan_group_editor,r,

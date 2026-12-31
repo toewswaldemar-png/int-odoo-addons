@@ -198,7 +198,7 @@ class IntSpielplanPlayer(models.Model):
         self.ensure_one()
         config = self.env["ir.config_parameter"].sudo()
         public_key = self.env["mail.push.device"].sudo().get_web_push_vapid_public_key()
-        private_key = config.get_param("mail.web_push_vapid_private_key")
+        private_key = config.get_str("mail.web_push_vapid_private_key")
         base_url = self.get_base_url()
         # push services want to know whom to contact; Apple accepts an https or mailto address only
         contact = base_url if base_url.startswith("https://") else f"mailto:{self.env.company.email or 'admin@example.com'}"

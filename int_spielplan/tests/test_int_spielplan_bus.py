@@ -47,7 +47,7 @@ class TestIntSpielplanBus(TransactionCase):
 
     def test_push_keys_exist_from_the_start(self):
         config = self.env["ir.config_parameter"].sudo()
-        self.assertTrue(config.get_param("mail.web_push_vapid_public_key"))
+        self.assertTrue(config.get_str("mail.web_push_vapid_public_key"))
 
     def test_bookkeeping_is_not_told(self):
         self.anna.write({"changed_on": "2027-01-01 10:00:00"})
@@ -59,14 +59,19 @@ class TestIntSpielplanBus(TransactionCase):
         anonymous.start()
         self.addCleanup(anonymous.stop)
         build = self.env["ir.websocket"]._build_bus_channel_list
+
+        def players(channels):
+            # channels mix records, tuples and texts; Odoo 20 warns when a record is compared with another type
+            return [c for c in channels if getattr(c, "_name", "") == "int.spielplan.player"]
+
         channels = build([f"int_spielplan:{self.anna.access_token}"])
-        self.assertIn(self.anna, channels)
+        self.assertIn(self.anna, players(channels))
         for wrong in ("int_spielplan:wrong", "int_spielplan:", "int_spielplan:False"):
             channels = build([wrong])
-            self.assertNotIn(wrong, channels)
-            self.assertFalse([c for c in channels if getattr(c, "_name", "") == "int.spielplan.player"], wrong)
+            self.assertNotIn(wrong, [c for c in channels if isinstance(c, str)])
+            self.assertFalse(players(channels), wrong)
         self.anna.active = False
-        self.assertNotIn(self.anna, build([f"int_spielplan:{self.anna.access_token}"]))
+        self.assertNotIn(self.anna, players(build([f"int_spielplan:{self.anna.access_token}"])))
 
     def test_editors_hear_of_changes(self):
         self.service.name = "Gebet"
@@ -81,4 +86,5 @@ class TestIntSpielplanBus(TransactionCase):
         for user, expected in ((editor, True), (other, False)):
             with patch("odoo.addons.bus.models.ir_websocket.wsrequest", MagicMock(session=MagicMock(uid=user.id))):
                 channels = self.env["ir.websocket"].with_user(user)._build_bus_channel_list(["int_spielplan:editor"])
-            self.assertEqual((group, "int_spielplan") in channels, expected, user.login)
+            has_channel = any(c == (group, "int_spielplan") for c in channels if isinstance(c, tuple))
+            self.assertEqual(has_channel, expected, user.login)

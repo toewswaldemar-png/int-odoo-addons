@@ -1,14 +1,14 @@
 {
     "name": "Music Schedule",
     "summary": "Plan who plays the piano and who leads the singing.",
-    "version": "19.0.1.21.0",
+    "version": "20.0.1.21.0",
     "category": "Productivity",
     "author": "Waldemar Toews",
     "license": "LGPL-3",
     "depends": ["mail"],
     "data": [
         "security/int_spielplan_groups.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/int_spielplan_role_data.xml",
         "data/int_spielplan_template_data.xml",
         "data/ir_cron_data.xml",
