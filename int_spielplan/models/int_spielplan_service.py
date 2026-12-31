@@ -100,7 +100,12 @@ class IntSpielplanService(models.Model):
     @api.depends("template_id")
     def _compute_role_ids(self):
         for service in self:
-            service.role_ids = service.template_id.role_ids or service.role_ids
+            # a date entered by hand needs both duties, so that a missing player shows as open
+            service.role_ids = service.template_id.role_ids or service.role_ids or self._default_roles()
+
+    @api.model
+    def _default_roles(self):
+        return self.env.ref("int_spielplan.int_spielplan_role_piano") + self.env.ref("int_spielplan.int_spielplan_role_conductor")
 
     @api.depends("assignment_ids.role_id", "assignment_ids.player_id.name", "assignment_ids.declined")
     def _compute_lineup(self):

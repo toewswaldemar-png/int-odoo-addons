@@ -7,7 +7,7 @@ Spielplan für Klavier und Vorsänger, gekoppelt an [`int_kalender`](../int_kale
 1. **Spielplan → Spieler:** Spieler mit Namen anlegen. Früher mit einem Mitglied verknüpfte Spieler übernehmen weiter dessen Namen. Die Häkchen **Klavier** und **Vorsänger** bestimmen, in welchem Feld jemand zur Auswahl steht.
 2. **Spielplan → Konfiguration:** Wochenvorlage (Wochentag, Uhrzeit, benötigte Rollen) und Rollen prüfen.
 3. **Spielplan → Termine → Monat anlegen:** Termine des Monats aus der Wochenvorlage anlegen. Vorhandene Termine bleiben unverändert. Sondertermine legst du in der Liste über **Neu** an.
-4. **Spielplan → Termine:** **Spieler** (Klavier) und **Vorsänger** in der Liste oder im Formular wählen, eine Person je Rolle. Fehlende Rollen stehen als „Offen“ da. **Beginn** ist Datum und Uhrzeit in einem; bei früher aus dem Kalender übernommenen Terminen kommt das Datum weiter von dort. Die Uhrzeit gilt in der Zeitzone des Administrators.
+4. **Spielplan → Termine:** **Spieler** (Klavier) und **Vorsänger** in der Liste oder im Formular wählen, eine Person je Rolle. Fehlende Rollen stehen als „Offen“ da; von Hand angelegte Termine brauchen beide. **Beginn** ist Datum und Uhrzeit in einem; bei früher aus dem Kalender übernommenen Terminen kommt das Datum weiter von dort. Die Uhrzeit gilt in der Zeitzone des Administrators.
 
 Verwalten darf die Gruppe **Spielplan / Editor**. Sie liest dabei die Mitglieder samt Kontaktdaten und die Kalendereinträge.
 

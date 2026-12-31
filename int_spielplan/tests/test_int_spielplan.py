@@ -129,6 +129,10 @@ class TestIntSpielplan(TransactionCase):
         self.assertTrue(action["url"].startswith("https://wa.me/?text="))
         self.assertIn(quote(anna.access_url), action["url"])
 
+    def test_date_entered_by_hand_needs_both_duties(self):
+        service = self.Service.create({"date": "2027-01-02", "name": "Gebetswoche"})
+        self.assertEqual(service.open_role_ids, self.piano + self.conductor)
+
     def test_members_are_read_only_and_others_have_no_access(self):
         with self.assertRaises(AccessError):
             self.person.with_user(self.editor).write({"first_name": "Nein"})

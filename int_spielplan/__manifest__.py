@@ -1,7 +1,7 @@
 {
     "name": "Music Schedule",
     "summary": "Plan who plays the piano and who leads the singing, coupled to the parish calendar.",
-    "version": "19.0.1.18.0",
+    "version": "19.0.1.20.0",
     "category": "Productivity",
     "author": "Waldemar Toews",
     "license": "LGPL-3",
