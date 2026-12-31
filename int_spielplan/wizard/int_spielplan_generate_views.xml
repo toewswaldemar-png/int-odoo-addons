@@ -10,19 +10,7 @@
                         <field name="month"/>
                         <field name="year" options="{'enable_formatting': False}"/>
                     </group>
-                    <group>
-                        <field name="role_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                        <field name="date_from" invisible="1"/>
-                        <field name="date_to" invisible="1"/>
-                    </group>
                 </group>
-                <separator string="Calendar events that also need players"/>
-                <field name="entry_ids" domain="[('category', '=', 'event'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]">
-                    <list>
-                        <field name="date"/>
-                        <field name="name"/>
-                    </list>
-                </field>
                 <footer>
                     <button name="action_generate" type="object" string="Create Month" class="btn-primary" data-hotkey="q"/>
                     <button string="Discard" special="cancel" data-hotkey="x"/>

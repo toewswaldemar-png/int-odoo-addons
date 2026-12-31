@@ -4,12 +4,15 @@
         <field name="name">int.spielplan.service.view.list</field>
         <field name="model">int.spielplan.service</field>
         <field name="arch" type="xml">
-            <list>
+            <list editable="bottom">
+                <header>
+                    <button name="%(int_spielplan_generate_action)d" type="action" string="Create Month" display="always"/>
+                </header>
                 <field name="weekday"/>
-                <field name="date"/>
-                <field name="period"/>
+                <field name="start" required="1"/>
                 <field name="name"/>
-                <field name="lineup"/>
+                <field name="piano_player_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="conductor_player_id" options="{'no_create': True, 'no_open': True}"/>
                 <field name="open_role_ids" widget="many2many_tags" decoration-danger="1"/>
             </list>
         </field>
@@ -23,24 +26,12 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="date" readonly="entry_id" force_save="1"/>
-                            <field name="period"/>
+                            <field name="start" required="1"/>
                             <field name="name"/>
-                        </group>
-                        <group>
-                            <field name="entry_id" options="{'no_create': True}"/>
-                            <field name="template_id" options="{'no_create': True}"/>
-                            <field name="role_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                            <field name="open_role_ids" widget="many2many_tags" decoration-danger="1" invisible="not open_role_ids"/>
+                            <field name="piano_player_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="conductor_player_id" options="{'no_create': True, 'no_open': True}"/>
                         </group>
                     </group>
-                    <field name="assignment_ids">
-                        <list editable="bottom">
-                            <field name="role_id" options="{'no_create': True}"/>
-                            <field name="player_id" options="{'no_create_edit': True}"/>
-                            <field name="declined"/>
-                        </list>
-                    </field>
                 </sheet>
             </form>
         </field>
@@ -52,7 +43,7 @@
         <field name="arch" type="xml">
             <calendar date_start="date" mode="month" scales="day,month" quick_create="0">
                 <field name="name"/>
-                <field name="period"/>
+                <field name="time" widget="float_time"/>
                 <field name="lineup"/>
             </calendar>
         </field>

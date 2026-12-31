@@ -1,19 +1,19 @@
 # int_spielplan
 
-Spielplan für Klavier und Dirigent, gekoppelt an [`int_kalender`](../int_kalender/): Spieler sind Mitglieder oder Gäste, Kalendertermine lassen sich übernehmen. Die Mitglieder und Termine werden hier nur gelesen.
+Spielplan für Klavier und Vorsänger, gekoppelt an [`int_kalender`](../int_kalender/): Mitglieder und Termine werden hier nur gelesen.
 
 ## Benutzung
 
-1. **Spielplan → Spieler:** Mitglieder wählen oder Gäste mit Namen anlegen.
-2. **Spielplan → Konfiguration:** Wochenvorlage (Wochentag, sonntags Vormittag und Nachmittag, benötigte Rollen) und Rollen prüfen.
-3. **Spielplan → Monat erzeugen:** Termine des Monats aus der Vorlage anlegen und Kalendertermine auswählen, die auch Spieler brauchen. Vorhandene Termine bleiben unverändert.
-4. **Spielplan → Termine:** je Termin Rolle und Spieler eintragen. Fehlende Rollen stehen als „Offen“ da.
+1. **Spielplan → Spieler:** Spieler mit Namen anlegen. Früher mit einem Mitglied verknüpfte Spieler übernehmen weiter dessen Namen. Die Häkchen **Klavier** und **Vorsänger** bestimmen, in welchem Feld jemand zur Auswahl steht.
+2. **Spielplan → Konfiguration:** Wochenvorlage (Wochentag, Uhrzeit, benötigte Rollen) und Rollen prüfen.
+3. **Spielplan → Termine → Monat anlegen:** Termine des Monats aus der Wochenvorlage anlegen. Vorhandene Termine bleiben unverändert. Sondertermine legst du in der Liste über **Neu** an.
+4. **Spielplan → Termine:** **Spieler** (Klavier) und **Vorsänger** in der Liste oder im Formular wählen, eine Person je Rolle. Fehlende Rollen stehen als „Offen“ da. **Beginn** ist Datum und Uhrzeit in einem; bei früher aus dem Kalender übernommenen Terminen kommt das Datum weiter von dort. Die Uhrzeit gilt in der Zeitzone des Administrators.
 
 Verwalten darf die Gruppe **Spielplan / Editor**. Sie liest dabei die Mitglieder samt Kontaktdaten und die Kalendereinträge.
 
 ## App für die Spieler
 
-In **Spielplan → Spieler** hat jeder Spieler einen **persönlichen Link** (`/spielplan/<schlüssel>`). Wer ihn öffnet, sieht ohne Anmeldung, wer wann dran ist: eine Liste aller kommenden Termine je Monat, mit dem Filter „Meine“. Beim Scrollen bleiben die Spaltennamen und der nächste eigene Einsatz oben stehen. Beim eigenen Einsatz führt **Absagen** nach einer Rückfrage zum Absagen; die Gruppe **Spielplan / Editor** wird benachrichtigt, je nach Einstellung im Odoo-Posteingang oder per E-Mail. Zurücknehmen geht, solange niemand anderes eingeteilt ist. Die App zeigt ab dem laufenden Monat alle angelegten Termine, mit Namen und Rollen, ohne Kontaktdaten und Geburtstage. Sie lässt sich auf den Startbildschirm legen und braucht Internet. Eine offene App aktualisiert sich bei Änderungen sofort über den Odoo-Bus (WebSocket); ein vorgeschalteter Proxy muss WebSockets durchlassen.
+Jeder Spieler hat einen **persönlichen Link** (`/spielplan/<schlüssel>`). In **Spielplan → Spieler** öffnet **WhatsApp** eine Nachricht mit dem Link, **Link kopieren** legt ihn in die Zwischenablage (nur über `https`). Wer ihn öffnet, sieht ohne Anmeldung, wer wann dran ist: eine Liste aller kommenden Termine je Monat, mit dem Filter „Meine“. Beim Scrollen bleiben die Spaltennamen und der nächste eigene Einsatz oben stehen. Beim eigenen Einsatz führt **Absagen** nach einer Rückfrage zum Absagen; die Gruppe **Spielplan / Editor** wird benachrichtigt, je nach Einstellung im Odoo-Posteingang oder per E-Mail. Zurücknehmen geht, solange niemand anderes eingeteilt ist. Die App zeigt ab dem laufenden Monat alle angelegten Termine, mit Namen und Rollen, ohne Kontaktdaten und Geburtstage. Sie lässt sich auf den Startbildschirm legen und braucht Internet. Eine offene App aktualisiert sich bei Änderungen sofort über den Odoo-Bus (WebSocket); ein vorgeschalteter Proxy muss WebSockets durchlassen.
 
 Wer den Link weitergibt, gibt den Zugriff mit: **Neuer Link** sperrt den alten, ebenso das Archivieren des Spielers. Der Link beginnt mit der Adresse aus dem Systemparameter `web.base.url`.
 

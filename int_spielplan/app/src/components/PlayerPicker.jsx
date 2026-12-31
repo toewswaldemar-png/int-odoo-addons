@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import BottomSheet from "@/components/BottomSheet";
-import { color, longLabel, rpc } from "@/lib/schedule";
+import { longLabel, rpc } from "@/lib/schedule";
 import { title } from "@/lib/services";
 
 /* One tap on a name saves and closes. */
@@ -34,10 +34,9 @@ export default function PlayerPicker({ cell, data, onClose, onSaved }) {
     <BottomSheet open onClose={onClose} title={longLabel(service.date)} sub={`${title(service)} · ${role.name}`}>
       {assigned.length > 1 ? <p className="text-muted-foreground">Hier sind mehrere eingeteilt. Bitte in Odoo ändern.</p> : (
         <div className="max-h-[55vh] space-y-1 overflow-y-auto">
-          {data.players.filter((p) => data.choices.includes(p.id)).map((p) => (
+          {data.players.filter((p) => data.choices.includes(p.id) && (assigned.includes(p.id) || (data.can[role.id]?.includes(p.id) ?? true))).map((p) => (
             <button key={p.id} disabled={busy} onClick={() => choose(p.id)} aria-pressed={assigned.includes(p.id)}
               className={`${option} ${assigned.includes(p.id) ? "bg-accent font-semibold" : ""}`}>
-              <span className="size-2.5 rounded-full" style={{ background: color(p) }} />
               <span className="grow">{p.name}</span>
               {declined.includes(p.id) && <span className="text-sm text-muted-foreground">kann nicht</span>}
               {assigned.includes(p.id) && <Check className="size-5 text-primary" />}

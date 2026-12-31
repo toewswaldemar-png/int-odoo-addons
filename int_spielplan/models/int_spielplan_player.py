@@ -2,6 +2,7 @@ import json
 import logging
 import secrets
 from datetime import timedelta
+from urllib.parse import quote
 
 from markupsafe import Markup
 from requests import Session
@@ -37,6 +38,9 @@ class IntSpielplanPlayer(models.Model):
     name = fields.Char(required=True, compute="_compute_name", store=True, readonly=False, precompute=True)
     color = fields.Integer()
     active = fields.Boolean(default=True)
+    # who is offered for which duty; a new player, and on the update every existing one, gets both
+    is_pianist = fields.Boolean("Piano", default=True)
+    is_song_leader = fields.Boolean("Song Leader", default=True)
     # computed, not a default: a default would give all existing players the same key on an update
     access_token = fields.Char(compute="_compute_access_token", store=True, precompute=True, copy=False)
     access_url = fields.Char("Personal Link", compute="_compute_access_url")
@@ -93,6 +97,13 @@ class IntSpielplanPlayer(models.Model):
         # whoever holds the old link must not get messages any more
         self.sudo().device_ids.unlink()
 
+    def action_send_link(self):
+        """Open WhatsApp with the personal link in a message; the editor picks the chat and sends it."""
+        self.ensure_one()
+        self.check_access("write")
+        text = f"Hallo {self.name}, hier ist dein persönlicher Link zum Spielplan: {self.access_url}\nBitte nicht weitergeben."
+        return {"type": "ir.actions.act_url", "url": f"https://wa.me/?text={quote(text)}", "target": "new"}
+
     def action_test_message(self):
         self.ensure_one()
         self.check_access("write")
@@ -137,8 +148,7 @@ class IntSpielplanPlayer(models.Model):
     def _duty_text(self, assignment):
         service = assignment.service_id
         day = format_date(self.env, service.date, date_format="EEE dd.MM.", lang_code=APP_LANG)
-        period = {"am": "Vormittag", "pm": "Nachmittag"}.get(service.period)
-        return f"{' '.join(filter(None, [day, service.name, period]))} · {assignment.role_id.name}"
+        return f"{day} {service._time_label()} Uhr {service.name} · {assignment.role_id.name}"
 
     def _duties(self):
         """Return the coming duties of the player as they can be stored and compared."""
@@ -149,7 +159,7 @@ class IntSpielplanPlayer(models.Model):
         ])
         return {
             f"{a.service_id.id}:{a.role_id.id}": {"date": a.service_id.date.isoformat(), "text": self._duty_text(a)}
-            for a in assignments.sorted(lambda a: (a.service_id.date, a.service_id.period or "", a.role_id.sequence))
+            for a in assignments.sorted(lambda a: (a.service_id.date, a.service_id.time, a.role_id.sequence))
         }
 
     def _set_declined(self, service_id, role_id, declined):
@@ -234,7 +244,7 @@ class IntSpielplanPlayer(models.Model):
             ("player_id", "=", self.id), ("declined", "=", False), ("service_id.date", "=", tomorrow),
         ]).filtered(lambda a: a.reminded_for != tomorrow)
         if due:
-            texts = [self._duty_text(a) for a in due.sorted(lambda a: (a.service_id.period or "", a.role_id.sequence))]
+            texts = [self._duty_text(a) for a in due.sorted(lambda a: (a.service_id.time, a.role_id.sequence))]
             if self._push("\n".join(f"Morgen: {text}" for text in texts)):
                 due.sudo().write({"reminded_for": tomorrow})
 

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260817\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:08+0000\n"
-"PO-Revision-Date: 2026-12-31 00:08+0000\n"
+"POT-Creation-Date: 2026-12-31 10:08+0000\n"
+"PO-Revision-Date: 2026-12-31 10:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -34,12 +34,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__active
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__active
 msgid "Active"
-msgstr ""
-
-#. module: int_spielplan
-#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_service__period__pm
-#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__period__pm
-msgid "Afternoon"
 msgstr ""
 
 #. module: int_spielplan
@@ -111,8 +105,8 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.actions.act_window,name:int_spielplan.int_spielplan_generate_action
 #: model:ir.model,name:int_spielplan.model_int_spielplan_generate
-#: model:ir.ui.menu,name:int_spielplan.int_spielplan_generate_menu
 #: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_list
 msgid "Create Month"
 msgstr ""
 
@@ -266,6 +260,11 @@ msgid "Leave empty for a guest."
 msgstr ""
 
 #. module: int_spielplan
+#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_template__start_time
+msgid "Local time of the parish."
+msgstr ""
+
+#. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__3
 msgid "March"
 msgstr ""
@@ -289,12 +288,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__month
 #: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
 msgid "Month"
-msgstr ""
-
-#. module: int_spielplan
-#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_service__period__am
-#: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__period__am
-msgid "Morning"
 msgstr ""
 
 #. module: int_spielplan
@@ -342,11 +335,6 @@ msgid "Only editors of the music schedule may change it."
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_template__period
-msgid "Only needed if there are several services on one day."
-msgstr ""
-
-#. module: int_spielplan
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__open_role_ids
 msgid "Open"
 msgstr ""
@@ -370,6 +358,7 @@ msgstr ""
 #: model:ir.model,name:int_spielplan.model_int_spielplan_player
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__player_id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__player_id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__piano_player_id
 #: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_service_view_search
 msgid "Player"
 msgstr ""
@@ -383,6 +372,12 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_generate_valid_year
 msgid "Please enter a four-digit year."
+msgstr ""
+
+#. module: int_spielplan
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_service_valid_time
+#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_template_valid_start_time
+msgid "Please enter a time between 00:00 and 23:59."
 msgstr ""
 
 #. module: int_spielplan
@@ -450,6 +445,24 @@ msgid "Service"
 msgstr ""
 
 #. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__conductor_player_id
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__is_song_leader
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_search
+msgid "Song Leader"
+msgstr ""
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__start
+msgid "Start"
+msgstr ""
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__time
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__start_time
+msgid "Start Time"
+msgstr ""
+
+#. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__6
 msgid "Sunday"
 msgstr ""
@@ -457,6 +470,13 @@ msgstr ""
 #. module: int_spielplan
 #: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
 msgid "Test Message"
+msgstr ""
+
+#. module: int_spielplan
+#. odoo-python
+#: code:addons/int_spielplan/models/int_spielplan_service.py:0
+msgid ""
+"The date of this service comes from the calendar. Move the event there."
 msgstr ""
 
 #. module: int_spielplan
@@ -513,12 +533,6 @@ msgid "Thursday"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__period
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_template__period
-msgid "Time of Day"
-msgstr ""
-
-#. module: int_spielplan
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__told
 msgid "Told"
 msgstr ""
@@ -564,4 +578,20 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.model,name:int_spielplan.model_ir_websocket
 msgid "websocket message handling"
+msgstr ""
+
+#. module: int_spielplan
+#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__is_pianist
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_search
+msgid "Piano"
+msgstr ""
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
+msgid "Copy Link"
+msgstr ""
+
+#. module: int_spielplan
+#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_player_view_list
+msgid "WhatsApp"
 msgstr ""

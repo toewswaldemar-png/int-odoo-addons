@@ -1,11 +1,13 @@
-from datetime import date
+from datetime import UTC, date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Command
 from odoo.tools.misc import format_date
 
-from .int_spielplan_template import PERIODS
+# of a date that neither a weekly service nor the user gave a time
+DEFAULT_TIME = 10.0
 
 
 class IntSpielplanService(models.Model):
@@ -13,8 +15,7 @@ class IntSpielplanService(models.Model):
 
     _name = "int.spielplan.service"
     _description = "Scheduled Service"
-    # "am" sorts before "pm"
-    _order = "date, period, id"
+    _order = "date, time, id"
 
     entry_id = fields.Many2one(
         "int.kalender.entry", "Calendar Entry", index="btree_not_null", ondelete="set null", copy=False,
@@ -23,22 +24,67 @@ class IntSpielplanService(models.Model):
     template_id = fields.Many2one("int.spielplan.template", "Weekly Service", ondelete="set null")
     date = fields.Date(required=True, index=True, compute="_compute_date", store=True, readonly=False, precompute=True)
     weekday = fields.Char(compute="_compute_weekday")
-    period = fields.Selection(PERIODS, "Time of Day")
+    # date and time are the local ones of the parish; "start" shows both in one field
+    time = fields.Float("Start Time", compute="_compute_time", store=True, readonly=False, precompute=True)
+    start = fields.Datetime(compute="_compute_start", store=True, readonly=False, precompute=True)
     name = fields.Char("Service", required=True, compute="_compute_name", store=True, readonly=False, precompute=True)
     role_ids = fields.Many2many(
         "int.spielplan.role", string="Required Roles", compute="_compute_role_ids", store=True, readonly=False, precompute=True,
     )
     assignment_ids = fields.One2many("int.spielplan.assignment", "service_id", "Assignments")
     lineup = fields.Char("Assigned", compute="_compute_lineup")
+    piano_player_id = fields.Many2one(
+        "int.spielplan.player", "Player", compute="_compute_piano_player_id", inverse="_inverse_piano_player_id",
+        domain=[("is_pianist", "=", True)],
+    )
+    conductor_player_id = fields.Many2one(
+        "int.spielplan.player", "Song Leader", compute="_compute_conductor_player_id", inverse="_inverse_conductor_player_id",
+        domain=[("is_song_leader", "=", True)],
+    )
     open_role_ids = fields.Many2many("int.spielplan.role", string="Open", compute="_compute_open_role_ids")
     is_open = fields.Boolean("Has Open Roles", compute="_compute_is_open", store=True)
 
     _template_date_unique = models.Constraint("UNIQUE(template_id, date)", "This weekly service already exists on that day.")
+    _valid_time = models.Constraint("CHECK(time >= 0 AND time < 24)", "Please enter a time between 00:00 and 23:59.")
 
     @api.depends("entry_id.date")
     def _compute_date(self):
         for service in self:
             service.date = service.entry_id.date or service.date
+
+    @api.depends("template_id")
+    def _compute_time(self):
+        for service in self:
+            service.time = service.template_id.start_time if service.template_id else service.time or DEFAULT_TIME
+
+    @api.depends("date", "time")
+    def _compute_start(self):
+        tz = self._tz()
+        for service in self:
+            if service.date:
+                local = datetime.combine(service.date, time(), tz) + timedelta(minutes=round(service.time * 60))
+                service.start = local.astimezone(UTC).replace(tzinfo=None)
+            else:
+                service.start = False
+
+    @api.model
+    def _tz(self):
+        """Return the time zone of the parish, whoever is looking."""
+        return ZoneInfo(self.env.ref("base.user_admin").sudo().tz or "Europe/Berlin")
+
+    @api.model
+    def _split_start(self, start):
+        """Return the local date and time of a value of "start"."""
+        local = fields.Datetime.to_datetime(start).replace(tzinfo=UTC).astimezone(self._tz())
+        return local.date(), local.hour + local.minute / 60
+
+    def _time_label(self):
+        self.ensure_one()
+        return "%02d:%02d" % divmod(round(self.time * 60), 60)
+
+    def _check_date_from_calendar(self, entry, day):
+        if entry and entry.date != day:
+            raise UserError(self.env._("The date of this service comes from the calendar. Move the event there."))
 
     @api.depends("date")
     def _compute_weekday(self):
@@ -65,6 +111,31 @@ class IntSpielplanService(models.Model):
                 for role in players.role_id.sorted(lambda r: (r.sequence, r.id))
             )
 
+    @api.depends("assignment_ids.role_id", "assignment_ids.player_id", "assignment_ids.declined")
+    def _compute_piano_player_id(self):
+        role = self.env.ref("int_spielplan.int_spielplan_role_piano")
+        for service in self:
+            service.piano_player_id = service._player_of(role)
+
+    @api.depends("assignment_ids.role_id", "assignment_ids.player_id", "assignment_ids.declined")
+    def _compute_conductor_player_id(self):
+        role = self.env.ref("int_spielplan.int_spielplan_role_conductor")
+        for service in self:
+            service.conductor_player_id = service._player_of(role)
+
+    def _player_of(self, role):
+        return self.assignment_ids.filtered(lambda a: a.role_id == role and not a.declined)[:1].player_id
+
+    def _inverse_piano_player_id(self):
+        role = self.env.ref("int_spielplan.int_spielplan_role_piano")
+        for service in self:
+            service._set_player(role, service.piano_player_id)
+
+    def _inverse_conductor_player_id(self):
+        role = self.env.ref("int_spielplan.int_spielplan_role_conductor")
+        for service in self:
+            service._set_player(role, service.conductor_player_id)
+
     @api.depends("role_ids", "assignment_ids.role_id", "assignment_ids.declined")
     def _compute_open_role_ids(self):
         for service in self:
@@ -77,13 +148,31 @@ class IntSpielplanService(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(vals) for vals in vals_list]
+        for vals in vals_list:
+            start = vals.pop("start", False)
+            if not start:
+                continue
+            day, vals["time"] = self._split_start(start)
+            entry = self.env["int.kalender.entry"].browse(vals.get("entry_id"))
+            self._check_date_from_calendar(entry, day)
+            if not entry:
+                vals["date"] = day
         services = super().create(vals_list)
         self.env["int.spielplan.player"]._bus_changed()
         return services
 
     def write(self, vals):
+        if vals.get("start"):
+            vals = dict(vals)
+            day, vals["time"] = self._split_start(vals.pop("start"))
+            moved = self.filtered(lambda s: s.date != day)
+            for service in moved:
+                self._check_date_from_calendar(service.entry_id, day)
+            if moved:
+                vals["date"] = day
         result = super().write(vals)
-        if {"date", "period", "name"} & vals.keys():
+        if {"date", "time", "name"} & vals.keys():
             self.assignment_ids.player_id._mark_changed()
         self.env["int.spielplan.player"]._bus_changed()
         return result
@@ -107,11 +196,11 @@ class IntSpielplanService(models.Model):
         players |= services.assignment_ids.player_id
         return {
             "roles": [{"id": role.id, "name": role.name} for role in self.env["int.spielplan.role"].search([])],
-            "players": [{"id": player.id, "name": player.name, "color": player.color} for player in players],
+            "players": [{"id": player.id, "name": player.name} for player in players],
             "services": [{
                 "id": service.id,
                 "date": service.date.isoformat(),
-                "period": service.period or "",
+                "time": service._time_label(),
                 "name": service.name,
                 "roles": service.role_ids.ids,
                 "assignments": [

@@ -1,9 +1,7 @@
-import { PERIODS } from "@/lib/schedule";
-
 export const coming = (service, roleId) => service.assignments.filter((a) => a.role === roleId && !a.declined);
 export const missing = (service) => service.roles.filter((r) => !coming(service, r).length);
 export const isMine = (service, me) => service.assignments.some((a) => a.player === me && !a.declined);
-export const title = (service) => [service.name, PERIODS[service.period]].filter(Boolean).join(" · ");
+export const title = (service) => `${service.name} · ${service.time} Uhr`;
 
 const groupBy = (list, key) => [...new Set(list.map(key))].map((k) => [k, list.filter((item) => key(item) === k)]);
 export const byDay = (services) => groupBy(services, (s) => s.date);

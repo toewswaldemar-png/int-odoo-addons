@@ -2,7 +2,7 @@ import { Fragment, useState } from "react";
 import Empty from "@/components/Empty";
 import NextDutyBar, { useOutOfView } from "@/components/NextDutyBar";
 import { ReminderBanner } from "@/components/Reminders";
-import { PERIODS, distance, longLabel, monthLabel, weekday } from "@/lib/schedule";
+import { distance, longLabel, monthLabel, weekday } from "@/lib/schedule";
 import { byDay, byMonth, isMine, missing } from "@/lib/services";
 
 const columns = (roles) => ({ gridTemplateColumns: `6.5rem repeat(${roles.length}, minmax(0, 1fr))` });
@@ -46,7 +46,7 @@ function Row({ service, data, today, first, next, ref, onEdit, onOwn }) {
       <span role="rowheader" className="min-w-0 leading-tight">
         {first && <span className="block text-base font-semibold">{service.date === today ? "Heute" : `${weekday(service.date)} ${Number(service.date.slice(8))}.`}</span>}
         <span className="block truncate text-xs text-muted-foreground">{service.name}</span>
-        {service.period && <span className="block text-xs text-muted-foreground">{PERIODS[service.period]}</span>}
+        <span className="block text-xs text-muted-foreground">{service.time} Uhr</span>
         {next && <span className="block text-xs font-semibold text-primary">{distance(service.date, today)}</span>}
         <span className="sr-only">{longLabel(service.date)}</span>
         {own && (

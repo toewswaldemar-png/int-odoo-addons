@@ -43,7 +43,7 @@ class TestIntSpielplanApp(HttpCase):
         self.assertEqual(data["me"], self.anna.id)
         self.assertEqual([s["name"] for s in data["services"]], ["Gebetszeit"])
         self.assertEqual({p["name"] for p in data["players"]}, {"Anna M.", "Ben"})
-        self.assertEqual({key for p in data["players"] for key in p}, {"id", "name", "color"})
+        self.assertEqual({key for p in data["players"] for key in p}, {"id", "name"})
         text = json.dumps(data)
         for secret in ("000 123", "1990", "Muster", self.ben.access_token):
             self.assertNotIn(secret, text)

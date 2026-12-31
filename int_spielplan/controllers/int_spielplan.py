@@ -83,6 +83,11 @@ class IntSpielplanApp(http.Controller):
             "user": request.env.user.name,
             # who can be chosen; an archived player is only shown where already assigned
             "choices": players.ids,
+            # per duty, who is offered for it; any other duty offers everybody
+            "can": {
+                request.env.ref(f"int_spielplan.int_spielplan_role_{role}").id: players.filtered(flag).ids
+                for role, flag in (("piano", "is_pianist"), ("conductor", "is_song_leader"))
+            },
             **request.env["int.spielplan.service"]._schedule_data(players),
         }
 

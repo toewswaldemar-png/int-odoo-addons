@@ -2,7 +2,6 @@
 <odoo>
     <menuitem id="int_spielplan_menu_root" name="Music Schedule" sequence="46" groups="int_spielplan_group_editor"/>
     <menuitem id="int_spielplan_service_menu" parent="int_spielplan_menu_root" action="int_spielplan_service_action" sequence="10"/>
-    <menuitem id="int_spielplan_generate_menu" parent="int_spielplan_menu_root" action="int_spielplan_generate_action" sequence="20"/>
     <menuitem id="int_spielplan_player_menu" parent="int_spielplan_menu_root" action="int_spielplan_player_action" sequence="30"/>
     <menuitem id="int_spielplan_menu_configuration" name="Configuration" parent="int_spielplan_menu_root" sequence="90"/>
     <menuitem id="int_spielplan_template_menu" parent="int_spielplan_menu_configuration" action="int_spielplan_template_action" sequence="10"/>

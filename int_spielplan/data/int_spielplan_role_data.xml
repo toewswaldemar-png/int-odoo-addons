@@ -5,7 +5,7 @@
         <field name="sequence">10</field>
     </record>
     <record id="int_spielplan_role_conductor" model="int.spielplan.role">
-        <field name="name">Dirigent</field>
+        <field name="name">Vorsänger</field>
         <field name="sequence">20</field>
     </record>
 </odoo>

@@ -5,13 +5,15 @@
         <field name="model">int.spielplan.player</field>
         <field name="arch" type="xml">
             <list editable="bottom">
-                <field name="person_id" options="{'no_create': True}"/>
                 <field name="name"/>
-                <field name="color" widget="color_picker"/>
+                <field name="is_pianist"/>
+                <field name="is_song_leader"/>
                 <field name="active" widget="boolean_toggle"/>
                 <field name="has_reminders"/>
                 <button name="action_test_message" type="object" string="Test Message" icon="fa-bell" invisible="not has_reminders"/>
-                <field name="access_url" widget="CopyClipboardURL"/>
+                <button name="action_send_link" type="object" string="WhatsApp" icon="fa-whatsapp"/>
+                <!-- looks like the other buttons of the list: a link without the padding of a form button -->
+                <field name="access_url" string="Copy Link" nolabel="1" widget="CopyClipboardButton" options="{'btn_class': 'link btn-sm py-0 px-1'}"/>
                 <button name="action_new_link" type="object" string="New Link" icon="fa-refresh"
                         confirm="The old link stops working. Create a new one?"/>
             </list>
@@ -24,6 +26,9 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
+                <filter name="pianist" string="Piano" domain="[('is_pianist', '=', True)]"/>
+                <filter name="song_leader" string="Song Leader" domain="[('is_song_leader', '=', True)]"/>
+                <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
             </search>
         </field>

@@ -89,7 +89,7 @@ class TestIntSpielplanNotify(TransactionCase):
         message = self._run()
         self.assertEqual(len(message), 1)
         self.assertEqual(message[0].count("Neu: "), 2)
-        self.assertIn("15.01. Gebetszeit · Klavier", message[0])
+        self.assertIn("15.01. 10:00 Uhr Gebetszeit · Klavier", message[0])
         self.assertEqual(self._run(), [], "nothing is reported twice")
         first.unlink()
         self.assertEqual(self._run()[0].count("Nicht mehr: "), 1)
@@ -116,7 +116,7 @@ class TestIntSpielplanNotify(TransactionCase):
         self.assertEqual(len(self._run()), 1)
 
     def test_reminder_on_the_evening_before_only_once(self):
-        self._service("2027-01-07", period="am")
+        self._service("2027-01-07", time=10.0)
         self.anna._subscribe(subscription())
         self.assertEqual(self._run(), [], "not before the evening")
         self.time.move_to("2027-01-06 16:30:00")
