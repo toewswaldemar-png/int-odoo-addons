@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- only for the development server; on Odoo the page is the template int_spielplan.app_page -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spielplan (Entwicklung)</title>
+  </head>
+  <body>
+    <div id="root" data-bus-version="19.0-2"></div>
+    <script>document.getElementById("root").dataset.token = location.pathname.split("/")[2] || "";</script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

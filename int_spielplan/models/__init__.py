@@ -6,3 +6,4 @@ from . import int_spielplan_assignment
 from . import int_spielplan_device
 from . import int_kalender_entry
 from . import ir_websocket
+from . import res_groups

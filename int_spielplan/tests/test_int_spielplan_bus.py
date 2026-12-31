@@ -2,7 +2,7 @@ import json
 from unittest.mock import MagicMock, patch
 
 from odoo.fields import Command
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -67,3 +67,18 @@ class TestIntSpielplanBus(TransactionCase):
             self.assertFalse([c for c in channels if getattr(c, "_name", "") == "int.spielplan.player"], wrong)
         self.anna.active = False
         self.assertNotIn(self.anna, build([f"int_spielplan:{self.anna.access_token}"]))
+
+    def test_editors_hear_of_changes(self):
+        self.service.name = "Gebet"
+        group = self.env.ref("int_spielplan.int_spielplan_group_editor")
+        channels = [channel for channel, message in self._messages()]
+        self.assertEqual([c[1:] for c in channels if "res.groups" in c], [["res.groups", group.id, "int_spielplan"]])
+
+    def test_only_an_editor_gets_the_channel_of_the_editors(self):
+        group = self.env.ref("int_spielplan.int_spielplan_group_editor")
+        editor = new_test_user(self.env, login="bus_editor", groups="int_spielplan.int_spielplan_group_editor")
+        other = new_test_user(self.env, login="bus_other", groups="base.group_user")
+        for user, expected in ((editor, True), (other, False)):
+            with patch("odoo.addons.bus.models.ir_websocket.wsrequest", MagicMock(session=MagicMock(uid=user.id))):
+                channels = self.env["ir.websocket"].with_user(user)._build_bus_channel_list(["int_spielplan:editor"])
+            self.assertEqual((group, "int_spielplan") in channels, expected, user.login)

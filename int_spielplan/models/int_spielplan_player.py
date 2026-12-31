@@ -1,8 +1,9 @@
 import json
 import logging
 import secrets
-from datetime import date, timedelta
+from datetime import timedelta
 
+from markupsafe import Markup
 from requests import Session
 
 from odoo import api, fields, models
@@ -21,6 +22,7 @@ MAX_LINES = 4
 # the app is German only
 APP_LANG = "de_DE"
 CHANGED = "int_spielplan/changed"
+EDITORS = "int_spielplan"
 
 
 class IntSpielplanPlayer(models.Model):
@@ -105,25 +107,10 @@ class IntSpielplanPlayer(models.Model):
         Called with elevated rights for a visitor without an account, so every value is picked by name.
         """
         self.ensure_one()
-        today = fields.Date.context_today(self)
-        services = self.env["int.spielplan.service"].search([("date", ">=", date(today.year, today.month, 1))])
-        roles = self.env["int.spielplan.role"].search([])
-        players = services.assignment_ids.player_id | self
         return {
             "me": self.id,
             "push_key": self.env["mail.push.device"].sudo().get_web_push_vapid_public_key(),
-            "roles": [{"id": role.id, "name": role.name} for role in roles],
-            "players": [{"id": player.id, "name": player.name, "color": player.color} for player in players],
-            "services": [{
-                "id": service.id,
-                "date": service.date.isoformat(),
-                "period": service.period or "",
-                "name": service.name,
-                "roles": service.role_ids.ids,
-                "assignments": [
-                    {"role": a.role_id.id, "player": a.player_id.id, "declined": a.declined} for a in service.assignment_ids
-                ],
-            } for service in services],
+            **self.env["int.spielplan.service"]._schedule_data(self),
         }
 
     @api.model
@@ -133,6 +120,10 @@ class IntSpielplanPlayer(models.Model):
         for player in self.sudo().with_context(active_test=True).search([("id", "not in", list(told))]):
             player._bus_send(CHANGED, {})
             told.add(player.id)
+        # the editors, who use the app with their Odoo account; 0 is the id of no player
+        if 0 not in told:
+            self.env.ref("int_spielplan.int_spielplan_group_editor")._bus_send(CHANGED, {}, subchannel=EDITORS)
+            told.add(0)
 
     def _mark_changed(self):
         if self:
@@ -160,6 +151,45 @@ class IntSpielplanPlayer(models.Model):
             f"{a.service_id.id}:{a.role_id.id}": {"date": a.service_id.date.isoformat(), "text": self._duty_text(a)}
             for a in assignments.sorted(lambda a: (a.service_id.date, a.service_id.period or "", a.role_id.sequence))
         }
+
+    def _set_declined(self, service_id, role_id, declined):
+        """Note that the player cannot come to a coming service, or can after all, and tell the editors.
+
+        Called with elevated rights for a visitor who holds the link, so only an own assignment is touched.
+        """
+        self.ensure_one()
+        assignment = self.env["int.spielplan.assignment"].search([
+            ("player_id", "=", self.id), ("service_id", "=", service_id), ("role_id", "=", role_id),
+            ("service_id.date", ">=", self._local_now().date()),
+        ], limit=1)
+        if not assignment or not isinstance(declined, bool):
+            return False
+        if assignment.declined == declined:
+            return True
+        service = assignment.service_id
+        # somebody else has taken over in the meantime
+        if not declined and service.assignment_ids.filtered(lambda a: a.role_id == assignment.role_id and a != assignment and not a.declined):
+            return False
+        assignment.declined = declined
+        # the player did this, so it is no news to them
+        key, told = f"{service.id}:{assignment.role_id.id}", dict(self.told or {})
+        if declined:
+            told.pop(key, None)
+        else:
+            told[key] = {"date": service.date.isoformat(), "text": self._duty_text(assignment)}
+        self.told = told
+        self._tell_editors(service, f"{self.name} {'kann nicht' if declined else 'kann doch'}: {self._duty_text(assignment)}")
+        return True
+
+    def _tell_editors(self, service, text):
+        """Notify the editors the way each of them has chosen in Odoo: in the inbox or by email."""
+        editors = self.env.ref("int_spielplan.int_spielplan_group_editor").sudo().user_ids
+        if editors:
+            self.env["mail.thread"].sudo().message_notify(
+                partner_ids=editors.partner_id.ids, author_id=self.env.ref("base.partner_root").id,
+                subject=f"Spielplan: {text}", body=Markup("<p>%s</p>") % text,
+                model=service._name, res_id=service.id,
+            )
 
     def _push(self, body):
         """Send a message to all phones of the player and return whether one of them took it."""

@@ -1,4 +1,8 @@
+from datetime import date
+
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.fields import Command
 from odoo.tools.misc import format_date
 
 from .int_spielplan_template import PERIODS
@@ -91,6 +95,46 @@ class IntSpielplanService(models.Model):
         players._mark_changed()
         self.env["int.spielplan.player"]._bus_changed()
         return result
+
+    @api.model
+    def _schedule_data(self, players):
+        """Return what an app shows: the dates from this month on, the roles and the names of the players.
+
+        Also called with elevated rights for a visitor without an account, so every value is picked by name.
+        """
+        today = fields.Date.context_today(self)
+        services = self.search([("date", ">=", date(today.year, today.month, 1))])
+        players |= services.assignment_ids.player_id
+        return {
+            "roles": [{"id": role.id, "name": role.name} for role in self.env["int.spielplan.role"].search([])],
+            "players": [{"id": player.id, "name": player.name, "color": player.color} for player in players],
+            "services": [{
+                "id": service.id,
+                "date": service.date.isoformat(),
+                "period": service.period or "",
+                "name": service.name,
+                "roles": service.role_ids.ids,
+                "assignments": [
+                    {"role": a.role_id.id, "player": a.player_id.id, "declined": a.declined} for a in service.assignment_ids
+                ],
+            } for service in services],
+        }
+
+    def _set_player(self, role, player):
+        """Give the role to this player alone, or to nobody. Who cannot come stays noted."""
+        self.ensure_one()
+        assigned = self.assignment_ids.filtered(lambda a: a.role_id == role)
+        own = assigned.filtered(lambda a: a.player_id == player)
+        others = assigned.filtered(lambda a: not a.declined and a.player_id != player)
+        if player and not player.active:
+            raise UserError(self.env._("This player is archived."))
+        commands = [Command.delete(a.id) for a in others]
+        if own.declined:
+            commands.append(Command.update(own.id, {"declined": False}))
+        elif player and not own:
+            commands.append(Command.create({"role_id": role.id, "player_id": player.id}))
+        if commands:
+            self.write({"assignment_ids": commands})
 
     def _missing_roles(self):
         self.ensure_one()

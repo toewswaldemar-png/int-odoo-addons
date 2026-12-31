@@ -13,7 +13,7 @@ Verwalten darf die Gruppe **Spielplan / Editor**. Sie liest dabei die Mitglieder
 
 ## App für die Spieler
 
-In **Spielplan → Spieler** hat jeder Spieler einen **persönlichen Link** (`/spielplan/<schlüssel>`). Wer ihn öffnet, sieht ohne Anmeldung, wer wann dran ist: Aktuell, Kalender (Tag, Monat, Liste) und die eigenen Einsätze. Die App zeigt ab dem laufenden Monat alle angelegten Termine, mit Namen und Rollen, ohne Kontaktdaten und Geburtstage. Sie lässt sich auf den Startbildschirm legen und braucht Internet. Eine offene App aktualisiert sich bei Änderungen sofort über den Odoo-Bus (WebSocket); ein vorgeschalteter Proxy muss WebSockets durchlassen.
+In **Spielplan → Spieler** hat jeder Spieler einen **persönlichen Link** (`/spielplan/<schlüssel>`). Wer ihn öffnet, sieht ohne Anmeldung, wer wann dran ist: eine Liste aller kommenden Termine je Monat, mit dem Filter „Meine“. Beim Scrollen bleiben die Spaltennamen und der nächste eigene Einsatz oben stehen. Beim eigenen Einsatz führt **Absagen** nach einer Rückfrage zum Absagen; die Gruppe **Spielplan / Editor** wird benachrichtigt, je nach Einstellung im Odoo-Posteingang oder per E-Mail. Zurücknehmen geht, solange niemand anderes eingeteilt ist. Die App zeigt ab dem laufenden Monat alle angelegten Termine, mit Namen und Rollen, ohne Kontaktdaten und Geburtstage. Sie lässt sich auf den Startbildschirm legen und braucht Internet. Eine offene App aktualisiert sich bei Änderungen sofort über den Odoo-Bus (WebSocket); ein vorgeschalteter Proxy muss WebSockets durchlassen.
 
 Wer den Link weitergibt, gibt den Zugriff mit: **Neuer Link** sperrt den alten, ebenso das Archivieren des Spielers. Der Link beginnt mit der Adresse aus dem Systemparameter `web.base.url`.
 
@@ -24,6 +24,12 @@ cd int_spielplan/app
 npm ci
 npm run build
 ```
+
+Zum Ausprobieren ohne Einspielen zeigt `npm run dev` jede Änderung sofort, mit den Daten eines laufenden Odoo, dessen Adresse in `app/.env.local` steht (`ODOO_URL=http://…:8069`, wird nicht eingecheckt). Auf dem Handy im selben WLAN: `http://<Adresse des PCs>:5173/spielplan/<Schlüssel des Spielers>`. Weitergereicht wird nur das Lesen; Erinnerungen und das Installieren als App brauchen `https` und gehen dort nicht.
+
+## App für die Verwaltung
+
+`/spielplan` ohne Schlüssel verlangt die Odoo-Anmeldung und die Gruppe **Spielplan / Editor**. Dort ist in derselben Liste jedes Feld antippbar; ein Tipp auf einen Namen speichert sofort. **Offen** zeigt nur die Termine, bei denen jemand fehlt. Termine anlegen, absagen und alles Weitere geschieht in Odoo.
 
 ## Erinnerungen
 
@@ -36,4 +42,4 @@ Das geht nur über `https`, beim iPhone nur mit der App auf dem Startbildschirm 
 
 ## Noch nicht gebaut
 
-Zusagen und Absagen durch die Spieler und PDF-Ausgabe.
+Zusagen durch die Spieler und PDF-Ausgabe.

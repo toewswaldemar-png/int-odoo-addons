@@ -18,14 +18,17 @@ export async function rpc(url, params) {
     body: JSON.stringify({ jsonrpc: "2.0", method: "call", params }),
   });
   const body = await response.json();
-  if (body.error) throw new Error(body.error.message);
+  // the login ran out: the page asks for it again
+  if (body.error?.data?.name === "odoo.http.SessionExpiredException") window.location.reload();
+  if (body.error) throw new Error(body.error.data?.message || body.error.message);
   return body.result;
 }
 
+// token: the key of a player, or nothing for an editor, who is logged in to Odoo
 export function useSchedule(token) {
   const [state, setState] = useState({ data: null, error: null });
   const refresh = useCallback(() => {
-    rpc("/int_spielplan/data", { token }).then(
+    rpc(token ? "/int_spielplan/data" : "/int_spielplan/admin/data", token ? { token } : {}).then(
       (result) => setState(result ? { data: result, error: null } : { data: null, error: "invalid" }),
       // keep what is on screen if the phone is offline for a moment
       () => setState((s) => ({ ...s, error: "offline" })),
@@ -40,3 +43,12 @@ export function useSchedule(token) {
   }, [refresh]);
   return { ...state, refresh };
 }
+
+const format = (s, options) => parse(s).toLocaleDateString("de-DE", options);
+export const longLabel = (s) => format(s, { weekday: "long", day: "numeric", month: "long" });
+export const dayMonth = (s) => format(s, { day: "2-digit", month: "long" });
+export const weekday = (s) => format(s, { weekday: "short" }).replace(".", "");
+export const distance = (s, today) => {
+  const days = Math.round((parse(s) - parse(today)) / 864e5);
+  return days === 0 ? "Heute" : days === 1 ? "Morgen" : `In ${days} Tagen`;
+};

@@ -14,7 +14,7 @@
                 <link rel="stylesheet" t-attf-href="/int_spielplan/static/app/spielplan.css?v={{ version }}"/>
             </head>
             <body>
-                <div id="root" t-att-data-token="token" t-att-data-bus-version="bus_version"/>
+                <div id="root" t-att-data-token="token" t-att-data-bus-version="bus_version" t-att-data-editor="editor and '1'"/>
                 <script type="module" t-attf-src="/int_spielplan/static/app/spielplan.js?v={{ version }}"/>
             </body>
         </html>
