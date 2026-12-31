@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from urllib.parse import quote
 
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.fields import Command
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
@@ -15,10 +15,6 @@ class TestIntSpielplan(TransactionCase):
         cls.editor = new_test_user(cls.env, login="spielplan_editor", groups="int_spielplan.int_spielplan_group_editor")
         cls.piano = cls.env.ref("int_spielplan.int_spielplan_role_piano")
         cls.conductor = cls.env.ref("int_spielplan.int_spielplan_role_conductor")
-        cls.person = cls.env["int.kalender.person"].create({"first_name": "Anna", "last_name": "Muster"})
-        edition = cls.env["int.kalender.year"].create({"year": 2027, "title": "Calendar 2027", "organization": "Parish"})
-        january = edition.month_ids.filtered(lambda month: month.month == 1)
-        cls.wedding = cls.env["int.kalender.entry"].create({"month_id": january.id, "date": "2027-01-23", "name": "Hochzeit"})
         env = cls.env(user=cls.editor)
         cls.Service = env["int.spielplan.service"]
         cls.Player = env["int.spielplan.player"]
@@ -36,21 +32,6 @@ class TestIntSpielplan(TransactionCase):
         self.assertEqual(sunday.mapped("time"), [10.0, 15.0])
         self.assertEqual(sunday[0].role_ids, self.piano + self.conductor)
         self.assertEqual(len(self._january()), 19, "a second run adds nothing")
-
-    def test_service_follows_calendar_entry(self):
-        service = self.Service.create({"entry_id": self.wedding.id})
-        self.wedding.write({"date": "2027-01-30", "name": "Trauung"})
-        self.assertEqual((service.date, service.name), (date(2027, 1, 30), "Trauung"))
-        self.wedding.unlink()
-        service.invalidate_recordset()
-        self.assertEqual((service.date, service.name), (date(2027, 1, 30), "Trauung"))
-
-    def test_player_named_after_member_or_guest(self):
-        member = self.Player.create({"person_id": self.person.id})
-        guest = self.Player.create({"name": "Gast"})
-        self.assertEqual((member.name, guest.name), ("Anna M.", "Gast"))
-        self.person.first_name = "Anne"
-        self.assertEqual(member.name, "Anne M.")
 
     def test_open_roles_and_declining(self):
         anna = self.Player.create({"name": "Anna"})
@@ -73,14 +54,6 @@ class TestIntSpielplan(TransactionCase):
         service.start = datetime(2027, 1, 5, 18, 30)
         self.assertEqual((service.date, service.time), (date(2027, 1, 5), 19.5))
         self.assertEqual(service.start, datetime(2027, 1, 5, 18, 30))
-
-    def test_date_of_a_calendar_event_stays(self):
-        service = self.Service.create({"entry_id": self.wedding.id})
-        self.assertEqual(service.start, datetime(2027, 1, 23, 9))
-        service.start = datetime(2027, 1, 23, 13)
-        self.assertEqual(service.time, 14.0)
-        with self.assertRaises(UserError):
-            service.start = datetime(2027, 1, 24, 13)
 
     def test_players_in_the_list(self):
         anna, ben = self.Player.create([{"name": "Anna"}, {"name": "Ben"}])
@@ -133,9 +106,7 @@ class TestIntSpielplan(TransactionCase):
         service = self.Service.create({"date": "2027-01-02", "name": "Gebetswoche"})
         self.assertEqual(service.open_role_ids, self.piano + self.conductor)
 
-    def test_members_are_read_only_and_others_have_no_access(self):
-        with self.assertRaises(AccessError):
-            self.person.with_user(self.editor).write({"first_name": "Nein"})
+    def test_others_have_no_access(self):
         other = new_test_user(self.env, login="spielplan_other", groups="base.group_user")
         with self.assertRaises(AccessError):
             self.env["int.spielplan.service"].with_user(other).search([])

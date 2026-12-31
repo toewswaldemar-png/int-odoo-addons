@@ -27,15 +27,14 @@ EDITORS = "int_spielplan"
 
 
 class IntSpielplanPlayer(models.Model):
-    """Hold a person who can be assigned: a member of the congregation or a guest."""
+    """Hold a person who can be assigned."""
 
     _name = "int.spielplan.player"
     _description = "Player"
     _inherit = ["bus.listener.mixin"]
     _order = "name, id"
 
-    person_id = fields.Many2one("int.kalender.person", "Member", index="btree_not_null", ondelete="set null", help="Leave empty for a guest.")
-    name = fields.Char(required=True, compute="_compute_name", store=True, readonly=False, precompute=True)
+    name = fields.Char(required=True)
     color = fields.Integer()
     active = fields.Boolean(default=True)
     # who is offered for which duty; a new player, and on the update every existing one, gets both
@@ -51,16 +50,9 @@ class IntSpielplanPlayer(models.Model):
     told = fields.Json(copy=False)
     changed_on = fields.Datetime(copy=False)
 
-    _person_unique = models.Constraint("UNIQUE(person_id)", "This member is already a player.")
     _token_unique = models.Constraint("UNIQUE(access_token)", "This key is already in use.")
 
-    @api.depends("person_id.first_name", "person_id.last_name", "person_id.calendar_name")
-    def _compute_name(self):
-        for player in self:
-            # a guest, and a player whose member is deleted, keeps the name
-            player.name = player.person_id._calendar_name() if player.person_id else player.name
-
-    @api.depends("person_id")
+    @api.depends("name")
     def _compute_access_token(self):
         for player in self:
             player.access_token = player.access_token or secrets.token_urlsafe(24)

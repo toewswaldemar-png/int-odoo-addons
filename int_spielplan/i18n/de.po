@@ -67,22 +67,6 @@ msgid "August"
 msgstr "August"
 
 #. module: int_spielplan
-#: model:ir.model,name:int_spielplan.model_int_kalender_entry
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__entry_id
-msgid "Calendar Entry"
-msgstr "Kalendereintrag"
-
-#. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__entry_ids
-msgid "Calendar Events"
-msgstr "Kalendertermine"
-
-#. module: int_spielplan
-#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
-msgid "Calendar events that also need players"
-msgstr "Kalendertermine, die auch Spieler brauchen"
-
-#. module: int_spielplan
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__declined
 msgid "Cannot Come"
 msgstr "Kann nicht"
@@ -159,7 +143,6 @@ msgid "Discard"
 msgstr "Verwerfen"
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__display_name
@@ -199,7 +182,6 @@ msgid "Has Open Roles"
 msgstr "Offene Rollen"
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__id
@@ -255,11 +237,6 @@ msgid "Last Updated on"
 msgstr "Zuletzt aktualisiert am"
 
 #. module: int_spielplan
-#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_player__person_id
-msgid "Leave empty for a guest."
-msgstr "Bei einem Gast leer lassen."
-
-#. module: int_spielplan
 #: model:ir.model.fields,help:int_spielplan.field_int_spielplan_template__start_time
 msgid "Local time of the parish."
 msgstr "Ortszeit der Gemeinde."
@@ -273,11 +250,6 @@ msgstr "März"
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__5
 msgid "May"
 msgstr "Mai"
-
-#. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__person_id
-msgid "Member"
-msgstr "Mitglied"
 
 #. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__0
@@ -408,11 +380,6 @@ msgid "Roles"
 msgstr "Rollen"
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__role_ids
-msgid "Roles for Calendar Events"
-msgstr "Rollen für Kalendertermine"
-
-#. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__5
 msgid "Saturday"
 msgstr "Samstag"
@@ -474,13 +441,6 @@ msgstr "Testnachricht"
 
 #. module: int_spielplan
 #. odoo-python
-#: code:addons/int_spielplan/models/int_spielplan_service.py:0
-msgid ""
-"The date of this service comes from the calendar. Move the event there."
-msgstr ""
-
-#. module: int_spielplan
-#. odoo-python
 #: code:addons/int_spielplan/models/int_spielplan_player.py:0
 msgid "The message could not be sent. The server log names the reason."
 msgstr "Die Nachricht konnte nicht gesendet werden. Den Grund nennt das Serverprotokoll."
@@ -494,11 +454,6 @@ msgstr "Der alte Link funktioniert dann nicht mehr. Neuen Link erzeugen?"
 #: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_token_unique
 msgid "This key is already in use."
 msgstr "Dieser Schlüssel ist schon vergeben."
-
-#. module: int_spielplan
-#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_person_unique
-msgid "This member is already a player."
-msgstr "Dieses Mitglied ist schon als Spieler angelegt."
 
 #. module: int_spielplan
 #: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_device_endpoint_unique

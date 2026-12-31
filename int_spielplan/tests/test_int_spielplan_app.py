@@ -10,10 +10,7 @@ from odoo.tests import HttpCase, new_test_user, tagged
 class TestIntSpielplanApp(HttpCase):
     def setUp(self):
         super().setUp()
-        person = self.env["int.kalender.person"].create(
-            {"first_name": "Anna", "last_name": "Muster", "phone": "000 123", "birthdate": "1990-05-04"},
-        )
-        self.anna = self.env["int.spielplan.player"].create({"person_id": person.id})
+        self.anna = self.env["int.spielplan.player"].create({"name": "Anna M."})
         self.ben = self.env["int.spielplan.player"].create({"name": "Ben"})
         piano = self.env.ref("int_spielplan.int_spielplan_role_piano")
         today = fields.Date.today()

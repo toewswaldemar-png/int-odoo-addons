@@ -67,22 +67,6 @@ msgid "August"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model,name:int_spielplan.model_int_kalender_entry
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_service__entry_id
-msgid "Calendar Entry"
-msgstr ""
-
-#. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__entry_ids
-msgid "Calendar Events"
-msgstr ""
-
-#. module: int_spielplan
-#: model_terms:ir.ui.view,arch_db:int_spielplan.int_spielplan_generate_view_form
-msgid "Calendar events that also need players"
-msgstr ""
-
-#. module: int_spielplan
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__declined
 msgid "Cannot Come"
 msgstr ""
@@ -159,7 +143,6 @@ msgid "Discard"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__display_name
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__display_name
@@ -199,7 +182,6 @@ msgid "Has Open Roles"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_kalender_entry__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_assignment__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_device__id
 #: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__id
@@ -255,11 +237,6 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,help:int_spielplan.field_int_spielplan_player__person_id
-msgid "Leave empty for a guest."
-msgstr ""
-
-#. module: int_spielplan
 #: model:ir.model.fields,help:int_spielplan.field_int_spielplan_template__start_time
 msgid "Local time of the parish."
 msgstr ""
@@ -272,11 +249,6 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_generate__month__5
 msgid "May"
-msgstr ""
-
-#. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_player__person_id
-msgid "Member"
 msgstr ""
 
 #. module: int_spielplan
@@ -408,11 +380,6 @@ msgid "Roles"
 msgstr ""
 
 #. module: int_spielplan
-#: model:ir.model.fields,field_description:int_spielplan.field_int_spielplan_generate__role_ids
-msgid "Roles for Calendar Events"
-msgstr ""
-
-#. module: int_spielplan
 #: model:ir.model.fields.selection,name:int_spielplan.selection__int_spielplan_template__weekday__5
 msgid "Saturday"
 msgstr ""
@@ -474,13 +441,6 @@ msgstr ""
 
 #. module: int_spielplan
 #. odoo-python
-#: code:addons/int_spielplan/models/int_spielplan_service.py:0
-msgid ""
-"The date of this service comes from the calendar. Move the event there."
-msgstr ""
-
-#. module: int_spielplan
-#. odoo-python
 #: code:addons/int_spielplan/models/int_spielplan_player.py:0
 msgid "The message could not be sent. The server log names the reason."
 msgstr ""
@@ -493,11 +453,6 @@ msgstr ""
 #. module: int_spielplan
 #: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_token_unique
 msgid "This key is already in use."
-msgstr ""
-
-#. module: int_spielplan
-#: model:ir.model.constraint,message:int_spielplan.constraint_int_spielplan_player_person_unique
-msgid "This member is already a player."
 msgstr ""
 
 #. module: int_spielplan

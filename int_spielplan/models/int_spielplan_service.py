@@ -17,12 +17,8 @@ class IntSpielplanService(models.Model):
     _description = "Scheduled Service"
     _order = "date, time, id"
 
-    entry_id = fields.Many2one(
-        "int.kalender.entry", "Calendar Entry", index="btree_not_null", ondelete="set null", copy=False,
-        domain=[("category", "=", "event")],
-    )
     template_id = fields.Many2one("int.spielplan.template", "Weekly Service", ondelete="set null")
-    date = fields.Date(required=True, index=True, compute="_compute_date", store=True, readonly=False, precompute=True)
+    date = fields.Date(required=True, index=True)
     weekday = fields.Char(compute="_compute_weekday")
     # date and time are the local ones of the parish; "start" shows both in one field
     time = fields.Float("Start Time", compute="_compute_time", store=True, readonly=False, precompute=True)
@@ -46,11 +42,6 @@ class IntSpielplanService(models.Model):
 
     _template_date_unique = models.Constraint("UNIQUE(template_id, date)", "This weekly service already exists on that day.")
     _valid_time = models.Constraint("CHECK(time >= 0 AND time < 24)", "Please enter a time between 00:00 and 23:59.")
-
-    @api.depends("entry_id.date")
-    def _compute_date(self):
-        for service in self:
-            service.date = service.entry_id.date or service.date
 
     @api.depends("template_id")
     def _compute_time(self):
@@ -82,20 +73,16 @@ class IntSpielplanService(models.Model):
         self.ensure_one()
         return "%02d:%02d" % divmod(round(self.time * 60), 60)
 
-    def _check_date_from_calendar(self, entry, day):
-        if entry and entry.date != day:
-            raise UserError(self.env._("The date of this service comes from the calendar. Move the event there."))
-
     @api.depends("date")
     def _compute_weekday(self):
         for service in self:
             service.weekday = format_date(self.env, service.date, date_format="EEE") if service.date else False
 
-    @api.depends("entry_id.name", "template_id")
+    @api.depends("template_id")
     def _compute_name(self):
         for service in self:
             # a later rename of the weekly service leaves the existing dates as they are
-            service.name = service.entry_id.name or service.template_id.name or service.name
+            service.name = service.template_id.name or service.name
 
     @api.depends("template_id")
     def _compute_role_ids(self):
@@ -156,13 +143,8 @@ class IntSpielplanService(models.Model):
         vals_list = [dict(vals) for vals in vals_list]
         for vals in vals_list:
             start = vals.pop("start", False)
-            if not start:
-                continue
-            day, vals["time"] = self._split_start(start)
-            entry = self.env["int.kalender.entry"].browse(vals.get("entry_id"))
-            self._check_date_from_calendar(entry, day)
-            if not entry:
-                vals["date"] = day
+            if start:
+                vals["date"], vals["time"] = self._split_start(start)
         services = super().create(vals_list)
         self.env["int.spielplan.player"]._bus_changed()
         return services
@@ -170,12 +152,7 @@ class IntSpielplanService(models.Model):
     def write(self, vals):
         if vals.get("start"):
             vals = dict(vals)
-            day, vals["time"] = self._split_start(vals.pop("start"))
-            moved = self.filtered(lambda s: s.date != day)
-            for service in moved:
-                self._check_date_from_calendar(service.entry_id, day)
-            if moved:
-                vals["date"] = day
+            vals["date"], vals["time"] = self._split_start(vals.pop("start"))
         result = super().write(vals)
         if {"date", "time", "name"} & vals.keys():
             self.assignment_ids.player_id._mark_changed()
