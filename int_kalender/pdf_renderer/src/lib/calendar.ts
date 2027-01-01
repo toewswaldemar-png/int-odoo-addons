@@ -20,6 +20,8 @@ export interface CalendarMonth {
   thanksgiving: string[];
   prayers: string[];
   entries: CalendarEntry[];
+  /** School holidays that touch the month, each with its whole period as ISO dates. */
+  vacations?: { name: string; from: string; to: string }[];
 }
 
 export interface CalendarExport {

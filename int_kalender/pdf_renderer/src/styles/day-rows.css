@@ -196,6 +196,9 @@
 .day-rows-entry.kind-event.is-brotherhood { background: rgba(37, 99, 235, .12); border-color: rgba(37, 99, 235, .42); color: #1e3a8a; }
 .day-rows-entry.kind-holiday { background: rgba(185, 28, 28, .1); border-color: rgba(185, 28, 28, .38); color: #991b1b; }
 .day-rows-entry.kind-birthday { background: rgba(217, 119, 6, .13); border-color: rgba(217, 119, 6, .45); color: #7a4a0e; }
+.day-rows-entry.kind-vacation { background: rgba(13, 148, 136, .14); border-color: rgba(13, 148, 136, .5); color: #115e59; }
+/* The bar of the school holidays runs along the left edge of the calendar, unbroken from day to day. */
+.day-rows-row.is-vacation::before { content: ""; position: absolute; top: -.5pt; bottom: 0; left: 2.5pt; width: 3.5pt; background: #0d9488; }
 .day-rows-col.is-tight { gap: 2pt; }
 .is-tight .day-rows-entry { padding: .4pt 4pt; font-size: 6.9pt; }
 .is-tight .day-rows-entry small { font-size: 6.2pt; }

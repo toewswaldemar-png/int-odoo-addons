@@ -52,6 +52,7 @@ class IntKalenderYear(models.Model):
     thanksgiving_heading = fields.Char("Thanksgiving Heading", default=DEFAULT_THANKSGIVING_HEADING, help="Heading above the thanksgiving points of every monthly page.")
     prayer_heading = fields.Char("Prayer Heading", default=DEFAULT_PRAYER_HEADING, help="Heading above the prayer points of every monthly page.")
     month_ids = fields.One2many("int.kalender.month", "year_id", string="Months", copy=False)
+    vacation_ids = fields.One2many("int.kalender.vacation", "year_id", string="School Holidays", copy=False)
 
     _unique_year = models.Constraint("UNIQUE(year)", "There is already an edition for this year.")
     _valid_year = models.Constraint("CHECK(year BETWEEN 1000 AND 9999)", "Please enter a four-digit year.")
@@ -84,11 +85,13 @@ class IntKalenderYear(models.Model):
         moved = self.filtered(lambda edition: "year" in vals and edition.year != vals["year"])
         result = super(IntKalenderYear, self.with_context(image_no_postprocess=True)).write(vals)
         # the days of the entries belong to the year of the edition, so they move with it
-        for entry in moved.month_ids.entry_ids:
+        for entry in moved.month_ids.entry_ids.filtered(lambda entry: not entry.vacation_id):
             year, month = entry.month_id.year_id.year, entry.month_id.month
             moved_date = date(year, month, min(entry.date.day, monthrange(year, month)[1]))
             # both ends move in one write, so the end never lies before the first day
             entry.write({"date": moved_date, "date_end": moved_date + (entry.date_end - entry.date) if entry.date_end else False})
+        # the school holidays keep their dates, their entries follow the new year
+        moved.vacation_ids._sync_entry()
         return result
 
     @api.constrains("cover_image")
@@ -147,6 +150,8 @@ class IntKalenderYear(models.Model):
             "months": [],
         }
         for month in edition.month_ids.sorted("month"):
+            first_day = date(edition.year, month.month, 1)
+            last_day = date(edition.year, month.month, monthrange(edition.year, month.month)[1])
             prefix = f"{month.month:02}"
             payload["months"].append({
                 "month": month.month,
@@ -160,7 +165,14 @@ class IntKalenderYear(models.Model):
                 },
                 "thanksgiving": text_paragraphs(month.thanksgiving),
                 "prayers": text_paragraphs(month.prayers),
-                "entries": [entry._astro_value() for entry in month.entry_ids.filtered("publish")],
+                # the school holidays are printed as a bar, so their entries stay out of the lines of the days
+                "entries": [entry._astro_value() for entry in month.entry_ids.filtered(lambda entry: entry.publish and not entry.vacation_id)],
+                # the whole period, also where it begins or ends in another month
+                "vacations": [
+                    {"name": vacation.name.strip(), "from": vacation.date_from.isoformat(), "to": vacation.date_to.isoformat()}
+                    for vacation in edition.vacation_ids
+                    if vacation.date_from <= last_day and vacation.date_to >= first_day
+                ],
             })
         return payload, assets
 

@@ -5,3 +5,4 @@ access_int_kalender_entry_editor,int.kalender.entry.editor,model_int_kalender_en
 access_int_kalender_entry_type_editor,int.kalender.entry.type.editor,model_int_kalender_entry_type,int_kalender_group_editor,1,1,1,1
 access_int_kalender_household_editor,int.kalender.household.editor,model_int_kalender_household,int_kalender_group_editor,1,1,1,1
 access_int_kalender_person_editor,int.kalender.person.editor,model_int_kalender_person,int_kalender_group_editor,1,1,1,1
+access_int_kalender_vacation_editor,int.kalender.vacation.editor,model_int_kalender_vacation,int_kalender_group_editor,1,1,1,1

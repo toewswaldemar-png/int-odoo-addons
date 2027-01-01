@@ -24,18 +24,22 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <div class="alert alert-info" role="status" invisible="not vacation_id">
+                        This entry follows the school holidays of the edition. Change the dates there.
+                    </div>
                     <group>
                         <group>
-                            <field name="category"/>
-                            <field name="month_id" options="{'no_create': True}"/>
-                            <field name="date"/>
-                            <field name="date_end" invisible="category == 'birthday'"/>
+                            <field name="category" readonly="vacation_id"/>
+                            <field name="month_id" options="{'no_create': True}" readonly="vacation_id"/>
+                            <field name="date" readonly="vacation_id"/>
+                            <field name="date_end" invisible="category == 'birthday'" readonly="vacation_id"/>
                             <field name="type_id" invisible="category != 'event'" placeholder="Choose or type a new one"/>
-                            <field name="name" placeholder="Event or name as printed"/>
+                            <field name="name" placeholder="Event or name as printed" readonly="vacation_id"/>
                             <field name="detail"/>
                             <field name="person_id" invisible="not person_id"/>
+                            <field name="vacation_id" invisible="not vacation_id"/>
                         </group>
-                        <group>
+                        <group invisible="vacation_id">
                             <field name="column"/>
                             <field name="sequence"/>
                             <field name="compact"/>
@@ -59,6 +63,7 @@
                 <filter name="congregation" string="Congregation Event" domain="[('section', '=', 'congregation')]"/>
                 <filter name="brotherhood" string="Brotherhood Event" domain="[('section', '=', 'brotherhood')]"/>
                 <filter name="holiday" string="Holidays" domain="[('section', '=', 'holiday')]"/>
+                <filter name="vacation" string="School Holidays" domain="[('section', '=', 'vacation')]"/>
                 <filter name="birthday" string="Birthdays" domain="[('section', '=', 'birthday')]"/>
                 <separator/>
                 <filter name="published" string="In Export" domain="[('publish', '=', True)]"/>

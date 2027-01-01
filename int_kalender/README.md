@@ -18,6 +18,8 @@ Der Grundstock stammt aus dem Modul `gemeindekalender_astro`; Modelle, Rechte un
 
 Wer die Ausgaben pflegen darf, bestimmt die Gruppe **Gemeindekalender → Editor**.
 
+Die Schulferien stehen im Formular der Ausgabe unter „Schulferien“ (Text, erster und letzter Tag). Das Layout „Tageszeilen“ zeichnet sie als Balken neben die Tage; die anderen Layouts zeigen sie noch nicht. Jeder Zeitraum steht außerdem als Termin unter „Schulferien“ in der Terminliste; geändert wird er in der Ausgabe.
+
 ## PDF-Engine einmalig einrichten
 
 Der PDF-Export setzt die Seiten mit Astro und Vivliostyle. Dafür braucht der Server Node.js ab 22.23.4 und Chrome oder Chromium. Im Modulordner einmal die gepinnten Pakete holen:

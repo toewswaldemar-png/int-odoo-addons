@@ -108,9 +108,9 @@ def _soft_picture(content):
     scale = max(width / photo.width, height / photo.height)
     photo = photo.resize((max(width, round(photo.width * scale)), max(height, round(photo.height * scale))))
     left, top = (photo.width - width) // 2, (photo.height - height) // 2
-    photo = photo.crop((left, top, left + width, top + height)).filter(ImageFilter.GaussianBlur(34))
+    photo = photo.crop((left, top, left + width, top + height)).filter(ImageFilter.GaussianBlur(55))
     output = io.BytesIO()
-    Image.blend(photo, Image.new("RGB", SOFT_SIZE, "white"), 0.25).save(output, format="JPEG", quality=88)
+    Image.blend(photo, Image.new("RGB", SOFT_SIZE, "white"), 0.6).save(output, format="JPEG", quality=88)
     return output.getvalue()
 
 

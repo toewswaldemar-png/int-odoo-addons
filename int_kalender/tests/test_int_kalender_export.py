@@ -57,6 +57,33 @@ class TestCalendarExport(TransactionCase):
         self.assertEqual({month['media']['background'] for month in payload['months']}, {''})
         self.assertEqual(len(assets), 13)
 
+    def test_school_holidays_reach_the_months_they_touch(self):
+        image = base64.b64encode(sample_png())
+        self.edition.cover_image = image
+        self.edition.month_ids.write({'theme': 'Gebet', 'photo': image})
+        self.edition.vacation_ids = [(0, 0, {'name': 'Sommerferien', 'date_from': '2096-06-28', 'date_to': '2096-08-06'})]
+        months = self.edition._astro_export()[0]['months']
+        self.assertEqual([month['month'] for month in months if month['vacations']], [6, 7, 8])
+        self.assertEqual(months[6]['vacations'], [{'name': 'Sommerferien', 'from': '2096-06-28', 'to': '2096-08-06'}])
+
+    def test_school_holidays_are_entries_that_are_not_printed_twice(self):
+        image = base64.b64encode(sample_png())
+        self.edition.cover_image = image
+        self.edition.month_ids.write({'theme': 'Gebet', 'photo': image})
+        self.edition.vacation_ids = [(0, 0, {'name': 'Weihnachtsferien', 'date_from': '2095-12-23', 'date_to': '2096-01-08'})]
+        vacation = self.edition.vacation_ids
+        entry = vacation.entry_ids
+        self.assertEqual((str(entry.date), str(entry.date_end), entry.section), ('2096-01-01', '2096-01-08', 'vacation'))
+        self.assertEqual(self.edition._astro_export()[0]['months'][0]['entries'], [])
+        vacation.write({'date_from': '2096-03-23', 'date_to': '2096-04-07'})
+        self.assertEqual((vacation.entry_ids, entry.month_id.month, str(entry.date)), (entry, 3, '2096-03-23'))
+        self.edition.year = 2097
+        self.assertFalse(vacation.entry_ids)
+        self.edition.year = 2096
+        entry = vacation.entry_ids
+        vacation.unlink()
+        self.assertFalse(entry.exists())
+
     def test_soft_backgrounds_from_the_photos(self):
         image = base64.b64encode(sample_png())
         self.edition.cover_image = image

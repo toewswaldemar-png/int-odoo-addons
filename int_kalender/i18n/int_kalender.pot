@@ -305,6 +305,7 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__year_id
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_month__year_id
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_vacation__year_id
 msgid "Edition"
 msgstr ""
 
@@ -738,6 +739,7 @@ msgstr ""
 
 #. module: int_kalender
 #: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__name
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_vacation__name
 msgid "Text"
 msgstr ""
 
@@ -907,4 +909,35 @@ msgstr ""
 #. module: int_kalender
 #: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_person__family_role__child
 msgid "Child"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model,name:int_kalender.model_int_kalender_vacation
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_year__vacation_ids
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_year_view_form
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_entry__vacation_id
+#: model:ir.model.fields.selection,name:int_kalender.selection__int_kalender_entry__section__vacation
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_form
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_search
+msgid "School Holidays"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_vacation__date_from
+msgid "First Day"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.fields,field_description:int_kalender.field_int_kalender_vacation__date_to
+msgid "Last Day"
+msgstr ""
+
+#. module: int_kalender
+#: model:ir.model.constraint,message:int_kalender.constraint_int_kalender_vacation_valid_period
+msgid "The last day cannot lie before the first day."
+msgstr ""
+
+#. module: int_kalender
+#: model_terms:ir.ui.view,arch_db:int_kalender.int_kalender_entry_view_form
+msgid "This entry follows the school holidays of the edition. Change the dates there."
 msgstr ""

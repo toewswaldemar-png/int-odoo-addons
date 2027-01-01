@@ -23,7 +23,7 @@ class IntKalenderEntry(models.Model):
     type_id = fields.Many2one("int.kalender.entry.type", "Event Type", index=True, ondelete="restrict")
     # one stored value for the sidebar, which cannot group by a domain over the category and the type
     section = fields.Selection(
-        [("congregation", "Congregation Event"), ("brotherhood", "Brotherhood Event"), ("holiday", "Holidays"), ("birthday", "Birthdays")],
+        [("congregation", "Congregation Event"), ("brotherhood", "Brotherhood Event"), ("holiday", "Holidays"), ("vacation", "School Holidays"), ("birthday", "Birthdays")],
         compute="_compute_section", store=True,
     )
     name = fields.Char(
@@ -33,6 +33,9 @@ class IntKalenderEntry(models.Model):
     age = fields.Integer(compute="_compute_age", help="The age reached in the year of the edition, for a birthday taken over from a member.")
     detail = fields.Char("Additional Text")
     person_id = fields.Many2one("int.kalender.person", "Member", index="btree_not_null", readonly=True, copy=False)
+    vacation_id = fields.Many2one(
+        "int.kalender.vacation", "School Holidays", index="btree_not_null", readonly=True, copy=False, ondelete="cascade",
+    )
     column = fields.Selection([("left", "Left"), ("middle", "Middle"), ("right", "Right")], "Position", required=True, default="right")
     compact = fields.Boolean("Small Print")
     publish = fields.Boolean("Include in Export", default=True)
@@ -44,10 +47,12 @@ class IntKalenderEntry(models.Model):
             # a later rename of the type leaves the printed text of the past entries as it is
             entry.name = entry.type_id.name or entry.name
 
-    @api.depends("category", "type_id.kind")
+    @api.depends("category", "type_id.kind", "vacation_id")
     def _compute_section(self):
         for entry in self:
-            if entry.category == "event":
+            if entry.vacation_id:
+                entry.section = "vacation"
+            elif entry.category == "event":
                 entry.section = entry.type_id.kind or "congregation"
             else:
                 entry.section = entry.category
