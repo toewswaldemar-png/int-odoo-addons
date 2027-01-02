@@ -36,6 +36,10 @@ class IntKalenderEntry(models.Model):
     vacation_id = fields.Many2one(
         "int.kalender.vacation", "School Holidays", index="btree_not_null", readonly=True, copy=False, ondelete="cascade",
     )
+    time_change = fields.Selection(
+        [("forward", "Clocks Forward"), ("back", "Clocks Back")], "Time Change",
+        help="For the change between winter and summer time: the daily rows layout prints a clock instead of the text.",
+    )
     column = fields.Selection([("left", "Left"), ("middle", "Middle"), ("right", "Right")], "Position", required=True, default="right")
     compact = fields.Boolean("Small Print")
     publish = fields.Boolean("Include in Export", default=True)
@@ -108,6 +112,8 @@ class IntKalenderEntry(models.Model):
             value["kind"] = "brotherhood"
         if self.detail and self.detail.strip():
             value["detail"] = self.detail.strip()
+        if self.time_change and self.category == "event":
+            value["timeChange"] = self.time_change
         if self.compact:
             value["compact"] = True
         return value

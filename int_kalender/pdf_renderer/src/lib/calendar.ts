@@ -9,6 +9,8 @@ export interface CalendarEntry {
   /** Set for an event of the brotherhood; every other event belongs to the congregation. */
   kind?: 'brotherhood';
   compact?: boolean;
+  /** Set for the change between winter and summer time. */
+  timeChange?: 'forward' | 'back';
 }
 
 export interface CalendarMonth {

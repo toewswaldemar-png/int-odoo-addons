@@ -98,10 +98,14 @@ const rows = days.map((day, index) => {
   const label = vacation && (index === 0 || vacation.from === day.date)
     ? { text: vacation.name, until: `bis ${Number(vacation.to.slice(8, 10))}.${vacation.to.slice(5, 7)}.` }
     : undefined;
+  // The time change is a small clock in front of the events, not an event of its own.
+  const shift = shown.find((entry) => entry.timeChange);
+  const clock = shift && (shift.timeChange === 'forward' ? '+1 Std.' : '−1 Std.');
+  const events = shown.filter((entry) => entry !== shift);
   return {
-    day, left: columns.left, right: shown, week, vacation, label,
+    clock, day, left: columns.left, right: events, week, vacation, label,
     tightLeft: width(columns.left) + (label ? width([{ ...columns.left[0], text: label.text, detail: label.until }]) : 0) > 40,
-    tightRight: width(shown) > 40,
+    tightRight: width(events) + (clock ? 11 : 0) > 40,
   };
 });
 ---
@@ -128,7 +132,7 @@ const rows = days.map((day, index) => {
   <section class="day-rows-card day-rows-calendar" aria-label={`Kalender ${name} ${year}`}>
     <h2 class="day-rows-title"><span class="day-rows-month">{name}</span> <span class="day-rows-year">{year}</span></h2>
     <div class="day-rows-list" style={{ '--day-count': days.length }}>
-      {rows.map(({ day, left, right, week, vacation, label, tightLeft, tightRight }, index) => (
+      {rows.map(({ clock, day, left, right, week, vacation, label, tightLeft, tightRight }, index) => (
         <div class:list={['day-rows-row', day.weekend && `is-${day.weekend}`, {
           'has-entries': left.length + right.length > 0, 'is-vacation': vacation, 'is-first': index === 0, 'is-week-start': day.week,
         }]}>
@@ -146,6 +150,11 @@ const rows = days.map((day, index) => {
             ))}
           </div>
           <div class:list={['day-rows-col is-right', { 'is-tight': tightRight }]}>
+            {clock && (
+              <span class="day-rows-entry day-rows-clock">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.6" /></svg>{clock}
+              </span>
+            )}
             {right.map((entry) => (
               <span class:list={['day-rows-entry', `kind-${entry.category}`, { 'on-sunday': day.weekend === 'sunday', 'is-brotherhood': entry.kind === 'brotherhood' }]}>
                 {entry.text}{entry.detail && <small>{entry.detail}</small>}

@@ -36,6 +36,7 @@
                             <field name="type_id" invisible="category != 'event'" placeholder="Choose or type a new one"/>
                             <field name="name" placeholder="Event or name as printed" readonly="vacation_id"/>
                             <field name="detail"/>
+                            <field name="time_change" invisible="category != 'event' or vacation_id"/>
                             <field name="person_id" invisible="not person_id"/>
                             <field name="vacation_id" invisible="not vacation_id"/>
                         </group>

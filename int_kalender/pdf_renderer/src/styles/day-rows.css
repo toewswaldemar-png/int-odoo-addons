@@ -206,3 +206,6 @@
 /* The picture behind the page shows at its edges and between the cards, which stay opaque. */
 .day-rows-sheet { position: relative; isolation: isolate; }
 .day-rows-background { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+/* The time change: a clock of the size of the events, without their colored box. */
+.day-rows-entry.day-rows-clock { display: inline-flex; align-items: center; gap: 2.5pt; background: transparent; border-color: transparent; color: #4b5563; }
+.day-rows-clock svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }

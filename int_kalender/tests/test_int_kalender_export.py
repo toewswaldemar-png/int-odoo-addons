@@ -84,6 +84,15 @@ class TestCalendarExport(TransactionCase):
         vacation.unlink()
         self.assertFalse(entry.exists())
 
+    def test_time_change_reaches_the_export(self):
+        image = base64.b64encode(sample_png())
+        self.edition.cover_image = image
+        self.edition.month_ids.write({'theme': 'Gebet', 'photo': image})
+        self.env['int.kalender.entry'].with_user(self.editor).create({
+            'month_id': self.january.id, 'date': '2096-01-29', 'name': 'Sommerzeit', 'time_change': 'forward',
+        })
+        self.assertEqual(self.edition._astro_export()[0]['months'][0]['entries'][0]['timeChange'], 'forward')
+
     def test_soft_backgrounds_from_the_photos(self):
         image = base64.b64encode(sample_png())
         self.edition.cover_image = image
